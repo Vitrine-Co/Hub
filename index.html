@@ -640,7 +640,8 @@
            data-categorie → catégorie des FILTRES (même texte = même filtre)
            data-badge     → petit tag coloré (ex : "Boulangerie")
            data-icone     → symbole des coins + illustration du téléphone :
-                            "pain", "feuille", "ciseaux", "eclair", "cheval" (ou "etoile")
+                            "pain", "feuille", "ciseaux", "eclair", "cheval", "goutte", "pinceau",
+                            "marteau", "couvert", "maison" (ou "etoile")
            data-domaine   → adresse du site (pour mémoire, non affichée)
            data-accroche  → phrase affichée sur l'écran du téléphone (6 mots environ)
            data-image     → capture d'écran du site SUR TÉLÉPHONE, de préférence en .webp
@@ -735,6 +736,18 @@
       <a class="lien" href="https://vitrine-co.github.io/site-elodie/">Voir le site</a>
       <a class="cas" href="realisations/elodie-diebold.html">Étude de cas</a>
     </article>
+
+    <article class="projet" data-auto data-categorie="Artisans &amp; BTP" data-badge="Plomberie" data-icone="goutte"
+      data-domaine="vitrine-co.github.io/site-plombier" data-accroche="La plomberie, repensée pour vous." data-image="captures/plombier-pro.webp" data-fond-image=""
+      style="--site-bar:#ffffff; --bg:#0f172a; --ink:#f8fafc; --accent:#2563eb; --on-accent:#f8fafc; --site-bg:#f8fafc; --site-ink:#64748b; --site-art:#2563eb; --pfont:'Archivo', sans-serif; --site-radius:12px">
+      <h2>Plombier.Pro</h2>
+      <p class="client">Plombier · Castres</p>
+      <p class="desc">Les prestations, les réalisations en photos et les communes desservies, avec une demande de devis en quelques champs.</p>
+      <ul class="feats"><li>Devis en Ligne</li><li>Réalisations</li></ul>
+      <a class="lien" href="https://vitrine-co.github.io/site-plombier/">Voir le site</a>
+    </article>
+
+    <!-- hub-auto : les nouveaux projets s'ajoutent juste au-dessus de cette ligne -->
 
 
     <!-- =================================================================
@@ -955,6 +968,11 @@
       ciseaux: '<circle cx="30" cy="72" r="12" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="70" cy="72" r="12" fill="none" stroke="currentColor" stroke-width="6"/><path d="M38 62L76 16 80 20 46 64zM62 62L24 16 20 20 54 64z"/>',
       eclair: '<path d="M58 10L22 56h24l-8 34 40-48H54z"/>',
       cheval: '<path d="M26 90c0-22 4-38 16-50l-8-16 14 9c18-7 34 0 42 16l-9 7-11-7c-4 12-4 25 3 41z"/><circle cx="58" cy="30" r="3.5" fill="var(--site-art)"/>',
+      goutte: '<path d="M50 10C38 30 22 46 22 63a28 28 0 0 0 56 0c0-17-16-33-28-53z"/><path d="M36 64a14 14 0 0 0 14 14" fill="none" stroke="var(--site-art)" stroke-width="5" stroke-linecap="round"/>',
+      pinceau: '<path d="M70 10l20 20-34 34-20-20z"/><path d="M34 46l20 20c-2 14-12 24-30 24H12c8-6 6-14 8-24 2-10 6-18 14-20z" fill="var(--site-art)"/>',
+      marteau: '<path d="M20 22h44l12 12H58v8H34v-8H20z"/><path d="M40 42h12v46H40z" fill="var(--site-art)"/>',
+      couvert: '<path d="M30 10v26c0 6 3 9 6 10v44h8V46c3-1 6-4 6-10V10h-5v24h-3V10h-4v24h-3V10z"/><path d="M66 10c-8 4-12 16-12 30 0 6 3 9 8 9v41h8V10z" fill="var(--site-art)"/>',
+      maison: '<path d="M50 12L10 48h12v40h56V48h12z"/><path d="M42 88V62h16v26z" fill="var(--site-art)"/>',
       etoile: '<path d="M50 12l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z"/>'
     };
 
