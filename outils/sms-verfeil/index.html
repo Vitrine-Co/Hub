@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMS Verfeil – 30 prospects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: outil de terrain, direct, rien de superflu
+   IDEA: une pile de fiches contact qu'on traite une par une
+   PICTURE: la fiche du prospect, grande, avec la bulle SMS prête
+   COLOUR and TYPE: vert sapin #0f4c45, blanc, accent corail #ff6b4a ; Figtree
+   LAYOUT: une colonne, barre de progression en haut, gros bouton en bas */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f5,#0b1714);--card:light-dark(#fff,#13241f);--ink:light-dark(#10201c,#e9f1ee);--mute:light-dark(#5b6b66,#9fb2ab);--brand:#0f4c45;--brand2:light-dark(#0f4c45,#3fa392);--acc:#ff6b4a;--line:light-dark(#dfe6e3,#24392f);--bub:light-dark(#e8f3f0,#1a3029)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--brand);color:#fff;padding:18px max(5vw,16px) 16px}
+header h1{margin:0;font-size:22px;line-height:1.1;font-weight:800}
+header p{margin:4px 0 12px;font-size:14px;opacity:.85}
+.bar{height:10px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.count{display:flex;justify-content:space-between;font-size:14px;margin-top:6px}
+main{max-width:560px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.num{font-size:13px;color:var(--mute)}
+.name{font-size:28px;font-weight:800;line-height:1.1;margin:2px 0 6px;text-wrap:balance}
+.meta{color:var(--mute);font-size:15px}
+.tag{font-size:13px;padding:3px 10px;border-radius:20px;background:var(--bub);color:var(--brand2);white-space:nowrap;font-weight:600}
+.tag.sent{background:var(--acc);color:#fff}
+.tel{display:block;font-size:24px;font-weight:800;margin:14px 0 4px;color:var(--brand2);text-decoration:none;white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin:0 0 10px}
+label{font-size:13px;color:var(--mute)}
+textarea{width:100%;min-height:210px;font:16px/1.45 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bub);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:12px;resize:vertical;margin-top:4px}
+textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chars{font-size:13px;color:var(--mute);text-align:right}
+.send{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;margin-top:12px;background:var(--acc);color:#fff;font-size:19px;font-weight:800;border-radius:14px;text-decoration:none;border:0}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+button{min-height:44px;font:600 15px Figtree,system-ui,sans-serif;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.toast{min-height:22px;font-size:14px;color:var(--brand2);text-align:center;margin-top:8px}
+.done{text-align:center;padding:30px 10px}
+.done h2{font-size:30px;margin:0 0 8px}
+details{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+ol{padding-left:0;list-style:none;margin:10px 0 0}
+ol li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+ol li button{min-height:32px;font-size:13px;padding:0 10px}
+ol li.s span:first-child{color:var(--mute);text-decoration:line-through}
+.small{font-size:13px;color:var(--mute);margin-top:14px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>SMS – 30 pros de Verfeil</h1>
+  <p>Vitrine &amp; Co · liste du 04/12/2026 · guide pratique de la mairie de Verfeil (31)</p>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="count"><span id="prog">0/30 envoyés</span><span id="left"></span></div>
+</header>
+<main>
+  <div id="view"></div>
+  <div class="toast" id="toast" role="status"></div>
+  <details id="all"><summary>Voir toute la liste</summary><ol id="list"></ol>
+    <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><button id="copyDone">Copier les envoyés</button><button id="reset">Tout remettre à zéro</button></div>
+  </details>
+  <p class="small">L'état « envoyé » est gardé dans ce navigateur (sur ce téléphone). Si le bouton SMS ne s'ouvre pas ici, utilise « Copier » puis colle le message dans ta messagerie.</p>
+</main>
+<script>
+{
+const P=[
+["Brigitte Coiffure","Coiffure à domicile","06 83 36 46 00","coif",""],
+["Geneviève Coiffure","Coiffure à domicile","06 08 34 15 83","coif",""],
+["Florence Coiffure","Coiffure à domicile","06 21 84 47 02","coif",""],
+["Mon Salon Chez Vous","Coiffure à domicile","06 64 85 87 73","coif",""],
+["Laura « Have A Look »","Esthéticienne à domicile","07 86 88 45 21","beaute",""],
+["Les Canons de la Garonne","Cave à vins et fromages","06 25 02 58 56","shop",""],
+["CREONS.OCC","Impression sur bois, déco perso","07 66 72 53 82","shop",""],
+["Le Jardin de Nicolas","Fruits et légumes, drive","07 70 84 38 39","shop",""],
+["CT Elec","Électricien","06 10 97 14 24","depan",""],
+["Elec Création 31","Électricien","06 16 42 08 13","depan",""],
+["PLL Techniques","Chauffage, climatisation","07 81 87 55 82","depan",""],
+["DG Travaux Services","Rénovation, plomberie, chauffage","06 13 48 73 99","bat",""],
+["Schifano Les Bons Tuyaux","Plombier chauffagiste","06 70 88 22 88","depan","Numéro à vérifier sur Google avant envoi."],
+["Le Prieuré","Chambres d'hôtes","06 72 10 28 28","gite",""],
+["Les 2 Pigeonniers","Location de vacances","06 72 73 66 31","gite",""],
+["Informatix","Dépannage informatique et téléphonie","06 31 85 23 81","depan",""],
+["Artisan Boudiaf Bâtiment","Maçonnerie générale","06 89 07 91 28","bat",""],
+["Art'Plaq","Plaquiste, cloisons","06 89 56 32 18","bat",""],
+["Stéphane Cortese","Maçonnerie, toiture","06 68 33 25 77","bat",""],
+["Entreprise Gatti","Maçonnerie, terrassement, toiture","06 82 37 92 99","bat",""],
+["F2M Rénovation","Maçonnerie générale","07 86 34 77 90","bat",""],
+["GETP","Terrassement, assainissement","06 73 20 65 17","bat",""],
+["SARL Bersia et Fils","Maçonnerie, rénovation","06 07 73 93 15","bat","Numéro à vérifier sur Google avant envoi."],
+["Verfeil Rénovation","Rénovation intérieure tous corps","06 19 65 41 55","bat","Numéro à vérifier sur Google avant envoi."],
+["Pierres et Créations","Taille de pierre","06 88 45 70 11","bat","Numéro à vérifier sur Google avant envoi."],
+["Ludovic Ferasin","Peintre, papier peint","06 40 51 46 83","bat","Numéro à vérifier sur Google avant envoi."],
+["Au Pré de Mon Arbre","Élagage, entretien de jardins","07 67 64 16 86","jardin","Numéro à vérifier sur Google avant envoi."],
+["Jardins et Paysages d'Occitanie","Paysagiste","06 29 22 02 37","jardin","Numéro à vérifier sur Google avant envoi."],
+["One Million Dog","Toilettage à domicile","06 49 31 82 51","beaute","Numéro à vérifier sur Google avant envoi."],
+["La Broche du Village","Food truck, poulet rôti","07 62 74 60 16","food","Numéro à vérifier sur Google avant envoi."]
+].map((p,i)=>({id:i,nom:p[0],metier:p[1],tel:p[2],cat:p[3],note:p[4]}));
+
+const PITCH={
+coif:"Une petite page avec vos prestations, vos tarifs et un bouton pour vous appeler, pour que les gens du secteur vous trouvent sur Google.",
+beaute:"Une petite page avec vos prestations, vos tarifs et un bouton pour prendre rendez-vous, pour que les gens du secteur vous trouvent sur Google.",
+shop:"Une page simple avec ce que vous proposez, vos horaires et où vous trouver, pour que les gens du coin tombent sur vous en cherchant sur Google.",
+depan:"Une page avec vos services, votre secteur et votre numéro en gros, pour qu'on vous trouve sur Google quand on a besoin de vous.",
+bat:"Une page avec vos chantiers en photos et un bouton pour demander un devis, pour que les gens du secteur vous trouvent sur Google.",
+jardin:"Une page avec vos chantiers en photos avant/après et un bouton pour demander un devis, pour que les gens du secteur vous trouvent sur Google.",
+gite:"Une page à vous avec photos et disponibilités, pour que les gens réservent en direct, sans commission. ",
+food:"Une page avec vos emplacements de la semaine et un bouton pour commander, pour que les gens du coin vous trouvent sur Google."
+};
+const msg=p=>`Je m'appelle Dimitri, je fais des sites internet pour les pros du coin (je suis à Soual, à côté de Revel).
+J'ai vu ${p.nom} dans le guide pratique de Verfeil, mais je n'ai pas trouvé de site à votre nom.
+${PITCH[p.cat].trim()} Ça vous dirait qu'on en parle ?
+Ce que j'ai déjà fait : https://vitrine-co.github.io/Hub
+Si ce n'est pas pour vous, répondez STOP et je ne relance pas.
+Dimitri – Vitrine & Co`;
+
+const KEY="vc-sms-verfeil-0412";
+let st={sent:{},edits:{},cur:0};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ios=/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)&&("ontouchend" in document);
+const smsHref=(tel,body)=>"sms:"+tel.replace(/\s/g,"")+(ios?"&":"?")+"body="+encodeURIComponent(body);
+const nSent=()=>P.filter(p=>st.sent[p.id]).length;
+const nextUnsent=from=>{for(let k=1;k<=P.length;k++){const i=(from+k)%P.length;if(!st.sent[i])return i}return -1};
+let toastT;
+const toast=t=>{$("toast").textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>$("toast").textContent="",3500)};
+
+function render(){
+  const n=nSent();
+  $("fill").style.width=(n/P.length*100)+"%";
+  $("prog").textContent=n+"/"+P.length+" envoyés";
+  $("left").textContent=(P.length-n)+" restants";
+  if(n===P.length){
+    $("view").innerHTML=`<div class="card done"><h2>30/30, c'est fait 🎉</h2><p class="meta">Tous les SMS sont partis. Note les réponses au fur et à mesure.</p><button id="back">Revoir les fiches</button></div>`;
+    $("back").onclick=()=>{st.cur=0;save();renderCard(true)};
+  } else renderCard(false);
+  $("list").innerHTML=P.map(p=>`<li class="${st.sent[p.id]?"s":""}"><span>${p.id+1}. ${esc(p.nom)} · <span class="meta">${esc(p.tel)}</span></span><button data-go="${p.id}">${st.sent[p.id]?"Envoyé ✓":"Ouvrir"}</button></li>`).join("");
+}
+function renderCard(force){
+  if(!force&&st.sent[st.cur]){const nx=nextUnsent(st.cur);if(nx>=0)st.cur=nx}
+  const p=P[st.cur];const body=st.edits[p.id]??msg(p);const sent=!!st.sent[p.id];
+  $("view").innerHTML=`<article class="card">
+   <div class="top"><div><div class="num">Fiche ${p.id+1} sur ${P.length}</div><div class="name">${esc(p.nom)}</div><div class="meta">${esc(p.metier)} · Verfeil (31)</div></div><span class="tag ${sent?"sent":""}">${sent?"Envoyé":"À envoyer"}</span></div>
+   <a class="tel" href="tel:${p.tel.replace(/\s/g,"")}">${esc(p.tel)}</a>
+   ${p.note?`<p class="note">⚠ ${esc(p.note)}</p>`:""}
+   <label for="txt">Message (modifiable)</label>
+   <textarea id="txt">${esc(body)}</textarea>
+   <div class="chars" id="chars"></div>
+   <a class="send" id="send" href="${esc(smsHref(p.tel,body))}" target="_top">${sent?"Renvoyer le SMS":"Envoyer SMS"} ➜</a>
+   <div class="row"><button id="prev">◀ Retour</button><button id="copy">Copier</button><button id="skip">Passer ▶</button></div>
+   ${sent?`<div class="row" style="grid-template-columns:1fr"><button id="undo">Remettre « à envoyer »</button></div>`:""}
+  </article>`;
+  const ta=$("txt");
+  const upd=()=>{const v=ta.value;$("chars").textContent=v.length+" caractères";$("send").href=smsHref(p.tel,v);if(v!==msg(p))st.edits[p.id]=v;else delete st.edits[p.id];save()};
+  ta.oninput=upd;upd();
+  $("send").addEventListener("click",()=>{
+    st.sent[p.id]=new Date().toLocaleString("fr-FR");save();
+    toast("✓ "+p.nom+" marqué envoyé");
+    setTimeout(()=>{const nx=nextUnsent(p.id);if(nx>=0)st.cur=nx;save();render();window.scrollTo(0,0)},700);
+  });
+  $("prev").onclick=()=>{st.cur=(p.id-1+P.length)%P.length;save();renderCard(true);};
+  $("skip").onclick=()=>{st.cur=(p.id+1)%P.length;save();renderCard(true);};
+  $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(ta.value);toast("Message copié")}catch(e){ta.select();toast("Sélectionné : fais Copier")}};
+  if(sent)$("undo").onclick=()=>{delete st.sent[p.id];save();render()};
+}
+$("list").addEventListener("click",e=>{const b=e.target.closest("button[data-go]");if(!b)return;st.cur=+b.dataset.go;save();renderCard(true);$("all").open=false;window.scrollTo(0,0)});
+$("copyDone").onclick=async()=>{const t=P.filter(p=>st.sent[p.id]).map(p=>`${p.nom} – ${p.tel} – envoyé le ${st.sent[p.id]}`).join("\n")||"Aucun envoi pour l'instant";try{await navigator.clipboard.writeText(t);toast("Liste des envoyés copiée")}catch(e){toast("Copie refusée par le navigateur")}};
+let armed=false;
+$("reset").onclick=()=>{if(!armed){armed=true;$("reset").textContent="Sûr ? Re-cliquer";setTimeout(()=>{armed=false;$("reset").textContent="Tout remettre à zéro"},4000);return}st={sent:{},edits:{},cur:0};save();armed=false;$("reset").textContent="Tout remettre à zéro";render()};
+render();
+}
+</script>
+</body>
+</html>
