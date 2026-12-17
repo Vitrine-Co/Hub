@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réserver une table · Brasserie Bastidienne, Labastide-Saint-Pierre</title>
+  <meta name="description" content="Réservez votre table à la Brasserie Bastidienne à Labastide-Saint-Pierre, midi ou soir. Réponse rapide par téléphone.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="page-interne">
+<div id="vc-maquette" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;background:#111;color:#fff;font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:12px 40px 12px 14px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:640px;margin:0 auto">
+<b>Maquette gratuite pour Brasserie Bastidienne</b>, faite par Dimitri (Vitrine &amp; Co). Ce n'est pas votre site officiel : textes, photos et avis sont des exemples, à remplacer par les vôtres.
+<a href="tel:+33628517237" style="color:#ffd27a">06 28 51 72 37</a> ·
+<a href="https://vitrine-co.github.io/Hub/" style="color:#ffd27a">mes autres sites</a>
+<button onclick="this.parentNode.remove()" aria-label="Fermer" style="position:absolute;top:6px;right:8px;background:none;border:0;color:#fff;font-size:20px;cursor:pointer">×</button>
+</div>
+
+
+<header class="header">
+  <div class="conteneur">
+    <a class="logo" href="index.html"><strong>Brasserie Bastidienne</strong><span>Labastide-Saint-Pierre · Tarn-et-Garonne</span></a>
+    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav" class="nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="photos.html">Photos</a></li>
+        <li><a href="infos.html">Horaires &amp; accès</a></li>
+      </ul>
+      <a class="btn btn--brique" href="reservation.html" aria-current="page">Réserver</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="entete-page" style="background-image:url('https://vitrine-co.github.io/site-brasserie-du-sor/img/salle-dressage.jpg')">
+    <div class="conteneur">
+      <p class="fil"><a href="index.html">Accueil</a> › Réservation</p>
+      <h1>Réserver une table</h1>
+      <p>Nous vous rappelons dans la journée pour confirmer.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur resa">
+      <div class="formulaire">
+        <form id="form-resa" novalidate>
+          <h2>Votre réservation</h2>
+          <div class="champs">
+            <div class="champ" data-champ="date">
+              <label for="date">Date</label>
+              <input type="date" id="date" name="date" required>
+              <span class="erreur" aria-live="polite"></span>
+            </div>
+            <div class="champ" data-champ="service">
+              <span id="lbl-service" style="font-weight:600;font-size:.95rem;margin-bottom:6px">Service</span>
+              <div class="choix-service" role="radiogroup" aria-labelledby="lbl-service">
+                <label><input type="radio" name="service" value="midi" checked><span>Midi</span></label>
+                <label><input type="radio" name="service" value="soir"><span>Soir</span></label>
+              </div>
+              <span class="erreur" aria-live="polite"></span>
+            </div>
+            <div class="champ" data-champ="heure">
+              <label for="heure">Heure</label>
+              <select id="heure" name="heure" required></select>
+              <span class="erreur" aria-live="polite"></span>
+            </div>
+            <div class="champ" data-champ="couverts">
+              <label for="couverts">Nombre de couverts</label>
+              <select id="couverts" name="couverts"></select>
+              <span class="erreur" aria-live="polite"></span>
+            </div>
+            <div class="champ champ--large" data-champ="nom">
+              <label for="nom">Nom</label>
+              <input type="text" id="nom" name="nom" autocomplete="name" required>
+              <span class="erreur" aria-live="polite"></span>
+            </div>
+            <div class="champ" data-champ="telephone">
+              <label for="telephone">Téléphone</label>
+              <input type="tel" id="telephone" name="telephone" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" required>
+              <span class="erreur" aria-live="polite"></span>
+            </div>
+            <div class="champ" data-champ="email">
+              <label for="email">E-mail <span class="opt">(facultatif)</span></label>
+              <input type="email" id="email" name="email" autocomplete="email">
+              <span class="erreur" aria-live="polite"></span>
+            </div>
+            <div class="champ champ--large">
+              <label for="commentaire">Un petit mot ? <span class="opt">(facultatif)</span></label>
+              <textarea id="commentaire" name="commentaire" placeholder="Allergies, chaise bébé, table en terrasse, anniversaire…"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn--brique">Envoyer ma demande</button>
+          <p class="mentions">Votre réservation n'est confirmée qu'après notre appel. Vos coordonnées servent uniquement à vous joindre pour cette réservation.</p>
+        </form>
+        <div class="confirmation" tabindex="-1" role="status">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="20"/><path d="M15 24.5l6 6 12-13"/></svg>
+          <h2>Merci <span id="prenom-resa"></span> !</h2>
+          <p>Demande reçue pour <strong id="recap-resa"></strong>.<br>Nous vous rappelons pour confirmer.</p>
+          <button type="button" class="btn btn--bleu" id="nouvelle-resa" style="width:auto">Faire une autre demande</button>
+        </div>
+      </div>
+
+      <aside>
+        <div class="encadre">
+          <h3>Vous préférez appeler ?</h3>
+          <a class="tel" href="tel:+33663756566">06 63 75 65 66</a>
+          <p>Pendant les heures d'ouverture. Pour ce midi ou ce soir, appelez directement.</p>
+        </div>
+        <div class="encadre encadre--clair">
+          <h3>Horaires</h3>
+          <table class="mini-horaires">
+            <tr><td>Mardi – samedi</td><td>12h–14h · 19h–22h</td></tr>
+            <tr><td>Dimanche</td><td>12h–14h30</td></tr>
+            <tr><td>Lundi</td><td>Fermé</td></tr>
+          </table>
+        </div>
+        <div class="encadre encadre--clair">
+          <h3>Bon à savoir</h3>
+          <ul>
+            <li>Plus de 12 personnes : appelez-nous, on vous prépare un menu de groupe.</li>
+            <li>Nous gardons votre table 15 minutes.</li>
+            <li>Les soirs de match, réservez tôt.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="conteneur">
+    <div class="colonnes">
+      <div>
+        <h3>Brasserie Bastidienne</h3>
+        <p>82370 Labastide-Saint-Pierre</p>
+        <p><a href="tel:+33663756566">06 63 75 65 66</a><br><a href="mailto:brasseriebastidienne.sanlace@gmail.com">brasseriebastidienne.sanlace@gmail.com</a></p>
+      </div>
+      <div>
+        <h3>Horaires</h3>
+        <ul>
+          <li>Mardi au samedi : 12h–14h · 19h–22h</li>
+          <li>Dimanche : 12h–14h30</li>
+          <li>Lundi : fermé</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Suivez-nous</h3>
+        <p>L'ardoise de la semaine et les soirs de match.</p>
+        <div class="reseaux">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="bas">
+      <span>© 2026 Brasserie Bastidienne · <a href="#">Mentions légales</a></span>
+      <span>Restaurant fictif, site de démonstration.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="barre-mobile">
+  <a class="btn btn--bleu" href="tel:+33663756566">Appeler</a>
+  <a class="btn btn--brique" href="reservation.html">Réserver</a>
+</div>
+
+<script src="main.js?v=4"></script>
+</body>
+</html>
