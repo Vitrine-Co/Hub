@@ -406,7 +406,7 @@
   if (mapBtn) mapBtn.addEventListener('click', () => {
     const box = $('[data-map]');
     const f = document.createElement('iframe');
-    f.src = 'https://www.google.com/maps?q=12%20rue%20de%20l%27Artisanat%2C%2081580%20Soual&output=embed';
+    f.src = 'https://www.google.com/maps?q=82710%20Bressols&output=embed';
     f.title = "Carte : Ready to Ride, 82710 Bressols";
     f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
     $('.map-ph', box).replaceWith(f);
