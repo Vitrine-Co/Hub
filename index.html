@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Vitrine &amp; Co · Création de sites vitrines pour artisans dans le Tarn</title>
   <!-- ✏️ Texte affiché par Google sous le titre (150 caractères environ) -->
-  <meta name="description" content="Création de sites vitrines pour artisans et commerçants à Soual, Castres et dans le Tarn. Dès 290 €, en ligne en 10 jours, pensés pour le téléphone.">
+  <!-- 🏷️ Pendant l'offre de lancement, les prix ci-dessous suivent l'offre (249 €).
+       data-apres-offre = texte remis tout seul par le script après la date de fin (voir carte « Offres »). -->
+  <meta name="description" content="Création de sites vitrines pour artisans et commerçants à Soual, Castres et dans le Tarn. Dès 249 €, en ligne en 10 jours, pensés pour le téléphone."
+    data-apres-offre="Création de sites vitrines pour artisans et commerçants à Soual, Castres et dans le Tarn. Dès 290 €, en ligne en 10 jours, pensés pour le téléphone.">
   <meta name="claude:viewport-fit-sides" content="cover">
   <meta name="theme-color" content="#0f1417">
 
@@ -21,7 +24,10 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Vitrine &amp; Co">
   <meta property="og:title" content="Vitrine &amp; Co · Sites vitrines pour artisans dans le Tarn">
-  <meta property="og:description" content="Des sites rapides et soignés pour les artisans et commerçants de Soual, Castres et alentours. Dès 290 €, en ligne en 10 jours.">
+  <!-- ⚠️ WhatsApp, Facebook et Instagram lisent ce texte sans exécuter le script :
+       le 1er février 2027, remplace « 249 € » par « 290 € » ici à la main. -->
+  <meta property="og:description" content="Des sites rapides et soignés pour les artisans et commerçants de Soual, Castres et alentours. Dès 249 €, en ligne en 10 jours."
+    data-apres-offre="Des sites rapides et soignés pour les artisans et commerçants de Soual, Castres et alentours. Dès 290 €, en ligne en 10 jours.">
   <meta property="og:url" content="https://vitrine-co.github.io/Hub/">
   <meta property="og:image" content="https://vitrine-co.github.io/Hub/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -30,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Fiche entreprise pour Google (Schema.org LocalBusiness) -->
-  <script type="application/ld+json">
+  <script type="application/ld+json" id="ld-entreprise" data-apres-offre="290 € – 790 €">
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -44,7 +50,7 @@
     "founder": { "@type": "Person", "name": "Dimitri Couilleaux" },
     "address": { "@type": "PostalAddress", "addressLocality": "Soual", "postalCode": "81580", "addressRegion": "Occitanie", "addressCountry": "FR" },
     "areaServed": [ { "@type": "AdministrativeArea", "name": "Tarn" }, { "@type": "City", "name": "Castres" }, { "@type": "City", "name": "Soual" } ],
-    "priceRange": "290 € – 790 €",
+    "priceRange": "249 € – 690 €",
     "sameAs": ["https://www.instagram.com/vitrine_and_co/"]
   }
   </script>
@@ -1352,7 +1358,9 @@
     aller(depart && visibles.includes(depart) ? visibles.indexOf(depart) : 0);
   }
   
-  /* Offre de lancement : après la date data-fin, on retire la remise (prix barré = prix affiché) */
+  /* Offre de lancement : après la date data-fin, on retire la remise (prix barré = prix affiché)
+     et on remet les prix normaux partout où l'offre est citée (attribut data-apres-offre) :
+     meta description, og:description, phrase sous le logo et priceRange du JSON-LD. */
   (function () {
     var promo = document.querySelector(".promo[data-fin]");
     if (!promo) return;
@@ -1362,6 +1370,16 @@
     document.querySelectorAll(".formules .prix").forEach(function (p) {
       var ancien = p.querySelector("del"), remise = p.querySelector("b");
       if (ancien && remise) { remise.textContent = ancien.textContent; ancien.remove(); }
+    });
+    document.querySelectorAll("[data-apres-offre]").forEach(function (el) {
+      var normal = el.getAttribute("data-apres-offre");
+      if (el.id === "ld-entreprise") {
+        try { var ld = JSON.parse(el.textContent); ld.priceRange = normal; el.textContent = JSON.stringify(ld); } catch (err) {}
+      } else if (el.tagName === "META") {
+        el.setAttribute("content", normal);
+      } else {
+        el.textContent = normal;
+      }
     });
   })();
 </script>
