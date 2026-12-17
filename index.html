@@ -641,7 +641,7 @@
            data-badge     → petit tag coloré (ex : "Boulangerie")
            data-icone     → symbole des coins + illustration du téléphone :
                             "pain", "feuille", "ciseaux", "eclair", "cheval", "goutte", "pinceau",
-                            "marteau", "couvert", "maison" (ou "etoile")
+                            "marteau", "couvert", "maison", "cle", "fleur" (ou "etoile")
            data-domaine   → adresse du site (pour mémoire, non affichée)
            data-accroche  → phrase affichée sur l'écran du téléphone (6 mots environ)
            data-image     → capture d'écran du site SUR TÉLÉPHONE, de préférence en .webp
@@ -673,19 +673,61 @@
             Remplacez par un vrai résultat / un vrai avis, puis SUPPRIMEZ data-exemple.
          ================================================================= -->
 
-    <article class="projet" data-categorie="Alimentation" data-badge="Boulangerie" data-icone="pain"
-      data-domaine="vitrine-co.github.io/site-boulangerie" data-accroche="L'Art du Bon Pain à Soual" data-image="captures/la-fournee-de-soual.webp" data-fond-image=""
-      style="--site-bar:#f4efe6; --bg:#f4efe6; --ink:#1d1a16; --accent:#9c3f1c; --on-accent:#f4efe6; --site-bg:#f4efe6; --site-ink:#1d1a16; --site-art:#1f3d2f; --pfont:'Young Serif', Georgia, serif; --site-radius:6px">
-      <h2>La Fournée de Soual</h2>
-      <p class="client">Boulangerie artisanale · Soual (Tarn)</p>
-      <p class="desc">Les horaires, l'accès et une galerie gourmande, avec un formulaire de contact pour les commandes.</p>
-      <ul class="feats"><li>Horaires &amp; Accès</li><li>Galerie Photos</li></ul>
-      <p class="resultat"><b>Démo</b> Commandes de gâteaux via le formulaire</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-boulangerie/">Voir la démo</a>
-      <a class="cas" href="realisations/la-fournee-de-soual.html">Ce que contient ce site</a>
+    <article class="projet" data-categorie="Artisans" data-badge="Maçonnerie" data-icone="maison"
+      data-domaine="vitrine-co.github.io/entreprise-gatti" data-accroche="Maçon à Verfeil depuis 1987" data-image="captures/entreprise-gatti.webp" data-fond-image=""
+      style="--site-bar:#f1ebe2; --bg:#a53f24; --ink:#fbf8f4; --accent:#e0a93f; --on-accent:#2a201b; --site-bg:#f1ebe2; --site-ink:#2a201b; --site-art:#a53f24; --pfont:'Archivo', sans-serif; --site-radius:0px">
+      <h2>Entreprise Gatti</h2>
+      <p class="client">Maçon · Verfeil, entre Toulouse et Lavaur</p>
+      <p class="desc">Maçonnerie, terrassement et toiture : cinq engagements écrits sur le devis, les chantiers en photos et une demande de devis détaillée.</p>
+      <ul class="feats"><li>Devis en Ligne</li><li>Avant / Après</li></ul>
+      <p class="resultat"><b>Démo</b> Lumière rasante animée sur un mur de brique</p>
+      <a class="lien" href="https://vitrine-co.github.io/entreprise-gatti/">Voir la démo</a>
+      <a class="cas" href="realisations/entreprise-gatti.html">Ce que contient ce site</a>
     </article>
 
-    <article class="projet" data-categorie="Artisans &amp; BTP" data-badge="Paysagiste" data-icone="feuille"
+    <!-- =================================================================
+         📌 CARTE « OFFRES » : vos formules et leurs prix.
+         ✏️ Prix « à partir de », suivi mensuel et délai : modifiez-les directement ci-dessous.
+         🏷️ OFFRE DE LANCEMENT : <del> = prix normal (barré), <b> = prix remisé.
+            La date de fin est dans data-fin (format AAAA-MM-JJ) ET dans le texte.
+            Le lendemain de cette date, le script retire tout seul la remise :
+            le prix barré redevient le prix affiché et le bandeau disparaît.
+            Pour supprimer l'offre plus tôt : effacez le <p class="promo"> et les <del>.
+         ================================================================= -->
+    <section class="slide offres-carte" id="offres" data-categorie="*" aria-roledescription="carte" aria-label="Offres et tarifs"
+      style="--bg:#eeeef0; --ink:#0f1417; --accent:#6045f4; --on-accent:#eeeef0">
+      <div class="face offres">
+        <div class="top"><span class="index" aria-hidden="true"><b>€</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span><span class="badge">Offres</span></div>
+        <div class="off-body">
+          <h2>Trois formules, un prix clair.</h2>
+          <p class="promo" data-fin="2027-01-31">Offre de lancement jusqu'au 31 janvier 2027</p>
+          <ul class="formules">
+            <li><h3>Essentiel</h3><p class="prix">dès <del>290 €</del> <b>249 €</b></p>
+              <p class="detail">Une page soignée : services, horaires, plan d'accès et appel en un geste.</p></li>
+            <li><h3>Vitrine</h3><p class="prix">dès <del>590 €</del> <b>490 €</b></p>
+              <p class="detail">Jusqu'à 5 pages, galerie photos, formulaire de contact et référencement local.</p></li>
+            <li><h3>Sur-mesure</h3><p class="prix">dès <del>790 €</del> <b>690 €</b></p>
+              <p class="detail">Réservation, devis en ligne ou catalogue : selon votre métier.</p></li>
+          </ul>
+          <p class="off-note">Prix de départ. Suivi et mises à jour : 20 € / mois. Site en ligne en 10 jours.</p>
+        </div>
+        <div class="bottom"><a class="cta" href="#contact" data-goto="last">Demander un devis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="index" aria-hidden="true"><b>€</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span></div>
+      </div>
+    </section>
+
+    <article class="projet" data-auto data-categorie="Artisans" data-badge="Garage" data-icone="cle"
+      data-domaine="vitrine-co.github.io/site-piston-noir" data-accroche="Le garage de Soual qui vous montre la pièce…" data-image="captures/piston-noir.webp" data-fond-image=""
+      style="--site-bar:#ece5d1; --bg:#ece5d1; --ink:#a93220; --accent:#a93220; --on-accent:#ece5d1; --site-bg:#ece5d1; --site-ink:#a93220; --site-art:#a93220; --pfont:'Young Serif', Georgia, serif; --site-radius:0px">
+      <h2>Piston Noir</h2>
+      <p class="client">Garage automobile · Soual</p>
+      <p class="desc">Les prestations, les tarifs et les horaires et l'accès, avec un appel en un geste.</p>
+      <ul class="feats"><li>Tarifs &amp; Prestations</li><li>Horaires &amp; Accès</li></ul>
+      <p class="resultat"><b>Démo</b> Tarifs affichés et appel en un geste</p>
+      <a class="lien" href="https://vitrine-co.github.io/site-piston-noir/">Voir la démo</a>
+      <a class="cas" href="realisations/piston-noir.html">Ce que contient ce site</a>
+    </article>
+
+    <article class="projet" data-categorie="Artisans" data-badge="Paysagiste" data-icone="feuille"
       data-domaine="vitrine-co.github.io/site-jardins-agout" data-accroche="Votre jardin, on s'en occupe." data-image="captures/les-jardins-de-l-agout.webp" data-fond-image=""
       style="--site-bar:#283228; --bg:#2c4a36; --ink:#fbf9f4; --accent:#a9b59a; --on-accent:#1c2a21; --site-bg:#f5f2eb; --site-ink:#1c2a21; --site-art:#2c4a36; --pfont:'Archivo', sans-serif; --site-radius:0px">
       <h2>Les Jardins de l'Agout</h2>
@@ -697,103 +739,7 @@
       <a class="cas" href="realisations/les-jardins-de-l-agout.html">Ce que contient ce site</a>
     </article>
 
-    <article class="projet" data-categorie="Beauté &amp; Services" data-badge="Coiffure" data-icone="ciseaux"
-      data-domaine="vitrine-co.github.io/site-coiffure" data-accroche="Salon de coiffure et barbier à Soual" data-image="captures/salon-elegance.webp" data-fond-image=""
-      style="--site-bar:#f7f3ec; --bg:#2a2622; --ink:#f7f3ec; --accent:#d2ad5c; --on-accent:#2a2622; --site-bg:#f7f3ec; --site-ink:#2a2622; --site-art:#87661c; --pfont:'Instrument Serif', Georgia, serif; --site-radius:8px">
-      <h2>Salon Élégance</h2>
-      <p class="client">Coiffure &amp; barbier · Soual (Tarn)</p>
-      <p class="desc">Prestations et tarifs lisibles en deux gestes sur téléphone, avec prise de rendez-vous.</p>
-      <ul class="feats"><li>Tarifs &amp; Prestations</li><li>Mobile First</li></ul>
-      <p class="resultat"><b>Démo</b> Prise de rendez-vous en ligne</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-coiffure/">Voir la démo</a>
-      <a class="cas" href="realisations/salon-elegance.html">Ce que contient ce site</a>
-    </article>
-
-    <article class="projet" data-categorie="Artisans &amp; BTP" data-badge="Électricité" data-icone="eclair"
-      data-domaine="vitrine-co.github.io/site-electricien" data-accroche="L'énergie maîtrisée, la sécurité assurée." data-image="captures/voltora.webp" data-fond-image=""
-      style="--site-bar:#040608; --bg:#050508; --ink:#e0e0e0; --accent:#00f0ff; --on-accent:#050508; --site-bg:#050508; --site-ink:#e0e0e0; --site-art:#00f0ff; --pfont:'Anton', Impact, sans-serif; --site-radius:2px">
-      <h2>Voltora</h2>
-      <p class="client">Électricien · Soual (Tarn)</p>
-      <p class="desc">Un bouton d'appel toujours visible, un estimateur de devis et les communes desservies.</p>
-      <ul class="feats"><li>Appel d'Urgence</li><li>Estimateur de Devis</li></ul>
-      <p class="resultat"><b>Démo</b> Bouton d'appel toujours visible</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-electricien/">Voir la démo</a>
-      <a class="cas" href="realisations/voltora.html">Ce que contient ce site</a>
-    </article>
-
-    <article class="projet" data-categorie="Beauté &amp; Services" data-badge="Coaching / Sport" data-icone="cheval"
-      data-domaine="vitrine-co.github.io/site-elodie" data-accroche="Harmonie &amp; Performance à Cheval" data-image="captures/elodie-diebold.webp" data-fond-image=""
-      style="--site-bar:#2a463b; --bg:#2c4a3e; --ink:#f4f1ea; --accent:#c5a880; --on-accent:#1e332a; --site-bg:#f4f1ea; --site-ink:#2b2b2b; --site-art:#c5a880; --pfont:'Bodoni Moda', Didot, serif; --site-radius:0px">
-      <h2>Elodie Diebold</h2>
-      <p class="client">Coaching équestre · Nîmes et alentours</p>
-      <p class="desc">Approche, horaires, secteur et galerie, avec une prise de rendez-vous par formulaire.</p>
-      <ul class="feats"><li>Prise de Rendez-vous</li><li>Galerie Photos</li></ul>
-      <p class="resultat"><b>Démo</b> Dates de stages et réservation en ligne</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-elodie/">Voir la démo</a>
-      <a class="cas" href="realisations/elodie-diebold.html">Ce que contient ce site</a>
-    </article>
-
-    <article class="projet" data-auto data-categorie="Artisans &amp; BTP" data-badge="Plomberie" data-icone="goutte"
-      data-domaine="vitrine-co.github.io/site-plombier" data-accroche="La plomberie, repensée pour vous." data-image="captures/plombier-pro.webp" data-fond-image=""
-      style="--site-bar:#ffffff; --bg:#0f172a; --ink:#f8fafc; --accent:#2563eb; --on-accent:#f8fafc; --site-bg:#f8fafc; --site-ink:#64748b; --site-art:#2563eb; --pfont:'Archivo', sans-serif; --site-radius:12px">
-      <h2>Plombier.Pro</h2>
-      <p class="client">Plombier · Castres</p>
-      <p class="desc">Les prestations, les réalisations en photos et les communes desservies, avec une demande de devis en quelques champs.</p>
-      <ul class="feats"><li>Devis en Ligne</li><li>Réalisations</li></ul>
-      <p class="resultat"><b>Démo</b> Estimation du projet en ligne</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-plombier/">Voir la démo</a>
-      <a class="cas" href="realisations/plombier-pro.html">Ce que contient ce site</a>
-    </article>
-
-    <article class="projet" data-auto data-categorie="Artisans &amp; BTP" data-badge="Peinture" data-icone="pinceau"
-      data-domaine="vitrine-co.github.io/site-peintre" data-accroche="L'art de colorer" data-image="captures/camille-dubois.webp" data-fond-image=""
-      style="--site-bar:#ffffff; --bg:#f8fafc; --ink:#334155; --accent:#334155; --on-accent:#f8fafc; --site-bg:#f8fafc; --site-ink:#334155; --site-art:#334155; --pfont:'Bodoni Moda', Didot, serif; --site-radius:6px">
-      <h2>Camille Dubois</h2>
-      <p class="client">Peintre décorateur</p>
-      <p class="desc">Les prestations et les réalisations en photos, avec une demande de devis en quelques champs.</p>
-      <ul class="feats"><li>Devis en Ligne</li><li>Réalisations</li></ul>
-      <p class="resultat"><b>Démo</b> Chantiers en photos et devis en ligne</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-peintre/">Voir la démo</a>
-      <a class="cas" href="realisations/camille-dubois.html">Ce que contient ce site</a>
-    </article>
-
-    <article class="projet" data-auto data-categorie="Alimentation" data-badge="Restaurant" data-icone="couvert"
-      data-domaine="vitrine-co.github.io/site-restaurant" data-accroche="Cuisine &amp; Terroir de Castres" data-image="captures/le-comptoir-d-autan.webp" data-fond-image=""
-      style="--site-bar:#1c364a; --bg:#1c364a; --ink:#faf7f2; --accent:#c05a46; --on-accent:#fbf9f4; --site-bg:#faf7f2; --site-ink:#1d1a16; --site-art:#c05a46; --pfont:'Bodoni Moda', Didot, serif; --site-radius:20px">
-      <h2>Le Comptoir d'Autan</h2>
-      <p class="client">Restaurant · Castres</p>
-      <p class="desc">La carte du moment, une galerie photos et les horaires et l'accès, avec la réservation en ligne.</p>
-      <ul class="feats"><li>Réservation en Ligne</li><li>Carte &amp; Menu</li></ul>
-      <p class="resultat"><b>Démo</b> Réservation de table en ligne</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-restaurant/">Voir la démo</a>
-      <a class="cas" href="realisations/le-comptoir-d-autan.html">Ce que contient ce site</a>
-    </article>
-
-    <article class="projet" data-auto data-categorie="Artisans &amp; BTP" data-badge="Menuiserie" data-icone="marteau"
-      data-domaine="vitrine-co.github.io/site-menuisier" data-accroche="Menuiserie sur mesure, près de Castres" data-image="captures/atelier-reynes.webp" data-fond-image=""
-      style="--site-bar:#ddd6c6; --bg:#2a2a26; --ink:#ddd6c6; --accent:#4f6238; --on-accent:#ddd6c6; --site-bg:#ddd6c6; --site-ink:#55534b; --site-art:#4f6238; --pfont:'Young Serif', Georgia, serif; --site-radius:8px">
-      <h2>Atelier Reynès</h2>
-      <p class="client">Menuisier · Soual (Tarn)</p>
-      <p class="desc">Les prestations, les réalisations en photos et les communes desservies, avec une demande de devis en quelques champs.</p>
-      <ul class="feats"><li>Devis en Ligne</li><li>Réalisations</li></ul>
-      <p class="resultat"><b>Démo</b> L'atelier et les réalisations en photos</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-menuisier/">Voir la démo</a>
-      <a class="cas" href="realisations/atelier-reynes.html">Ce que contient ce site</a>
-    </article>
-
-    <article class="projet" data-auto data-categorie="Artisans &amp; BTP" data-badge="Menuiserie" data-icone="marteau"
-      data-domaine="vitrine-co.github.io/site-menuisier-2" data-accroche="Le bois, façonné avec exigence." data-image="captures/l-atelier-du-bois.webp" data-fond-image=""
-      style="--site-bar:#efede6; --bg:#20242b; --ink:#efede6; --accent:#2b6684; --on-accent:#efede6; --site-bg:#efede6; --site-ink:#1d1a16; --site-art:#2b6684; --pfont:'Archivo', sans-serif; --site-radius:0px">
-      <h2>L'Atelier du Bois</h2>
-      <p class="client">Menuisier · Soual (Tarn)</p>
-      <p class="desc">Les tarifs, les réalisations en photos et les avis clients, avec une demande de devis en quelques champs.</p>
-      <ul class="feats"><li>Devis en Ligne</li><li>Tarifs &amp; Prestations</li></ul>
-      <p class="resultat"><b>Démo</b> Curseur avant / après sur les chantiers</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-menuisier-2/">Voir la démo</a>
-      <a class="cas" href="realisations/l-atelier-du-bois.html">Ce que contient ce site</a>
-    </article>
-
-    <article class="projet" data-auto data-categorie="Alimentation" data-badge="Brasserie" data-icone="couvert"
+    <article class="projet" data-auto data-categorie="Restauration" data-badge="Brasserie" data-icone="couvert"
       data-domaine="vitrine-co.github.io/site-brasserie-du-sor" data-accroche="Cuisine maison &amp; terrasse à Soual" data-image="captures/brasserie-du-sor.webp" data-fond-image=""
       style="--site-bar:#f7f2e8; --bg:#231d19; --ink:#f7f2e8; --accent:#1c4f8a; --on-accent:#f7f2e8; --site-bg:#f7f2e8; --site-ink:#1d1a16; --site-art:#1c4f8a; --pfont:'Young Serif', Georgia, serif; --site-radius:3px">
       <h2>Brasserie du Sor</h2>
@@ -805,16 +751,16 @@
       <a class="cas" href="realisations/brasserie-du-sor.html">Ce que contient ce site</a>
     </article>
 
-    <article class="projet" data-auto data-categorie="Artisans &amp; BTP" data-badge="Garage" data-icone="cle"
-      data-domaine="vitrine-co.github.io/site-piston-noir" data-accroche="Le garage de Soual qui vous montre la pièce…" data-image="captures/piston-noir.webp" data-fond-image=""
-      style="--site-bar:#ece5d1; --bg:#ece5d1; --ink:#a93220; --accent:#a93220; --on-accent:#ece5d1; --site-bg:#ece5d1; --site-ink:#a93220; --site-art:#a93220; --pfont:'Young Serif', Georgia, serif; --site-radius:0px">
-      <h2>Piston Noir</h2>
-      <p class="client">Garage automobile · Soual</p>
-      <p class="desc">Les prestations, les tarifs et les horaires et l'accès, avec un appel en un geste.</p>
-      <ul class="feats"><li>Tarifs &amp; Prestations</li><li>Horaires &amp; Accès</li></ul>
-      <p class="resultat"><b>Démo</b> Tarifs affichés et appel en un geste</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-piston-noir/">Voir la démo</a>
-      <a class="cas" href="realisations/piston-noir.html">Ce que contient ce site</a>
+    <article class="projet" data-categorie="Beauté" data-badge="Institut de beauté" data-icone="fleur" data-initiale="B"
+      data-domaine="vitrine-co.github.io/Institut-de-beaut-" data-accroche="Le soin, sans hâte." data-image="captures/atelier-nacre.webp" data-fond-image=""
+      style="--site-bar:#efeae1; --bg:#4a2d50; --ink:#f4efe6; --accent:#e3d7c3; --on-accent:#4a2d50; --site-bg:#f4efe6; --site-ink:#1e1d1a; --site-art:#4a2d50; --pfont:'Bodoni Moda', Didot, serif; --site-radius:0px">
+      <h2>Atelier Nacre</h2>
+      <p class="client">Institut de beauté · Castres (Tarn)</p>
+      <p class="desc">La carte des soins avec prix et durées, le déroulé d'un soin en quatre temps et une prise de rendez-vous en ligne.</p>
+      <ul class="feats"><li>Carte des Soins</li><li>Prise de Rendez-vous</li></ul>
+      <p class="resultat"><b>Démo</b> Appeler et réserver toujours à portée de pouce</p>
+      <a class="lien" href="https://vitrine-co.github.io/Institut-de-beaut-/">Voir la démo</a>
+      <a class="cas" href="realisations/atelier-nacre.html">Ce que contient ce site</a>
     </article>
 
     <!-- hub-auto : les nouveaux projets s'ajoutent juste au-dessus de cette ligne -->
@@ -869,35 +815,6 @@
       </div>
     </section>
 
-    <!-- =================================================================
-         📌 CARTE « OFFRES » : vos formules et leurs prix.
-         ✏️ Prix « à partir de », suivi mensuel et délai : modifiez-les directement ci-dessous.
-         🏷️ OFFRE DE LANCEMENT : <del> = prix normal (barré), <b> = prix remisé.
-            La date de fin est dans data-fin (format AAAA-MM-JJ) ET dans le texte.
-            Le lendemain de cette date, le script retire tout seul la remise :
-            le prix barré redevient le prix affiché et le bandeau disparaît.
-            Pour supprimer l'offre plus tôt : effacez le <p class="promo"> et les <del>.
-         ================================================================= -->
-    <section class="slide offres-carte" id="offres" data-categorie="*" aria-roledescription="carte" aria-label="Offres et tarifs"
-      style="--bg:#eeeef0; --ink:#0f1417; --accent:#6045f4; --on-accent:#eeeef0">
-      <div class="face offres">
-        <div class="top"><span class="index" aria-hidden="true"><b>€</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span><span class="badge">Offres</span></div>
-        <div class="off-body">
-          <h2>Trois formules, un prix clair.</h2>
-          <p class="promo" data-fin="2027-01-31">Offre de lancement jusqu'au 31 janvier 2027</p>
-          <ul class="formules">
-            <li><h3>Essentiel</h3><p class="prix">dès <del>290 €</del> <b>249 €</b></p>
-              <p class="detail">Une page soignée : services, horaires, plan d'accès et appel en un geste.</p></li>
-            <li><h3>Vitrine</h3><p class="prix">dès <del>590 €</del> <b>490 €</b></p>
-              <p class="detail">Jusqu'à 5 pages, galerie photos, formulaire de contact et référencement local.</p></li>
-            <li><h3>Sur-mesure</h3><p class="prix">dès <del>790 €</del> <b>690 €</b></p>
-              <p class="detail">Réservation, devis en ligne ou catalogue : selon votre métier.</p></li>
-          </ul>
-          <p class="off-note">Prix de départ. Suivi et mises à jour : 20 € / mois. Site en ligne en 10 jours.</p>
-        </div>
-        <div class="bottom"><a class="cta" href="#contact" data-goto="last">Demander un devis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="index" aria-hidden="true"><b>€</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span></div>
-      </div>
-    </section>
 
 
     <!-- =================================================================
@@ -1011,7 +928,7 @@
        ================================================================= */
 
     /* Libellés de l'interface */
-    const LIBELLE_TOUS = "Tous les projets";
+    const LIBELLE_TOUS = "Tous";
     const LIBELLE_CTA = "Voir la démo";
     const LIBELLE_EXEMPLE = "exemple";            // mention affichée sur les chiffres et avis fictifs
     const EMAIL = "vitrine-co@mail.fr";   // ✏️ adresse affichée (secours si l'envoi échoue)
@@ -1044,6 +961,7 @@
       couvert: '<path d="M30 10v26c0 6 3 9 6 10v44h8V46c3-1 6-4 6-10V10h-5v24h-3V10h-4v24h-3V10z"/><path d="M66 10c-8 4-12 16-12 30 0 6 3 9 8 9v41h8V10z" fill="var(--site-art)"/>',
       maison: '<path d="M50 12L10 48h12v40h56V48h12z"/><path d="M42 88V62h16v26z" fill="var(--site-art)"/>',
       cle: '<path d="M62 10a24 24 0 0 0-22 33L12 71a8 8 0 0 0 0 11l6 6a8 8 0 0 0 11 0l28-28A24 24 0 0 0 90 38L76 52 62 48 58 34l14-14A24 24 0 0 0 62 10z"/><circle cx="20" cy="80" r="4" fill="var(--site-art)"/>',
+      fleur: '<path d="M50 14c11 12 15 24 15 37S59 74 50 82c-9-8-15-18-15-31s4-25 15-37zM12 42c16 0 28 9 34 24 2 6 3 11 4 16-19 0-34-15-38-40zM88 42c-16 0-28 9-34 24-2 6-3 11-4 16 19 0 34-15 38-40z"/><path d="M50 38v36" stroke="var(--site-art)" stroke-width="4" stroke-linecap="round"/>',
       etoile: '<path d="M50 12l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z"/>'
     };
 
