@@ -33,24 +33,24 @@
     @font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/instrument-serif.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
     @font-face { font-family: 'Italiana'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/italiana.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
     @font-face { font-family: 'Young Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/young-serif.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-    :root { --bg:#2a2622; --ink:#f7f3ec; --accent:#87661c; --site-bg:#f7f3ec; --site-ink:#2a2622; --site-art:#87661c; --pfont:'Young Serif', Georgia, serif; --site-radius:2px; --logo: "Major Mono Display", ui-monospace, monospace; --font: "Manrope", system-ui, sans-serif; --carbone:#0f1417; --violet:#6045f4; --menthe:#53e6d4; --blanc:#eeeef0; }
+    :root { --bg:#2a2622; --ink:#f7f3ec; --accent:#87661c; --site-bg:#f7f3ec; --site-ink:#2a2622; --site-art:#87661c; --pfont:'Young Serif', Georgia, serif; --site-radius:2px; --logo: "Major Mono Display", ui-monospace, monospace; --font: "Manrope", system-ui, sans-serif; --carbone:#18211c; --terre:#c2603b; --ocre:#e2b264; --creme:#f3ece0; }
     *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: var(--carbone); color: var(--blanc); font: 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+    body { margin: 0; background: var(--carbone); color: var(--creme); font: 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
     a { color: inherit; }
-    :focus-visible { outline: 2px solid var(--menthe); outline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--ocre); outline-offset: 3px; }
     .wrap { width: min(1080px, 100% - 32px); margin: 0 auto; }
     header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 0; }
     .retour { text-decoration: none; font-size: 15px; opacity: .85; }
     .retour:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
-    .marque { font: 400 22px/1 var(--logo); text-decoration: none; color: var(--blanc); white-space: nowrap; }
-    .marque .bal { color: var(--menthe); } .marque .et { color: var(--violet); }
+    .marque { font: 400 22px/1 var(--logo); text-decoration: none; color: var(--creme); white-space: nowrap; }
+    .marque .bal { color: var(--ocre); } .marque .et { color: var(--terre); }
     @media (max-width: 600px) { .retour { font-size: 14px; white-space: nowrap; } .marque { font-size: 18px; } }
     .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: center; padding: 48px 0 64px; }
     .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 99px; border: 1px solid rgba(255,255,255,.28); font-size: 14px; }
     .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 1px rgba(255,255,255,.4); }
     h1 { margin: 18px 0 14px; font: 800 clamp(35.2px, 5.6vw, 67.2px)/1 var(--font); letter-spacing: -.01em; }
     .chapo { margin: 0 0 28px; font-size: 19px; opacity: .85; max-width: 46ch; }
-    .cta { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 99px; background: var(--blanc); color: var(--carbone); font-weight: 600; text-decoration: none; }
+    .cta { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 99px; background: var(--creme); color: var(--carbone); font-weight: 600; text-decoration: none; }
     .cta:hover { background: var(--bg); color: var(--ink); }
     .cta svg { width: 18px; height: 18px; }
     /* Téléphone */

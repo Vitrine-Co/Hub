@@ -10,7 +10,7 @@
   <meta name="description" content="Création de sites vitrines pour artisans et commerçants à Soual, Castres et dans le Tarn. Dès 249 €, en ligne en 10 jours, pensés pour le téléphone."
     data-apres-offre="Création de sites vitrines pour artisans et commerçants à Soual, Castres et dans le Tarn. Dès 290 €, en ligne en 10 jours, pensés pour le téléphone.">
   <meta name="claude:viewport-fit-sides" content="cover">
-  <meta name="theme-color" content="#0f1417">
+  <meta name="theme-color" content="#18211c">
 
   <!-- ✏️ Adresse du site une fois en ligne (à changer si tu prends un nom de domaine) -->
   <link rel="canonical" href="https://vitrine-co.github.io/Hub/">
@@ -82,13 +82,15 @@
        Les couleurs de chaque projet sont dans son <article class="projet"> (attribut style).
        ========================================================= */
     :root {
-      /* Charte graphique Vitrine & Co (INSITU, octobre 2026) : 4 couleurs */
-      --carbone: #0f1417;            /* les fonds */
-      --violet: #6045f4;             /* la couleur principale (Violet Code) */
-      --menthe: #53e6d4;             /* les touches de peps (Menthe Néon) ; sur fond clair, on passe au violet */
-      --blanc: #eeeef0;              /* les textes (Blanc Écran) */
-      --degrade: linear-gradient(135deg, #6045f4 0%, #2a2a6e 34%, #0f1417 58%, #1d6b66 82%, #53e6d4 100%);  /* dégradé signature */
-      --ui: var(--blanc);            /* texte de l'interface (en-tête, barre du bas) */
+      /* Palette « Terre du Tarn » (décembre 2026) : remplace le violet et la menthe
+         de la charte INSITU par des couleurs plus chaleureuses et locales. 5 couleurs : */
+      --carbone: #18211c;            /* les fonds : vert très sombre (nom gardé pour ne rien casser) */
+      --terre: #c2603b;              /* la couleur principale : terre cuite (brique foraine, tuile canal) */
+      --ocre: #e2b264;               /* les touches de couleur : ocre ; sur fond clair, on passe à la terre cuite foncée */
+      --creme: #f3ece0;              /* les textes : crème (pierre, chaux) */
+      --vert: #1f3b2f;               /* les cartes d'information : vert profond (bords de l'Agout) */
+      --degrade: linear-gradient(135deg, #c2603b 0%, #6e3a24 34%, #18211c 58%, #3d5a3f 82%, #e2b264 100%);  /* dégradé signature */
+      --ui: var(--creme);            /* texte de l'interface (en-tête, barre du bas) */
       --font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;   /* tous les textes */
       --logo: "Major Mono Display", ui-monospace, monospace;               /* réservée au logo et au symbole */
       --ease: cubic-bezier(.22, .9, .25, 1);
@@ -112,7 +114,7 @@
     a { color: inherit; }
     [hidden] { display: none !important; }
     button { font: inherit; color: inherit; }
-    :focus-visible { outline: 2px solid var(--menthe); outline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--ocre); outline-offset: 3px; }
 
     /* =========================================================
        2. EN-TÊTE FIXE
@@ -129,13 +131,13 @@
     .logo-lien { grid-row: 1; grid-column: 1; justify-self: start; display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
     .head .links { grid-row: 1; grid-column: 2; }
     .accroche { grid-row: 2; grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.35; }
-    .accroche b { font-weight: 700; color: var(--menthe); }
+    .accroche b { font-weight: 700; color: var(--ocre); }
     .titre { grid-row: 3; grid-column: 1 / -1; margin: 0; font: 400 12px/1.35 var(--font); opacity: .72; letter-spacing: 0; }
-    /* Logo </VITRINE&CO> (charte) : Major Mono Display, « </ » et « > » en menthe, « & » en violet, le nom en blanc.
+    /* Logo </VITRINE&CO> : Major Mono Display, « </ » et « > » en ocre, « & » en terre cuite, le nom en crème.
        On ne le déforme pas, on ne change pas ses couleurs, pas d'ombre ni d'effet. Largeur mini à l'écran : 160 px. */
-    .logo { font: 400 25px/1 var(--logo); letter-spacing: 0; white-space: nowrap; color: var(--blanc); padding: 6px 0; }
-    .logo .bal { color: var(--menthe); }
-    .logo .et { color: var(--violet); }
+    .logo { font: 400 25px/1 var(--logo); letter-spacing: 0; white-space: nowrap; color: var(--creme); padding: 6px 0; }
+    .logo .bal { color: var(--ocre); }
+    .logo .et { color: var(--terre); }
     .links { display: flex; gap: 8px; }
     .pill {
       display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
@@ -306,10 +308,10 @@
       .info .desc { display: none; }
     }
 
-    /* --- Carte finale "contact" : le dégradé signature de la charte (violet en haut, menthe en bas) --- */
+    /* --- Carte finale "contact" : le dégradé signature (terre cuite en haut, ocre et vert en bas) --- */
     #contact { background:
-      radial-gradient(110% 75% at 0% 0%, rgba(96, 69, 244, .95) 0%, rgba(96, 69, 244, .35) 38%, transparent 66%),
-      radial-gradient(90% 60% at 100% 100%, rgba(83, 230, 212, .75) 0%, rgba(83, 230, 212, .18) 42%, transparent 66%),
+      radial-gradient(110% 75% at 0% 0%, rgba(194, 96, 59, .95) 0%, rgba(194, 96, 59, .35) 38%, transparent 66%),
+      radial-gradient(90% 60% at 100% 100%, rgba(226, 178, 100, .6) 0%, rgba(61, 90, 63, .35) 42%, transparent 66%),
       var(--carbone); }
     .end-body { position: relative; z-index: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 3cqw; padding-inline: 1cqw; }
     .end-body h2 { margin: 0; font: 800 clamp(20.8px, 6.7cqw, 36.8px)/1 var(--font); letter-spacing: -.025em; text-wrap: balance; }
@@ -461,16 +463,16 @@
     .mentions {
       width: min(560px, calc(100vw - 32px)); max-height: min(80svh, 720px); overflow: auto;
       padding: 28px 28px 24px; border: 0; border-radius: 18px;
-      background: var(--blanc); color: var(--carbone); font: 15px/1.55 var(--font);
+      background: var(--creme); color: var(--carbone); font: 15px/1.55 var(--font);
       box-shadow: 0 40px 90px -30px rgba(0,0,0,.8);
     }
-    .mentions::backdrop { background: rgba(15, 20, 23, .65); backdrop-filter: blur(4px); }
+    .mentions::backdrop { background: rgba(24, 33, 28, .65); backdrop-filter: blur(4px); }
     .mentions h2 { margin: 0 0 14px; font: 800 27.2px/1 var(--font); }
     .mentions h3 { margin: 18px 0 4px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; opacity: .72; }
     .mentions p { margin: 0; }
     .mentions .fermer { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(15,20,23,.25); background: none; cursor: pointer; font-size: 20px; line-height: 1; }
-    .mentions .fermer:hover { background: var(--carbone); color: var(--blanc); }
-    .mentions a { color: var(--violet); }
+    .mentions .fermer:hover { background: var(--carbone); color: var(--creme); }
+    .mentions a { color: var(--terre); }
 
     /* =========================================================
        3 bis. FOND STUDIO : un dégradé lisse aux couleurs du projet,
@@ -481,9 +483,9 @@
       position: absolute; inset: 0; opacity: 0;
       background:
         radial-gradient(ellipse 62% 58% at 50% 46%,
-          color-mix(in srgb, var(--sbg) 50%, #1b2429) 0%,
-          color-mix(in srgb, var(--sbg) 28%, #12181c) 58%,
-          color-mix(in srgb, var(--sbg) 12%, #0a0e10) 100%);
+          color-mix(in srgb, var(--sbg) 50%, #232a24) 0%,
+          color-mix(in srgb, var(--sbg) 28%, #171d19) 58%,
+          color-mix(in srgb, var(--sbg) 12%, #0c0f0d) 100%);
       background-size: cover; background-position: center;
     }
     /* La nouvelle couleur apparaît PAR-DESSUS l'ancienne (fondu enchaîné, sans flash) */
@@ -512,12 +514,12 @@
       font-size: 13px; font-weight: 500; opacity: .72; white-space: nowrap; transition: opacity .25s, background .25s;
     }
     .filter:hover { opacity: 1; }
-    .filter.is-on { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--menthe) 55%, transparent); }
+    .filter.is-on { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ocre) 55%, transparent); }
     .progress { display: flex; align-items: center; gap: 14px; font-size: 13px; font-variant-numeric: tabular-nums; opacity: .85; }
     .dots { display: flex; gap: 6px; flex: 1; max-width: 360px; }
     .dot { flex: 1; height: 24px; border: 0; padding: 0; background: none; cursor: pointer; position: relative; }
     .dot::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: currentColor; opacity: .22; border-radius: 2px; transition: opacity .3s; }
-    .dot.is-on::before { opacity: 1; background: var(--menthe); }
+    .dot.is-on::before { opacity: 1; background: var(--ocre); }
     .dot:hover::before { opacity: .55; }
     .arrows { display: flex; gap: 8px; }
     .arrow {
@@ -735,7 +737,7 @@
             Pour supprimer l'offre plus tôt : effacez le <p class="promo"> et les <del>.
          ================================================================= -->
     <section class="slide offres-carte" id="offres" data-categorie="*" aria-roledescription="carte" aria-label="Offres et tarifs"
-      style="--bg:#eeeef0; --ink:#0f1417; --accent:#6045f4; --on-accent:#eeeef0">
+      style="--bg:#f3ece0; --ink:#1f1a16; --accent:#a4441f; --on-accent:#f3ece0">
       <div class="face offres">
         <div class="top"><span class="index" aria-hidden="true"><b>€</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span><span class="badge">Offres</span></div>
         <div class="off-body">
@@ -817,7 +819,7 @@
             </div>
          ================================================================= -->
     <section class="slide" id="qui" data-categorie="tous" aria-roledescription="carte" aria-label="Qui je suis"
-      style="--bg:#0f1417; --ink:#eeeef0; --accent:#53e6d4; --on-accent:#0f1417">
+      style="--bg:#1f3b2f; --ink:#f3ece0; --accent:#e2b264; --on-accent:#1f1a16">
       <div class="face info-carte">
         <div class="top"><span class="index" aria-hidden="true"><b>D</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span><span class="badge">Qui je suis</span></div>
         <div class="ic-body">
@@ -837,7 +839,7 @@
          📌 CARTE « MÉTHODE » : les étapes et leurs délais (10 jours au total).
          ================================================================= -->
     <section class="slide" id="methode" data-categorie="tous" aria-roledescription="carte" aria-label="Méthode"
-      style="--bg:#6045f4; --ink:#eeeef0; --accent:#53e6d4; --on-accent:#0f1417">
+      style="--bg:#b4532f; --ink:#fbf6ee; --accent:#f6d79a; --on-accent:#1f1a16">
       <div class="face info-carte">
         <div class="top"><span class="index" aria-hidden="true"><b>4</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span><span class="badge">Méthode</span></div>
         <div class="ic-body">
@@ -861,7 +863,7 @@
             propriété du site…), puis retire la ligne « Réponses à valider ».
          ================================================================= -->
     <section class="slide" id="faq" data-categorie="tous" aria-roledescription="carte" aria-label="Questions fréquentes"
-      style="--bg:#0f1417; --ink:#eeeef0; --accent:#53e6d4; --on-accent:#0f1417">
+      style="--bg:#2b2420; --ink:#f3ece0; --accent:#e2b264; --on-accent:#1f1a16">
       <div class="face info-carte">
         <div class="top"><span class="index" aria-hidden="true"><b>?</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span><span class="badge">Questions</span></div>
         <div class="ic-body faq-body">
@@ -891,7 +893,7 @@
             L'adresse qui REÇOIT les messages se règle sur web3forms.com.
          ================================================================= -->
     <section class="slide end" id="contact" data-categorie="*" aria-roledescription="carte" aria-label="Contact"
-      style="--bg:#0f1417; --ink:#eeeef0; --accent:#eeeef0; --on-accent:#0f1417">
+      style="--bg:#18211c; --ink:#f3ece0; --accent:#f3ece0; --on-accent:#18211c">
       <div class="face end">
         <div class="top"><span class="index" aria-hidden="true"><b>&amp;</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span><span class="badge">Contact</span></div>
         <div class="end-body">
