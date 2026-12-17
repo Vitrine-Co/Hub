@@ -93,8 +93,8 @@
       --logo: "Major Mono Display", ui-monospace, monospace;               /* réservée au logo et au symbole */
       --ease: cubic-bezier(.22, .9, .25, 1);
       --gx: max(5vw, 20px, env(safe-area-inset-left, 0px));  /* marge latérale */
-      --top: calc(env(safe-area-inset-top, 0px) + 96px);      /* espace réservé à l'en-tête (la carte se centre dans l'espace restant) */
-      --bottom: calc(env(safe-area-inset-bottom, 0px) + 158px); /* espace réservé à la barre du bas */
+      --top: calc(env(safe-area-inset-top, 0px) + 128px);     /* espace réservé à l'en-tête (la carte se centre dans l'espace restant) */
+      --bottom: calc(env(safe-area-inset-bottom, 0px) + 178px); /* espace réservé à la barre du bas */
       --px: clamp(12px, 2vw, 30px);    /* de combien les cartes du dessous dépassent tout autour */
       --tilt: 1;                       /* intensité de l'inclinaison des cartes du dessous */
     }
@@ -120,18 +120,22 @@
     .head {
       position: fixed; inset: 0 0 auto; z-index: 10;
       padding: calc(env(safe-area-inset-top, 0px) + 24px) var(--gx) 0;
-      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 20px;
       pointer-events: none;
     }
-    .head > * { pointer-events: auto; }
-    .brand { margin: 0; font: inherit; }   /* h1 : titre principal de la page (SEO) */
-    .brand a { text-decoration: none; display: flex; align-items: center; gap: 22px; }
+    .head > *, .logo-lien { pointer-events: auto; }
+    /* Logo et nav sur la 1re ligne ; phrase prix puis H1 dessous, sur toute la largeur */
+    .brand { display: contents; }
+    .logo-lien { grid-row: 1; grid-column: 1; justify-self: start; display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+    .head .links { grid-row: 1; grid-column: 2; }
+    .accroche { grid-row: 2; grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.35; }
+    .accroche b { font-weight: 700; color: var(--menthe); }
+    .titre { grid-row: 3; grid-column: 1 / -1; margin: 0; font: 400 12px/1.35 var(--font); opacity: .72; letter-spacing: 0; }
     /* Logo </VITRINE&CO> (charte) : Major Mono Display, « </ » et « > » en menthe, « & » en violet, le nom en blanc.
        On ne le déforme pas, on ne change pas ses couleurs, pas d'ombre ni d'effet. Largeur mini à l'écran : 160 px. */
     .logo { font: 400 25px/1 var(--logo); letter-spacing: 0; white-space: nowrap; color: var(--blanc); padding: 6px 0; }
     .logo .bal { color: var(--menthe); }
     .logo .et { color: var(--violet); }
-    .brand a > span { font-size: 13px; opacity: .75; max-width: 34ch; line-height: 1.35; }
     .links { display: flex; gap: 8px; }
     .pill {
       display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px;
@@ -510,7 +514,7 @@
        5. GRAND ÉCRAN
        ========================================================= */
     @media (min-width: 960px) {
-      :root { --top: calc(env(safe-area-inset-top, 0px) + 104px); --bottom: calc(env(safe-area-inset-bottom, 0px) + 118px); --px: clamp(18px, 2.2vw, 30px); }
+      :root { --top: calc(env(safe-area-inset-top, 0px) + 128px); --bottom: calc(env(safe-area-inset-bottom, 0px) + 136px); --px: clamp(18px, 2.2vw, 30px); }
       .foot { grid-template-columns: auto minmax(0, 1fr) auto; }
       .filters { grid-column: auto; }
       .progress { justify-content: center; }
@@ -522,15 +526,18 @@
     @media (max-width: 600px) {
       :root {
         --gx: max(16px, env(safe-area-inset-left, 0px));
-        --top: calc(env(safe-area-inset-top, 0px) + 70px);
-        --bottom: calc(env(safe-area-inset-bottom, 0px) + 98px);
+        --top: calc(env(safe-area-inset-top, 0px) + 128px);
+        --bottom: calc(env(safe-area-inset-bottom, 0px) + 118px);
       }
       .legal-nom { display: none; }
       :root {
         --px: 9px;
       }
-      .head { padding-top: calc(env(safe-area-inset-top, 0px) + 14px); }
-      .brand a > span { display: none; }
+      .head { padding-top: calc(env(safe-area-inset-top, 0px) + 12px); }
+      .accroche { font-size: 13px; line-height: 1.3; }
+      .accroche .sep { display: none; }
+      .accroche b { display: block; }        /* téléphone : le prix passe sur sa propre ligne */
+      .titre { font-size: 11px; }
       .logo { font-size: 20px; }
       .pill { min-height: 38px; padding: 0 14px; font-size: 13px; }
       .pill .ig-name, .pill .ct-txt { display: none; }
@@ -558,7 +565,8 @@
     .astuce {
       --ah: calc(100svh - var(--top) - var(--bottom));
       --w: min(calc(var(--ah) * 5 / 7), 84vw, 500px);
-      position: fixed; left: 0; right: 0; z-index: 2; margin: 0; text-align: center; pointer-events: none;
+      position: fixed; left: 0; right: 0; z-index: 2; margin: 0 auto; width: fit-content; max-width: calc(100vw - 2 * var(--gx)); text-align: center; pointer-events: none;
+      padding: 3px 12px; border-radius: 99px; background: color-mix(in srgb, var(--carbone) 78%, transparent);   /* lisible même devant une carte claire */
       top: max(calc(var(--top) - 26px), calc(var(--top) + (var(--ah) - var(--w) * 7 / 5) / 2 - 34px));
       font-size: 13px; opacity: .8; transition: opacity .6s ease;
       animation: astuce 2.4s ease-in-out 1.2s 3;
@@ -600,10 +608,13 @@
   <!-- ======================== EN-TÊTE ======================== -->
   <a class="sauter" href="#rail" id="sauter">Voir toutes les cartes en liste</a>
   <header class="head">
-    <h1 class="brand"><a href="#" data-goto="0">
-      <b class="logo" aria-label="Vitrine &amp; Co"><span class="bal" aria-hidden="true">&lt;/</span><span aria-hidden="true">vitrine</span><span class="et" aria-hidden="true">&amp;</span><span aria-hidden="true">co</span><span class="bal" aria-hidden="true">&gt;</span></b>
-      <span>Création de sites vitrines pour artisans et commerçants, à Soual et dans le Tarn.</span>
-    </a></h1>
+    <div class="brand">
+      <a class="logo-lien" href="#" data-goto="0" aria-label="Vitrine &amp; Co, retour à la première carte"><b class="logo"><span class="bal" aria-hidden="true">&lt;/</span><span aria-hidden="true">vitrine</span><span class="et" aria-hidden="true">&amp;</span><span aria-hidden="true">co</span><span class="bal" aria-hidden="true">&gt;</span></b></a>
+      <!-- H1 : le vrai titre de la page pour Google (texte visible, discret) -->
+      <h1 class="titre">Création de sites vitrines pour artisans et commerçants à Soual (Tarn)</h1>
+      <!-- ✏️ Phrase sous le logo. data-apres-offre = texte remis tout seul après la fin de l'offre de lancement -->
+      <p class="accroche">Sites vitrines pour artisans du Tarn<span class="sep"> · </span><b data-apres-offre="dès 290 € · en ligne en 10 jours">dès 249 € · en ligne en 10 jours</b></p>
+    </div>
     <nav class="links" aria-label="Contact">
       <!-- ✏️ "Me contacter" amène à la dernière carte (contact) -->
       <!-- Bouton vue liste / vue paquet (accessibilité : tout voir d'un coup, sans glisser) -->
