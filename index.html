@@ -401,10 +401,6 @@
     .qui-haut { display: grid; grid-template-columns: 31cqw minmax(0, 1fr); gap: 4cqw; align-items: end; }
     .photo { margin: 0; aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; }
     .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .photo-vide { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4cqw;
-      border: 1px dashed color-mix(in srgb, var(--ink) 50%, transparent); border-radius: 8px;
-      background: color-mix(in srgb, var(--ink) 6%, transparent); font-size: clamp(10px, 2.5cqw, 12px); }
-    .photo-vide svg { width: 40%; opacity: .6; }
     .zone-titre { margin: 0 0 1.4cqw; font-size: clamp(10px, 2.5cqw, 12px); letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
     .zone { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.4cqw; }
     .zone li { font-size: clamp(11px, 2.8cqw, 13px); font-weight: 500; padding: 1cqw 2.4cqw; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); }
@@ -767,23 +763,21 @@
 
 
     <!-- =================================================================
-         📌 CARTE « QUI JE SUIS » : ta photo et ta zone d'intervention.
-         ✏️ PHOTO : mets ta photo dans le dossier du site (ex : photo-dimitri.webp,
-            format portrait, environ 600 × 750 px), puis remplace tout le bloc
-            <div class="photo-vide"> … </div> par :
-            <img src="photo-dimitri.webp" alt="Dimitri Couilleaux" width="600" height="750" loading="lazy">
+         📌 CARTE « QUI JE SUIS » : présentation et zone d'intervention.
+         ✏️ PHOTO (pas encore fournie, donc pas de bloc photo) : le jour où tu en as une,
+            mets-la dans img/ (WebP, 400 px de large maxi, moins de 60 Ko), puis remplace
+            <h2>Dimitri…</h2> ci-dessous par :
+            <div class="qui-haut">
+              <figure class="photo"><img src="img/dimitri.webp" alt="Dimitri Couilleaux, créateur de Vitrine &amp; Co" width="400" height="500" loading="lazy"></figure>
+              <h2>Dimitri, créateur de sites à Soual.</h2>
+            </div>
          ================================================================= -->
     <section class="slide" id="qui" data-categorie="tous" aria-roledescription="carte" aria-label="Qui je suis"
       style="--bg:#0f1417; --ink:#eeeef0; --accent:#53e6d4; --on-accent:#0f1417">
       <div class="face info-carte">
         <div class="top"><span class="index" aria-hidden="true"><b>D</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span><span class="badge">Qui je suis</span></div>
         <div class="ic-body">
-          <div class="qui-haut">
-            <figure class="photo">
-              <div class="photo-vide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.7 3.7-5.6 7.2-5.6s6.3 1.9 7.2 5.6"/></svg><span>Ta photo ici</span></div>
-            </figure>
-            <h2>Dimitri, créateur de sites à Soual.</h2>
-          </div>
+          <h2>Dimitri, créateur de sites à Soual.</h2>
           <p>Je crée des sites vitrines pour les artisans et commerçants du Tarn. Un seul interlocuteur, du premier appel à la mise en ligne, et toujours joignable ensuite.</p>
           <div>
             <p class="zone-titre">Zone d'intervention</p>
