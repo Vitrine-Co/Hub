@@ -418,13 +418,36 @@
     .ic-body > .zone-note { font-size: clamp(11px, 2.8cqw, 14px); opacity: .85; }
 
     .etapes { list-style: none; margin: 0; padding: 0; counter-reset: etape; border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
-    .etapes li { display: grid; grid-template-columns: 7cqw minmax(0, 1fr) auto; column-gap: 3cqw; align-items: baseline; padding: 2.6cqw 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
+    .etapes li { display: grid; grid-template-columns: 7cqw minmax(0, 1fr) auto; column-gap: 3cqw; align-items: baseline; padding: 1.9cqw 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
     .etapes li::before { counter-increment: etape; content: counter(etape); grid-row: span 2; font: 800 clamp(16px, 5.1cqw, 25.6px)/1 var(--font); color: var(--accent); }
     .etapes h3 { margin: 0; font: 700 clamp(14px, 4.1cqw, 21px)/1.1 var(--font); }
     .etapes .delai { font-size: clamp(10px, 2.6cqw, 13px); white-space: nowrap; padding: .7cqw 2.2cqw; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); }
     .etapes p { grid-column: 2 / -1; margin: .8cqw 0 0; font-size: clamp(11px, 2.9cqw, 14px); line-height: 1.4; opacity: .85; }
 
     .faq-body { justify-content: flex-start; padding-top: 2cqw; }
+
+    /* Cartes d'information sur petit écran : tout le texte doit tenir dans la carte (sans chevaucher les coins) */
+    @container (max-width: 400px) {
+      .ic-body { gap: 2.4cqw; }
+      .etapes p { font-size: 11px; line-height: 1.3; margin-top: .4cqw; }
+      .etapes li { padding: 1.6cqw 0; }
+      .end-body { gap: 2cqw; }
+      .form { gap: 1.6cqw 3cqw; }
+      .champ textarea { height: 44px; }
+    }
+    @container (max-width: 300px) {
+      .etapes p { display: none; }          /* très petite carte : on garde les étapes et leurs délais */
+      .champ span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }  /* libellés gardés pour les lecteurs d'écran ; le texte d'exemple reste visible */
+      .joindre > span { display: none; }
+      .end-body h2 { font-size: 19px; }
+      .off-body h2 { font-size: 18px; }
+      .formules .detail { font-size: 11px; line-height: 1.3; }
+    }
+    @container (max-width: 270px) {
+      .formules .detail { display: none; }
+      .qui-texte { display: none; }
+      .zone-note { display: none; }
+    }
     .faq { min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
     .faq details { border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
     .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 3cqw; padding: 2.6cqw 0; font: 700 clamp(13px, 3.8cqw, 18px)/1.2 var(--font); }
@@ -799,7 +822,7 @@
         <div class="top"><span class="index" aria-hidden="true"><b>D</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span><span class="badge">Qui je suis</span></div>
         <div class="ic-body">
           <h2>Dimitri, créateur de sites à Soual.</h2>
-          <p>Je crée des sites vitrines pour les artisans et commerçants du Tarn. Un seul interlocuteur, du premier appel à la mise en ligne, et toujours joignable ensuite.</p>
+          <p class="qui-texte">Je crée des sites vitrines pour les artisans et commerçants du Tarn. Un seul interlocuteur, du premier appel à la mise en ligne, et toujours joignable ensuite.</p>
           <div>
             <p class="zone-titre">Zone d'intervention</p>
             <ul class="zone"><li>Soual</li><li>Castres</li><li>Mazamet</li><li>Lavaur</li><li>Graulhet</li><li>Albi</li></ul>
