@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="fr" data-type="place" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Facecoop | Coiffure & Barbier à Montauban</title>
+<meta name="description" content="Salon de coiffure et barbier à Montauban : coupe femme et homme, coloration, balayage, taille de barbe. Du mardi au samedi.">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="place">
+<meta name="page-kind" content="place">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..600&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #f7f3ec; --p-surface: #ede6da; --p-ink: #2a2622; --p-muted: #665e55;
+  --p-accent: #87661c; --p-accent-ink: #f7f3ec; --p-action: #87661c; --p-action-ink: #f7f3ec;
+  --p-inv-bg: #2a2622; --p-inv-surface: #36322e; --p-inv-ink: #f7f3ec; --p-inv-muted: #b5aea5;
+  --p-inv-accent: #d2ad5c; --p-inv-accent-ink: #2a2622; --p-inv-action: #d2ad5c; --p-inv-action-ink: #2a2622;
+  --font-display: "Literata", Georgia, serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+}
+</style>
+<!-- page CSS: section rhythm, hero, cards, compositions and the two dialogs -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="vc-maquette" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;background:#111;color:#fff;font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:12px 40px 12px 14px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:640px;margin:0 auto">
+<b>Maquette gratuite pour Facecoop</b>, faite par Dimitri (Vitrine &amp; Co). Ce n'est pas votre site officiel : textes, photos et avis sont des exemples, à remplacer par les vôtres.
+<a href="tel:+33628517237" style="color:#ffd27a">06 28 51 72 37</a> ·
+<a href="https://vitrine-co.github.io/Hub/" style="color:#ffd27a">mes autres sites</a>
+<button onclick="this.parentNode.remove()" aria-label="Fermer" style="position:absolute;top:6px;right:8px;background:none;border:0;color:#fff;font-size:20px;cursor:pointer">×</button>
+</div>
+
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top">
+      <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>
+      Facecoop
+    </a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <div class="nav__item"><a class="nav__link" href="#prestations">Prestations</a></div>
+      <div class="nav__item"><a class="nav__link" href="#salon">Salon</a></div>
+      <div class="nav__item"><a class="nav__link" href="#tarifs">Tarifs</a></div>
+      <div class="nav__item"><a class="nav__link" href="#galerie">Galerie</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visit">Contact</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#rendez-vous" data-booking>Prendre rendez-vous</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ACCUEIL -->
+  <section class="hero hero--place" id="accueil" aria-labelledby="hero-h">
+    <img class="hero__bg" src="https://vitrine-co.github.io/site-coiffure/assets/img/salon-interieur.jpg" width="2000" height="1333" srcset="https://vitrine-co.github.io/site-coiffure/assets/img/salon-interieur-1000.jpg 1000w, https://vitrine-co.github.io/site-coiffure/assets/img/salon-interieur.jpg 2000w" sizes="(max-width: 639px) 100vw, 2000px" alt="Le salon : fauteuils de coiffure roses devant un grand miroir éclairé" style="--ly-pos: 50% 58%" fetchpriority="high">
+    <div class="wrap">
+      <div class="hero-text">
+        <div class="hero__text">
+          <h1 id="hero-h">Salon de coiffure et barbier à Montauban</h1>
+          <p class="hero__lead">Coupe, couleur et barbe pour femmes et hommes. Un salon moderne dédié à votre bien-être, à la pointe des tendances.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#rendez-vous" data-booking>Prendre rendez-vous</a>
+            <a class="btn btn--secondary" href="#tarifs">Voir les tarifs</a>
+          </div>
+        </div>
+      </div>
+      <dl class="hero-info">
+        <div>
+          <dt>Aujourd’hui</dt>
+          <dd><span class="status" data-status>Du mardi au samedi</span></dd>
+        </div>
+        <div>
+          <dt>Horaires</dt>
+          <dd>Mar – ven <span class="nowrap">09:00 – 19:00</span><br>Samedi <span class="nowrap">08:30 – 18:00</span></dd>
+        </div>
+        <div>
+          <dt>Adresse</dt>
+          <dd><a class="u-link" href="https://www.google.com/maps/search/?api=1&amp;query=82000%20Montauban" target="_blank" rel="noopener">82000 Montauban</a></dd>
+        </div>
+        <div>
+          <dt>Tarifs</dt>
+          <dd>Coupe femme dès 35 €<br>Coupe homme dès 25 €</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- PRESTATIONS -->
+  <section class="section ground-surface" id="prestations" aria-labelledby="prestations-h">
+    <div class="wrap">
+      <div class="offer-head">
+        <h2 id="prestations-h">Nos prestations</h2>
+        <p class="head-aside">Des formules adaptées à toutes vos envies, pour femmes et hommes. <a class="link" href="#tarifs">Voir les tarifs</a></p>
+      </div>
+      <div class="grid services">
+        <a class="service m-zoom span-4" href="#tarifs">
+          <div class="service__media"><img src="https://vitrine-co.github.io/site-coiffure/assets/img/presta-femme-v.jpg" width="800" height="1000" srcset="https://vitrine-co.github.io/site-coiffure/assets/img/presta-femme-v-240.jpg 240w, https://vitrine-co.github.io/site-coiffure/assets/img/presta-femme-v-600.jpg 600w, https://vitrine-co.github.io/site-coiffure/assets/img/presta-femme-v.jpg 800w" sizes="(max-width: 639px) 116px, 800px" alt="Coiffeuse réalisant des boucles au fer sur cheveux longs" loading="lazy"></div>
+          <div class="service__body">
+            <h3>Coiffure femme</h3>
+            <p>Shampoing, coupe et brushing, cheveux courts ou longs.</p>
+            <span class="service__price">Dès 35 €</span>
+          </div>
+        </a>
+        <a class="service m-zoom span-4" href="#tarifs">
+          <div class="service__media"><img src="https://vitrine-co.github.io/site-coiffure/assets/img/presta-barbier-v.jpg" width="640" height="800" srcset="https://vitrine-co.github.io/site-coiffure/assets/img/presta-barbier-v-240.jpg 240w, https://vitrine-co.github.io/site-coiffure/assets/img/presta-barbier-v-600.jpg 600w, https://vitrine-co.github.io/site-coiffure/assets/img/presta-barbier-v.jpg 640w" sizes="(max-width: 639px) 116px, 640px" alt="Barbier taillant une coupe homme à la tondeuse" loading="lazy"></div>
+          <div class="service__body">
+            <h3>Coiffure et barbier homme</h3>
+            <p>Coupe, taille de barbe traditionnelle ou combo coupe et barbe.</p>
+            <span class="service__price">Dès 20 €</span>
+          </div>
+        </a>
+        <a class="service m-zoom span-4" href="#tarifs">
+          <div class="service__media"><img src="https://vitrine-co.github.io/site-coiffure/assets/img/presta-soins-v.jpg" width="640" height="800" srcset="https://vitrine-co.github.io/site-coiffure/assets/img/presta-soins-v-240.jpg 240w, https://vitrine-co.github.io/site-coiffure/assets/img/presta-soins-v-600.jpg 600w, https://vitrine-co.github.io/site-coiffure/assets/img/presta-soins-v.jpg 640w" sizes="(max-width: 639px) 116px, 640px" alt="Shampoing et soin au bac" loading="lazy"></div>
+          <div class="service__body">
+            <h3>Coloration et soins</h3>
+            <p>Coloration végétale, balayage et soin profond traitant.</p>
+            <span class="service__price">Dès 20 €</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOTRE SALON -->
+  <section class="section" id="salon" aria-labelledby="salon-h">
+    <div class="wrap">
+      <div class="grid story-row">
+        <div class="story">
+          <h2 id="salon-h">Votre salon de coiffure</h2>
+          <p>Installés au cœur de la ville, nous vous accueillons dans une ambiance chaleureuse et raffinée. Notre équipe de professionnels met son expertise à votre service pour révéler votre personnalité à travers une coupe sur-mesure.</p>
+          <p>Soins capillaires d’exception, coloration végétale, taille de barbe traditionnelle ou relooking complet : nous utilisons des produits de haute qualité respectueux de vos cheveux et de la nature.</p>
+          <ul class="facts">
+            <li><span>Pour qui</span><span>Femmes, hommes et étudiants</span></li>
+            <li><span>Savoir-faire</span><span>Coupe sur-mesure, couleur, barbe</span></li>
+            <li><span>Produits</span><span>Respectueux du cheveu et de la nature</span></li>
+            <li><span>Ouverture</span><span>Du mardi au samedi</span></li>
+          </ul>
+        </div>
+        <figure class="story__photo">
+          <img src="https://vitrine-co.github.io/site-coiffure/assets/img/salon-lumiere-v.jpg" width="933" height="933" srcset="https://vitrine-co.github.io/site-coiffure/assets/img/salon-lumiere-v-600.jpg 600w, https://vitrine-co.github.io/site-coiffure/assets/img/salon-lumiere-v.jpg 933w" sizes="(max-width: 639px) 100vw, 933px" alt="Salon lumineux avec postes de coiffage, grandes fenêtres et produits en vitrine" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARIFS & PRESTATIONS -->
+  <section class="section ground-surface" id="tarifs" aria-labelledby="tarifs-h">
+    <div class="wrap">
+      <div class="offer-head">
+        <h2 id="tarifs-h">Nos tarifs et prestations</h2>
+        <p class="head-aside">Des formules adaptées à toutes vos envies. <a class="link" href="#rendez-vous" data-booking>Réserver un créneau</a></p>
+      </div>
+      <div class="grid offer-row">
+        <div class="offer-groups">
+          <div class="offer-group">
+            <h3 class="t-label">Coiffure femme</h3>
+            <ul class="rows">
+              <li><span class="rows__name">Shampoing, coupe et brushing, cheveux courts</span><span class="rows__value">35 €</span></li>
+              <li><span class="rows__name">Shampoing, coupe et brushing, cheveux longs</span><span class="rows__value">45 €</span></li>
+              <li><span class="rows__name">Coloration ou balayage</span><span class="rows__value">À partir de 55 €</span></li>
+              <li><span class="rows__name">Soin profond traitant</span><span class="rows__value">20 €</span></li>
+            </ul>
+          </div>
+          <div class="offer-group">
+            <h3 class="t-label">Coiffure et barbier homme</h3>
+            <ul class="rows">
+              <li><span class="rows__name">Coupe homme, shampoing inclus</span><span class="rows__value">25 €</span></li>
+              <li><span class="rows__name">Taille de barbe traditionnelle</span><span class="rows__value">20 €</span></li>
+              <li><span class="rows__name">Combo coupe et barbe</span><span class="rows__value">40 €</span></li>
+              <li><span class="rows__name">Étudiant (moins de 20 ans)</span><span class="rows__value">20 €</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="offer-pair">
+          <a class="photo-link m-zoom" href="#rendez-vous" data-booking aria-label="Soin au bac : prendre rendez-vous">
+            <img src="https://vitrine-co.github.io/site-coiffure/assets/img/soin-bac-v.jpg" width="600" height="967" srcset="https://vitrine-co.github.io/site-coiffure/assets/img/soin-bac-600.jpg 600w, https://vitrine-co.github.io/site-coiffure/assets/img/soin-bac-v.jpg 600w" sizes="(max-width: 639px) 100vw, 600px" alt="Coiffeuse faisant un shampoing au bac" loading="lazy">
+          </a>
+          <a class="photo-link m-zoom" href="#rendez-vous" data-booking aria-label="Coupe homme : prendre rendez-vous">
+            <img src="https://vitrine-co.github.io/site-coiffure/assets/img/coupe-homme-v.jpg" width="578" height="933" srcset="https://vitrine-co.github.io/site-coiffure/assets/img/coupe-homme-600.jpg 600w, https://vitrine-co.github.io/site-coiffure/assets/img/coupe-homme-v.jpg 578w" sizes="(max-width: 639px) 100vw, 578px" alt="Coupe homme aux ciseaux, vue de dos" loading="lazy">
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIE -->
+  <section class="section" id="galerie" aria-labelledby="galerie-h">
+    <div class="wrap">
+      <div class="offer-head">
+        <h2 id="galerie-h">Nos réalisations</h2>
+        <p class="head-aside">Un aperçu de notre savoir-faire en images. <a class="link" href="#tarifs">Voir les tarifs</a></p>
+      </div>
+      <div class="gallery">
+        <a class="photo-link m-zoom gallery__a" href="#tarifs" aria-label="Coupe et brushing : voir les tarifs">
+          <img src="https://vitrine-co.github.io/site-coiffure/assets/img/coupe-brushing-v.jpg" width="668" height="668" srcset="https://vitrine-co.github.io/site-coiffure/assets/img/coupe-brushing-600.jpg 600w, https://vitrine-co.github.io/site-coiffure/assets/img/coupe-brushing-v.jpg 668w" sizes="(max-width: 639px) 100vw, 668px" alt="Coupe et brushing : cheveux longs ondulés, vue de dos" loading="lazy">
+        </a>
+        <a class="photo-link m-zoom" href="#tarifs" aria-label="Barbier traditionnel : voir les tarifs">
+          <img src="https://vitrine-co.github.io/site-coiffure/assets/img/barbier-v.jpg" width="527" height="667" srcset="https://vitrine-co.github.io/site-coiffure/assets/img/barbier-v-300.jpg 300w, https://vitrine-co.github.io/site-coiffure/assets/img/barbier-600.jpg 600w, https://vitrine-co.github.io/site-coiffure/assets/img/barbier-v.jpg 527w" sizes="(max-width: 639px) 50vw, 527px" alt="Barbier traditionnel : rasage au coupe-chou" loading="lazy">
+        </a>
+        <a class="photo-link m-zoom" href="#tarifs" aria-label="Balayage lumineux : voir les tarifs">
+          <img src="https://vitrine-co.github.io/site-coiffure/assets/img/balayage-v.jpg" width="387" height="668" srcset="https://vitrine-co.github.io/site-coiffure/assets/img/balayage-v-300.jpg 300w, https://vitrine-co.github.io/site-coiffure/assets/img/balayage-600.jpg 600w, https://vitrine-co.github.io/site-coiffure/assets/img/balayage-v.jpg 387w" sizes="(max-width: 639px) 50vw, 387px" alt="Balayage lumineux séché au sèche-cheveux" loading="lazy">
+        </a>
+        <a class="photo-link m-zoom" href="#tarifs" aria-label="Chignon : voir les tarifs">
+          <img src="https://vitrine-co.github.io/site-coiffure/assets/img/chignon-v.jpg" width="640" height="640" srcset="https://vitrine-co.github.io/site-coiffure/assets/img/chignon-v-300.jpg 300w, https://vitrine-co.github.io/site-coiffure/assets/img/chignon-v-600.jpg 600w, https://vitrine-co.github.io/site-coiffure/assets/img/chignon-v.jpg 640w" sizes="(max-width: 639px) 50vw, 640px" alt="Coiffeuse réalisant un chignon" loading="lazy">
+        </a>
+        <a class="photo-link m-zoom" href="#tarifs" aria-label="Dégradé homme : voir les tarifs">
+          <img src="https://vitrine-co.github.io/site-coiffure/assets/img/degrade-v.jpg" width="640" height="640" srcset="https://vitrine-co.github.io/site-coiffure/assets/img/degrade-v-300.jpg 300w, https://vitrine-co.github.io/site-coiffure/assets/img/degrade-v-600.jpg 600w, https://vitrine-co.github.io/site-coiffure/assets/img/degrade-v.jpg 640w" sizes="(max-width: 639px) 50vw, 640px" alt="Barbier réalisant un dégradé à la tondeuse" loading="lazy">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & HORAIRES -->
+  <section class="section ground-surface" id="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <div class="offer-head visit-top">
+        <h2 id="visit-h">Contact et horaires</h2>
+        <p class="head-aside">Venez nous rendre visite ou prenez rendez-vous.</p>
+      </div>
+      <p class="type-moment"><a class="type-moment__link" href="https://www.google.com/maps/search/?api=1&amp;query=82000%20Montauban" target="_blank" rel="noopener">Montauban</a></p>
+      <div class="grid visit-row">
+        <div class="visit-card">
+          <div class="visit__cols">
+            <div class="visit__col">
+              <p class="t-label">Informations</p>
+              <address class="visit__address">82000 Montauban</address>
+              <p class="visit__line">Téléphone : <a class="u-link" href="tel:+33632371483">06 32 37 14 83</a></p>
+              <p class="visit__line"><a class="u-link" href="mailto:votre-email@exemple.fr">votre-email@exemple.fr</a></p>
+            </div>
+            <div class="visit__col">
+              <p class="t-label">Horaires d’ouverture</p>
+              <dl class="hours" data-tz="Europe/Paris">
+                <dt data-days="tue-fri">Mardi – vendredi</dt><dd>09:00 – 19:00</dd>
+                <dt data-days="sat">Samedi</dt><dd>08:30 – 18:00</dd>
+                <dt data-days="sun,mon">Dimanche et lundi</dt><dd>Fermé</dd>
+              </dl>
+            </div>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--secondary" href="https://www.google.com/maps/search/?api=1&amp;query=82000%20Montauban" target="_blank" rel="noopener">Itinéraire Google Maps</a>
+          </div>
+        </div>
+        <figure class="visit__photo">
+          <img src="https://vitrine-co.github.io/site-coiffure/assets/img/salon-postes.jpg" width="1200" height="800" srcset="https://vitrine-co.github.io/site-coiffure/assets/img/salon-postes-600.jpg 600w, https://vitrine-co.github.io/site-coiffure/assets/img/salon-postes.jpg 1200w" sizes="(max-width: 639px) 100vw, 1200px" alt="Postes de coiffage avec miroirs ronds éclairés et fauteuils noirs" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Prendre rendez-vous en ligne</h2><p class="t-lead">Choisissez votre prestation et votre créneau, du mardi au samedi.</p></div>
+        <a class="btn btn--primary" href="#rendez-vous" data-booking>Prendre rendez-vous</a>
+      </div>
+      <div class="close__media"><img src="https://vitrine-co.github.io/site-coiffure/assets/img/outils.jpg" width="2000" height="1148" srcset="https://vitrine-co.github.io/site-coiffure/assets/img/outils-600.jpg 600w, https://vitrine-co.github.io/site-coiffure/assets/img/outils.jpg 2000w" sizes="(max-width: 639px) 100vw, 2000px" alt="Ciseaux, peignes, brosse et sèche-cheveux posés sur une table blanche" loading="lazy"></div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top">
+            <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>
+            Facecoop
+          </a>
+          <p class="footer__lede">Coiffure femme, homme et barbier à Montauban.</p>
+        </div>
+        <div class="span-2 footer__col"><h4>Salon</h4><ul><li><a href="#accueil">Accueil</a></li><li><a href="#salon">Le salon</a></li></ul></div>
+        <div class="span-2 footer__col"><h4>Prestations</h4><ul><li><a href="#prestations">Nos prestations</a></li><li><a href="#tarifs">Tarifs</a></li></ul></div>
+        <div class="span-2 footer__col"><h4>Galerie</h4><ul><li><a href="#galerie">Réalisations</a></li></ul></div>
+        <div class="span-2 footer__col"><h4>Contact</h4><ul><li><a href="#visit">Horaires</a></li><li><a href="#visit">Adresse</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Facecoop. Tous droits réservés.</span>
+        <span class="muted">Site de démonstration réalisé par Vitrine &amp; Co · salon et tarifs fictifs.</span>
+        <a class="u-link" href="#mentions-legales" data-legal>Mentions légales et politique de confidentialité</a>
+        <span class="credits">Photographies via Unsplash</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Action rapide">
+  <a class="btn btn--primary" href="#rendez-vous" data-booking>Prendre rendez-vous</a>
+</nav>
+
+<!-- Réservation en ligne (fictive) -->
+<dialog class="modal" id="rendez-vous" aria-labelledby="booking-h">
+  <button class="modal__close" type="button" data-close aria-label="Fermer">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+  <h2 id="booking-h">Réservation en ligne</h2>
+  <p class="modal__lead">Choisissez votre prestation et votre créneau.</p>
+  <form class="modal__form" id="booking-form">
+    <label class="field">Votre nom
+      <input type="text" id="book-name" required placeholder="Ex : Thomas Martin" autocomplete="name">
+    </label>
+    <label class="field">Prestation
+      <select id="book-service" required>
+        <option value="">Sélectionnez un soin</option>
+        <option value="Coupe Femme (35€)">Coupe femme – 35 €</option>
+        <option value="Coupe Homme (25€)">Coupe homme – 25 €</option>
+        <option value="Taille de barbe (20€)">Taille de barbe – 20 €</option>
+        <option value="Combo Coupe + Barbe (40€)">Combo coupe + barbe – 40 €</option>
+      </select>
+    </label>
+    <label class="field">Date et heure
+      <input type="datetime-local" id="book-date" required>
+    </label>
+    <label class="consent">
+      <input type="checkbox" id="book-rgpd" required>
+      <span>J’accepte que mes données soient utilisées pour le traitement de ma réservation. <a class="u-link" href="#mentions-legales" data-legal>Politique de confidentialité</a></span>
+    </label>
+    <button type="submit" id="submit-btn" class="btn btn--primary" disabled>Confirmer le rendez-vous</button>
+  </form>
+  <p class="modal__success" id="booking-success" hidden>
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 10.2l2.3 2.3 4.7-4.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Rendez-vous confirmé. Un e-mail de rappel fictif a été envoyé.
+  </p>
+</dialog>
+
+<!-- Mentions légales & RGPD -->
+<dialog class="modal modal--text" id="mentions-legales" aria-labelledby="legal-h">
+  <button class="modal__close" type="button" data-close aria-label="Fermer">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+  <h2 id="legal-h">Politique et RGPD</h2>
+  <h3>1. Collecte des données personnelles</h3>
+  <p>Les informations recueillies via le module de réservation du <em>Facecoop</em> sont strictement destinées à la gestion de vos rendez-vous. Aucune revente de données à des tiers n’est effectuée.</p>
+  <h3>2. Vos droits (RGPD)</h3>
+  <p>Conformément au Règlement Général sur la Protection des Données, vous disposez d’un droit d’accès, de rectification et de suppression de vos données en envoyant un e-mail à : <a class="u-link" href="mailto:votre-email@exemple.fr">votre-email@exemple.fr</a>.</p>
+  <h3>3. Cookies et sécurité</h3>
+  <p>Ce site vitrine utilise un stockage sécurisé et ne dépose aucun cookie publicitaire intrusif.</p>
+  <button type="button" class="btn btn--primary modal__ok" data-close>J’ai compris</button>
+</dialog>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script>
+  // Ouvert / fermé, à l'heure de Soual (Europe/Paris)
+  (function () {
+    const el = document.querySelector('[data-status]');
+    if (!el) return;
+    // 0 = dimanche … 6 = samedi : [ouverture, fermeture] en minutes, null = fermé
+    const week = [null, null, [540, 1140], [540, 1140], [540, 1140], [540, 1140], [510, 1080]];
+    const jours = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+    const hm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    let p;
+    try {
+      p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Paris', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+        .formatToParts(new Date()).map(x => [x.type, x.value]));
+    } catch (e) { return; }
+    const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
+    const now = (+p.hour % 24) * 60 + +p.minute;
+    const t = week[day];
+    if (t && now >= t[0] && now < t[1]) {
+      el.textContent = 'Ouvert jusqu’à ' + hm(t[1]);
+      el.classList.add('is-open');
+      return;
+    }
+    for (let k = 0; k < 8; k++) {
+      const d = (day + k) % 7, s = week[d];
+      if (!s || (k === 0 && now >= s[0])) continue;
+      el.textContent = 'Fermé · ouvre ' + (k === 0 ? 'aujourd’hui' : k === 1 ? 'demain' : jours[d]) + ' à ' + hm(s[0]);
+      return;
+    }
+  })();
+
+  // Réservation et mentions légales : deux fenêtres <dialog> natives (Échap, focus et fond gérés par le navigateur)
+  const booking = document.getElementById('rendez-vous');
+  const legal = document.getElementById('mentions-legales');
+  const form = document.getElementById('booking-form');
+  const success = document.getElementById('booking-success');
+  const rgpd = document.getElementById('book-rgpd');
+  const submitBtn = document.getElementById('submit-btn');
+  let closeTimer;
+
+  function resetBooking() {
+    clearTimeout(closeTimer);
+    form.reset();
+    form.hidden = false;
+    success.hidden = true;
+    submitBtn.disabled = true;
+  }
+
+  document.querySelectorAll('[data-booking]').forEach(el => el.addEventListener('click', e => {
+    e.preventDefault();
+    resetBooking();
+    booking.showModal();
+  }));
+  document.querySelectorAll('[data-legal]').forEach(el => el.addEventListener('click', e => {
+    e.preventDefault();
+    legal.showModal();
+  }));
+  document.querySelectorAll('dialog [data-close]').forEach(el => el.addEventListener('click', () => el.closest('dialog').close()));
+  // Fermer en cliquant en dehors de la fenêtre
+  document.querySelectorAll('dialog.modal').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+  booking.addEventListener('close', resetBooking);
+
+  // Le bouton de confirmation ne s'active qu'avec la case RGPD cochée
+  rgpd.addEventListener('change', () => { submitBtn.disabled = !rgpd.checked; });
+
+  // Validation du faux formulaire
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    form.hidden = true;
+    success.hidden = false;
+    closeTimer = setTimeout(() => booking.close(), 3500);
+  });
+</script>
+</body>
+</html>

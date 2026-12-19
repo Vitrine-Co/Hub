@@ -1,0 +1,679 @@
+/* --- Variables & Reset --- */
+:root {
+    --bg-color: #050508;
+    --surface-color: #11121a;
+    --text-main: #e0e0e0;
+    --electric-blue: #00f0ff;
+    --electric-blue-glow: rgba(0, 240, 255, 0.4);
+}
+
+html {
+    scroll-behavior: smooth; /* Permet un défilement doux vers les sections */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* --- Typographie & Effets Néon --- */
+.neon-text {
+    color: #fff;
+    text-shadow: 
+        0 0 5px #fff,
+        0 0 10px #fff,
+        0 0 20px var(--electric-blue),
+        0 0 40px var(--electric-blue);
+}
+
+.flicker {
+    animation: flicker 4s infinite alternate;
+}
+
+@keyframes flicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; text-shadow: 0 0 20px var(--electric-blue); }
+    20%, 24%, 55% { opacity: 0.8; text-shadow: none; }
+}
+
+/* --- Header --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: rgba(5, 5, 8, 0.8);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    z-index: 100;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+}
+
+/* Correction du logo qui est devenu un lien */
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: none;
+    color: var(--text-main);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-main);
+    transition: color 0.3s ease;
+    font-weight: 300;
+}
+
+nav a:hover {
+    color: var(--electric-blue);
+}
+
+/* --- Boutons --- */
+.btn-outline {
+    border: 1px solid var(--electric-blue);
+    padding: 8px 20px;
+    border-radius: 30px;
+    box-shadow: 0 0 10px var(--electric-blue-glow);
+    transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+    background: var(--electric-blue);
+    color: #000;
+    box-shadow: 0 0 20px var(--electric-blue);
+}
+
+.btn-primary {
+    display: inline-block;
+    background: var(--electric-blue);
+    color: #000;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px var(--electric-blue-glow);
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px var(--electric-blue);
+}
+
+/* --- Hero Section --- */
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+#electric-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.6;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    color: #a0a0b0;
+}
+
+/* --- Services Section --- */
+.services {
+    padding: 100px 5%;
+    text-align: center;
+}
+
+.services h2, .expertise h2, .contact h2 {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: var(--electric-blue);
+}
+
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: var(--surface-color);
+    padding: 40px 30px;
+    border-radius: 15px;
+    width: 300px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--electric-blue);
+    box-shadow: 0 10px 30px var(--electric-blue-glow);
+}
+
+.card .icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.card p {
+    color: #a0a0b0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* --- Expertise Section --- */
+.expertise {
+    padding: 100px 5%;
+    background: rgba(17, 18, 26, 0.5); /* Légèrement différent pour séparer les sections */
+    text-align: center;
+}
+
+.expertise-container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.expertise-list {
+    list-style: none;
+}
+
+.expertise-list li {
+    background: var(--surface-color);
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid var(--electric-blue);
+    font-size: 1.1rem;
+    color: #a0a0b0;
+    transition: transform 0.3s ease;
+}
+
+.expertise-list li:hover {
+    transform: translateX(10px);
+    background: rgba(0, 240, 255, 0.05);
+}
+
+.expertise-list strong {
+    color: var(--text-main);
+}
+
+/* --- Contact Section --- */
+.contact {
+    padding: 100px 5% 150px 5%;
+    text-align: center;
+}
+
+.contact p {
+    color: #a0a0b0;
+    margin-bottom: 40px;
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    gap: 20px;
+}
+
+.input-group input {
+    flex: 1;
+}
+
+.contact-form input, .contact-form textarea {
+    background: var(--surface-color);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 20px;
+    color: var(--text-main);
+    border-radius: 8px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form input:focus, .contact-form textarea:focus {
+    outline: none;
+    border-color: var(--electric-blue);
+    box-shadow: 0 0 10px var(--electric-blue-glow);
+}
+
+/* Responsive basique pour mobile */
+@media (max-width: 768px) {
+    .input-group {
+        flex-direction: column;
+    }
+    nav ul {
+        display: none; /* À remplacer par un menu burger plus tard si besoin */
+    }
+}
+
+/* --- Ajouts pour le Devis Rapide --- */
+
+.contact-form select {
+    background: var(--surface-color);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 20px;
+    color: var(--text-main);
+    border-radius: 8px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+    width: 100%;
+    cursor: pointer;
+    /* Personnalisation de la flèche du select */
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2300f0ff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 20px top 50%;
+    background-size: 12px auto;
+}
+
+.contact-form select:focus {
+    outline: none;
+    border-color: var(--electric-blue);
+    box-shadow: 0 0 10px var(--electric-blue-glow);
+}
+
+/* Option pour assombrir le fond du select ouvert selon les navigateurs */
+.contact-form select option {
+    background-color: var(--surface-color);
+    color: var(--text-main);
+}
+
+/* Encart de résultat du devis */
+.devis-box {
+    margin-top: 15px;
+    padding: 20px;
+    background: rgba(0, 240, 255, 0.05);
+    border: 1px dashed var(--electric-blue);
+    border-radius: 8px;
+    text-align: left;
+    transition: opacity 0.5s ease;
+}
+
+.devis-box h3 {
+    font-size: 1.1rem;
+    color: var(--electric-blue);
+    margin-bottom: 10px;
+}
+
+.devis-box .prix-total {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 10px var(--electric-blue-glow);
+    margin-bottom: 10px;
+}
+
+.devis-box small {
+    color: #a0a0b0;
+    font-size: 0.8rem;
+}
+
+.hidden {
+    display: none;
+    opacity: 0;
+}
+
+/* =========================================
+   NOUVELLES SECTIONS (Artisan, Portfolio, Avis, Footer)
+   ========================================= */
+
+/* --- Section Artisan --- */
+.artisan {
+    padding: 100px 5%;
+    background: var(--bg-color);
+}
+
+.artisan-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.artisan-text {
+    flex: 1;
+}
+
+.artisan-text h2 {
+    font-size: 2.5rem;
+    color: var(--electric-blue);
+    margin-bottom: 20px;
+}
+
+.artisan-text p {
+    color: #a0a0b0;
+    margin-bottom: 15px;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+.artisan-text strong {
+    color: var(--text-main);
+}
+
+.artisan-image {
+    flex: 1;
+}
+
+/* Espaces réservés pour les images (à remplacer par des <img> plus tard) */
+.img-placeholder {
+    background: var(--surface-color);
+    border: 1px dashed var(--electric-blue);
+    border-radius: 15px;
+    width: 100%;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--electric-blue);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.05);
+}
+
+/* --- Section Portfolio --- */
+.portfolio {
+    padding: 100px 5%;
+    background: rgba(17, 18, 26, 0.5);
+    text-align: center;
+}
+
+.portfolio h2 {
+    font-size: 2.5rem;
+    color: var(--electric-blue);
+    margin-bottom: 10px;
+}
+
+.portfolio-subtitle {
+    color: #a0a0b0;
+    margin-bottom: 50px;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.portfolio-item {
+    background: var(--surface-color);
+    padding: 15px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.portfolio-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--electric-blue);
+}
+
+.portfolio-item .img-placeholder {
+    height: 200px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+}
+
+.portfolio-item h3 {
+    margin-bottom: 5px;
+    color: var(--text-main);
+}
+
+.portfolio-item p {
+    color: #a0a0b0;
+    font-size: 0.9rem;
+}
+
+/* --- Section Avis --- */
+.reviews {
+    padding: 100px 5%;
+    text-align: center;
+    background: var(--bg-color);
+}
+
+.reviews h2 {
+    font-size: 2.5rem;
+    color: var(--electric-blue);
+    margin-bottom: 50px;
+}
+
+.reviews-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.review-card {
+    background: var(--surface-color);
+    padding: 30px;
+    border-radius: 15px;
+    width: 400px;
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    text-align: left;
+    position: relative;
+}
+
+.review-card .stars {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.review-card p {
+    color: #e0e0e0;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.review-card h4 {
+    color: var(--electric-blue);
+    text-align: right;
+}
+
+/* --- Bouton d'appel flottant --- */
+.floating-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--electric-blue);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 0 20px var(--electric-blue-glow);
+    z-index: 1000;
+    transition: transform 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+.floating-btn .phone-icon {
+    font-size: 1.8rem;
+}
+
+.floating-btn:hover {
+    transform: scale(1.1);
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(0, 240, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0); }
+}
+
+/* --- Footer --- */
+footer {
+    background: #030305;
+    padding: 60px 5% 20px 5%;
+    border-top: 1px solid rgba(0, 240, 255, 0.1);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-bottom: 40px;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-col h3 {
+    color: var(--text-main);
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.footer-col p {
+    color: #a0a0b0;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.footer-col a {
+    color: #a0a0b0;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-col a:hover {
+    color: var(--electric-blue);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: #606070;
+    font-size: 0.8rem;
+}
+
+/* Responsive pour les nouvelles sections */
+@media (max-width: 768px) {
+    .artisan-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   ANIMATION LOGO & VRAIES IMAGES
+   ========================================= */
+
+/* Clignotement espacé pour le logo (saute toutes les 8 secondes environ) */
+.logo-flicker {
+    animation: rareFlicker 4s infinite;
+}
+
+@keyframes rareFlicker {
+    0%, 89%, 91%, 93%, 95%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px var(--electric-blue), 0 0 40px var(--electric-blue);
+        color: #fff;
+    }
+    90%, 92%, 94% {
+        /* Moment de "panne" du néon */
+        opacity: 0.4;
+        text-shadow: none;
+        color: #333;
+    }
+}
+
+/* Style de la photo de l'artisan */
+.real-img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover; /* Permet de rogner proprement sans déformer */
+    border-radius: 15px;
+    border: 1px solid var(--electric-blue);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+}
+
+/* Style des photos du portfolio */
+.real-img-portfolio {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portfolio-item:hover .real-img-portfolio {
+    border-color: var(--electric-blue);
+    box-shadow: 0 0 15px var(--electric-blue-glow);
+}
+
+/* Suppression des anciens rectangles vides (optionnel, mais garde le code propre) */
+.img-placeholder {
+    display: none;
+}
