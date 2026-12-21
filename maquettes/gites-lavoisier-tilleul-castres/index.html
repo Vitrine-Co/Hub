@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gîtes Le Lavoisier et Le Tilleul à Castres (maquette)</title>
+<meta name="description" content="Maquette de site pour deux maisons à louer à la semaine à Castres, dans le Tarn : Le Lavoisier et Le Tilleul.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23173f35'/><path d='M16 6c7 5 9 12 0 19C7 18 9 11 16 6z' fill='%23dbe06a'/></svg>">
+<style>
+@font-face{font-family:"Young Serif";src:url(../../fonts/young-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Manrope;src:url(../../fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--ciel:#cfe5ea;--feuille:#173f35;--feuille2:#2f6b50;--fleur:#dbe06a;--mur:#f0b84f;--volet:#2c5f8a;--tuile:#b9502f;--blanc:#fff;--encre:#14302a;--doux:#48635b;--trait:#c6d6d2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font:400 1.05rem/1.6 Manrope,system-ui,sans-serif;color:var(--encre);background:var(--blanc)}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.8rem,4.6vw,2.9rem)}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--volet);outline-offset:3px}
+.w{max-width:1120px;margin:0 auto;padding-inline:20px}
+.avis-maquette{background:var(--encre);color:#fff;font-size:.88rem;line-height:1.45;padding:10px 0}
+.avis-maquette a{color:var(--fleur);white-space:nowrap}
+header{position:sticky;top:0;z-index:5;background:var(--ciel)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.nom{font-family:"Young Serif",Georgia,serif;font-size:1.1rem;text-decoration:none;line-height:1.15}
+nav{display:none;gap:26px;font-weight:600;font-size:.96rem}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:10px;font:700 1rem/1.2 Manrope,sans-serif;text-decoration:none;border:2px solid var(--feuille);background:var(--feuille);color:#fff;cursor:pointer;white-space:nowrap}
+.b:hover{background:var(--feuille2);border-color:var(--feuille2)}
+.b.v{background:transparent;color:var(--feuille)}.b.v:hover{background:#fff}
+header .b{min-height:44px;padding:8px 14px;font-size:.95rem}
+.hero{background:var(--ciel);overflow:hidden}
+.hero .w{padding-top:clamp(28px,5vw,60px)}
+h1{font-size:clamp(2.35rem,8vw,4.9rem);max-width:14ch}
+.hero p{max-width:46ch;margin:18px 0 24px;font-size:1.12rem}
+.boutons{display:flex;flex-wrap:wrap;gap:12px}
+.rue{display:block;width:100%;height:clamp(250px,38vw,460px);margin-top:8px}
+section{padding-block:clamp(52px,8vw,96px)}
+.intro{max-width:56ch;margin-top:14px;color:var(--doux)}
+.maisons{display:grid;gap:28px;margin-top:36px}
+.maison{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--trait);display:flex;flex-direction:column}
+.maison svg{display:block;width:100%;height:210px}
+.corps{padding:22px 20px 24px;display:flex;flex-direction:column;gap:16px;flex:1}
+.maison h3{font-size:1.75rem}
+.note{font-weight:700;font-size:.95rem}
+.lits{margin:0;padding:0;list-style:none}
+.lits li{padding:9px 0;border-top:1px solid var(--trait)}
+.prix{margin-top:auto;font-size:1rem;color:var(--doux)}
+.prix b{font:400 1.7rem/1.2 "Young Serif",Georgia,serif;color:var(--encre)}
+.photo{font-size:.9rem;color:var(--doux);background:#eef5f5;padding:10px 14px}
+.compare{background:var(--feuille);color:#fff}
+.tb{overflow-x:auto;margin-top:30px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:13px 14px 13px 0;border-bottom:1px solid #3b6358;vertical-align:top}
+thead th{font:400 1.2rem/1.2 "Young Serif",Georgia,serif;color:var(--fleur)}
+tbody th{font-weight:500;color:#c3d8d0;width:32%}
+.savoir{display:grid;gap:36px}
+dl{margin:0;display:grid;gap:18px}dt{font-weight:700}dd{margin:2px 0 0;color:var(--doux)}
+.autour{background:#eef5f5}
+.dist{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:0}
+.dist li{display:grid;grid-template-columns:6.4rem 1fr;gap:14px;padding:15px 0;border-top:1px solid var(--trait)}
+.dist b{font:400 1.25rem/1.3 "Young Serif",Georgia,serif}
+.resa{background:var(--fleur)}
+.resa .w{display:grid;gap:34px}
+form{background:#fff;border-radius:16px;padding:22px 20px;display:grid;gap:16px}
+label,legend{font-weight:700;font-size:.95rem}
+input,select,textarea{display:block;width:100%;margin-top:6px;font:500 1rem/1.4 Manrope,sans-serif;color:var(--encre);padding:11px 12px;border:1.5px solid #7d948d;border-radius:9px;background:#fff;min-height:48px}
+.duo{display:grid;gap:16px;min-width:0}.duo>*{min-width:0}
+.ok{background:#e7f1ec;border-radius:9px;padding:14px;font-weight:600}
+.tel{font:400 1.6rem/1.3 "Young Serif",Georgia,serif;display:inline-block;margin-top:14px}
+footer{background:var(--encre);color:#d5e2dd;padding:34px 0;font-size:.95rem}
+[hidden]{display:none!important}
+@media(min-width:760px){nav{display:flex}.maisons{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr 1fr}.savoir,.resa .w{grid-template-columns:1fr 1.25fr}.corps,form{padding:28px}.savoir dl{grid-template-columns:1fr 1fr}.dist{grid-template-columns:1fr 1fr;column-gap:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="avis-maquette"><div class="w"><b>Maquette gratuite pour Lucien Cruzel</b>, faite par Dimitri (Vitrine &amp; Co). Ce n'est pas le site officiel des gîtes. Les dessins seront remplacés par vos photos, les infos viennent de vos fiches publiques et restent à vérifier. <a href="tel:+33628517237">06 28 51 72 37</a> · <a href="https://vitrine-co.github.io/Hub/">mes autres sites</a></div></div>
+
+<header><div class="w">
+  <a class="nom" href="#haut">Le Lavoisier<br>&amp; Le Tilleul</a>
+  <nav aria-label="Menu"><a href="#maisons">Les maisons</a><a href="#savoir">Bon à savoir</a><a href="#autour">Autour</a></nav>
+  <a class="b" href="#demande">Demander des dates</a>
+</div></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="fen" viewBox="0 0 84 74"><rect x="22" width="40" height="70" fill="#fff"/><rect x="25" y="3" width="34" height="64" fill="#27454f"/><path d="M42 3v64M25 32h34" stroke="#fff" stroke-width="3"/><rect width="21" height="70" fill="currentColor"/><rect x="63" width="21" height="70" fill="currentColor"/><path d="M3 14h15M3 25h15M3 36h15M3 47h15M3 58h15M66 14h15M66 25h15M66 36h15M66 47h15M66 58h15" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><rect x="17" y="69" width="50" height="5" fill="#fff"/></symbol>
+  <!-- Le Lavoisier : maison de ville mitoyenne -->
+  <symbol id="lav" viewBox="0 0 460 330">
+    <rect x="0" y="92" width="170" height="238" fill="#f3e6d3"/><path d="M-10 94 14 46h156v48z" fill="#a5472a"/>
+    <use href="#fen" x="42" y="124" width="84" height="74" style="color:#8a9a94"/><use href="#fen" x="42" y="232" width="84" height="74" style="color:#8a9a94"/>
+    <rect x="170" y="70" width="270" height="260" fill="#f0b84f"/><path d="M160 72 188 18h238l28 54z" fill="#b9502f"/><path d="M160 72h294v7H160z" fill="#8f3a20"/>
+    <rect x="376" y="0" width="26" height="40" fill="#8f3a20"/>
+    <use href="#fen" x="196" y="104" width="84" height="74" style="color:#2c5f8a"/><use href="#fen" x="326" y="104" width="84" height="74" style="color:#2c5f8a"/>
+    <use href="#fen" x="196" y="222" width="84" height="74" style="color:#2c5f8a"/>
+    <rect x="338" y="214" width="60" height="116" fill="#fff"/><rect x="344" y="220" width="48" height="110" fill="#2c5f8a"/><rect x="352" y="229" width="32" height="34" fill="#cfe5ea"/><circle cx="385" cy="280" r="3" fill="#fff"/>
+  </symbol>
+  <!-- Le Tilleul : maison indépendante, véranda et grand arbre -->
+  <symbol id="til" viewBox="0 0 560 330">
+    <rect x="96" y="92" width="250" height="238" fill="#fbf7ec"/><path d="M80 94 221 14 362 94z" fill="#b9502f"/><path d="M80 94h282v7H80z" fill="#8f3a20"/><circle cx="221" cy="66" r="12" fill="#27454f" stroke="#fff" stroke-width="4"/>
+    <use href="#fen" x="116" y="122" width="84" height="74" style="color:#2f6b50"/><use href="#fen" x="242" y="122" width="84" height="74" style="color:#2f6b50"/>
+    <use href="#fen" x="242" y="232" width="84" height="74" style="color:#2f6b50"/>
+    <rect x="132" y="222" width="56" height="108" fill="#fff"/><rect x="138" y="228" width="44" height="102" fill="#2f6b50"/><rect x="145" y="236" width="30" height="32" fill="#cfe5ea"/>
+    <path d="M6 232 96 206v124H6z" fill="#e9f4f4"/><path d="M6 232 96 206M6 232v98M36 223v107M66 215v115M6 280h90" stroke="#5f7f7a" stroke-width="4" fill="none"/>
+    <path d="M448 330c4-60 2-100-4-150h26c-4 50-4 95 4 150z" fill="#6b4a33"/><path d="M458 230l-34-40M460 214l36-38" stroke="#6b4a33" stroke-width="9"/>
+    <path d="M456 4c46 0 62 26 66 52 30 14 40 54 18 82-4 40-44 62-78 50-34 16-80-4-86-44-26-26-20-68 10-86 4-32 34-54 70-54z" fill="#2f6b50"/>
+    <path d="M440 26c-34 4-52 28-52 52-20 16-22 40-8 56 4-40 24-78 60-108z" fill="#47855f"/>
+    <g fill="#dbe06a"><circle cx="420" cy="70" r="5"/><circle cx="452" cy="48" r="5"/><circle cx="486" cy="78" r="5"/><circle cx="438" cy="112" r="5"/><circle cx="474" cy="130" r="5"/><circle cx="508" cy="112" r="5"/><circle cx="402" cy="140" r="5"/><circle cx="446" cy="160" r="5"/><circle cx="516" cy="146" r="5"/><circle cx="400" cy="100" r="5"/></g>
+  </symbol>
+</defs></svg>
+
+<main id="haut">
+<div class="hero"><div class="w">
+  <h1>Deux maisons au calme, à Castres</h1>
+  <p>Le Lavoisier et Le Tilleul se louent à la semaine, toute l'année. Six personnes chacune, un jardin clos, et Ginette et Lucien juste à côté pour vous accueillir.</p>
+  <div class="boutons"><a class="b" href="#demande">Demander des dates</a><a class="b v" href="#maisons">Voir les maisons</a></div>
+</div>
+<svg class="rue" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Dessin des deux maisons, rue Lavoisier, avec un grand tilleul">
+  <path d="M0 250c150-60 260-40 380-10s260-60 430-20 260-30 390-10v210H0z" fill="#a9cdc8"/>
+  <path d="M0 380h1200v40H0z" fill="#2f6b50"/>
+  <use href="#lav" x="130" y="52" width="460" height="330"/><use href="#til" x="600" y="52" width="560" height="330"/>
+  <g fill="#47855f"><path d="M0 384c10-40 50-46 66-24 20-22 56-12 60 24zM572 384c6-30 34-36 48-18 16-10 34 0 36 18zM1130 384c8-34 44-40 70-24v24z"/></g>
+</svg></div>
+
+<section id="maisons"><div class="w">
+  <h2>Laquelle est pour vous ?</h2>
+  <p class="intro">Les deux ont été entièrement rénovées et sont classées 3 étoiles. Le Tilleul a plus d'espace et de jardin, Le Lavoisier est plus ramassé.</p>
+  <div class="maisons">
+    <article class="maison">
+      <svg viewBox="0 -14 460 344" preserveAspectRatio="xMidYMax meet" aria-hidden="true" style="background:var(--ciel)"><use href="#lav" width="460" height="330"/></svg>
+      <p class="photo">Ici, vos photos : façade, séjour, chambres, terrasse</p>
+      <div class="corps"><h3>Le Lavoisier</h3>
+        <p class="note">9,7/10 sur Clévacances, 33 avis</p>
+        <p>Une maison de ville de 100 m², mitoyenne de celle des propriétaires. La terrasse donne sur un jardin clos de 100 m², avec salon de jardin et barbecue.</p>
+        <ul class="lits"><li>3 chambres : un lit de 160, deux lits de 140</li><li>2 salles de bain, dont une avec baignoire</li><li>Cuisine ouverte et équipée</li></ul>
+        <p class="prix"><b>330 à 490 €</b> la semaine</p>
+        <a class="b" href="#demande" data-g="Le Lavoisier">Demander Le Lavoisier</a></div>
+    </article>
+    <article class="maison">
+      <svg viewBox="0 -14 560 344" preserveAspectRatio="xMidYMax meet" aria-hidden="true" style="background:var(--ciel)"><use href="#til" width="560" height="330"/></svg>
+      <p class="photo">Ici, vos photos : façade, véranda, chambres, jardin</p>
+      <div class="corps"><h3>Le Tilleul</h3>
+        <p class="note">9,8/10 sur Clévacances, 41 avis</p>
+        <p>Une maison indépendante de 135 m², avec une véranda pour les repas et 400 m² de jardin clos et arboré. L'étage est climatisé.</p>
+        <ul class="lits"><li>4 chambres : un lit de 160, deux lits de 140, deux lits de 90</li><li>Une chambre et une salle d'eau au rez-de-chaussée</li><li>Buanderie avec lave-linge et sèche-linge</li></ul>
+        <p class="prix"><b>340 à 520 €</b> la semaine</p>
+        <a class="b" href="#demande" data-g="Le Tilleul">Demander Le Tilleul</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="compare"><div class="w">
+  <h2>Les deux, côte à côte</h2>
+  <div class="tb"><table>
+    <thead><tr><td></td><th scope="col">Le Lavoisier</th><th scope="col">Le Tilleul</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Maison</th><td>100 m², mitoyenne</td><td>135 m², indépendante</td></tr>
+    <tr><th scope="row">Jardin clos</th><td>100 m²</td><td>400 m²</td></tr>
+    <tr><th scope="row">Personnes</th><td>6</td><td>6</td></tr>
+    <tr><th scope="row">Chambres</th><td>3</td><td>4</td></tr>
+    <tr><th scope="row">Semaine</th><td>330 à 490 €</td><td>340 à 520 €</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section id="savoir"><div class="w savoir">
+  <div><h2>Bon à savoir avant de réserver</h2></div>
+  <dl>
+    <div><dt>Draps et serviettes</dt><dd>Fournis dans les deux maisons.</dd></div>
+    <div><dt>Voiture</dt><dd>Parking privé gratuit.</dd></div>
+    <div><dt>Wi-Fi</dt><dd>Gratuit.</dd></div>
+    <div><dt>Bébé</dt><dd>Lit bébé sur place.</dd></div>
+    <div><dt>Animaux</dt><dd>Acceptés : chats et chiens jusqu'à 25 kg, deux au maximum. Pas de chiens de 1re et 2e catégorie.</dd></div>
+    <div><dt>Eau, gaz, électricité</dt><dd>En plus du loyer, selon le relevé des compteurs en fin de séjour.</dd></div>
+    <div><dt>Ménage</dt><dd>75 € si vous préférez ne pas le faire.</dd></div>
+    <div><dt>Caution</dt><dd>480 € au Lavoisier, 490 € au Tilleul.</dd></div>
+    <div><dt>Paiement</dt><dd>Chèque, chèques-vacances ou espèces.</dd></div>
+    <div><dt>Taxe de séjour</dt><dd>Non comprise dans le prix.</dd></div>
+  </dl>
+</div></section>
+
+<section class="autour" id="autour"><div class="w">
+  <h2>Une fois les valises posées</h2>
+  <p class="intro">Les maisons sont au 28 rue Lavoisier, dans un quartier résidentiel de Castres.</p>
+  <ul class="dist">
+    <li><b>10 min</b><span>à pied jusqu'à la gare de Castres</span></li>
+    <li><b>1,5 km</b><span>jusqu'au centre-ville, ses maisons sur l'Agout et le musée Goya</span></li>
+    <li><b>4 km</b><span>pour le tennis et le golf</span></li>
+    <li><b>5 km</b><span>pour le centre équestre</span></li>
+  </ul>
+</div></section>
+
+<section class="resa" id="demande"><div class="w">
+  <div><h2>Vos dates, et Lucien vous répond</h2><p style="margin-top:14px;max-width:38ch">Vous réservez directement auprès des propriétaires. Rien à payer ici, c'est une simple demande.</p>
+  <a class="tel" href="tel:+33678701852">06 78 70 18 52</a></div>
+  <form id="f">
+    <label>Quelle maison ?<select name="maison" id="g"><option>Le Lavoisier</option><option>Le Tilleul</option><option>Les deux</option><option>Je ne sais pas encore</option></select></label>
+    <div class="duo"><label>Arrivée<input type="date" name="arrivee" required></label><label>Départ<input type="date" name="depart" required></label></div>
+    <div class="duo"><label>Combien êtes-vous ?<input type="number" name="personnes" min="1" max="12" value="4" required></label><label>Votre téléphone ou e-mail<input name="contact" autocomplete="email" required></label></div>
+    <label>Un mot pour Lucien (facultatif)<textarea name="message" rows="3"></textarea></label>
+    <button class="b">Envoyer ma demande</button>
+    <p class="ok" id="ok" role="status" hidden>Démonstration : rien n'a été envoyé. Sur votre vrai site, cette demande arriverait directement dans votre boîte mail.</p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="w">Gîtes Le Lavoisier et Le Tilleul, 28 rue Lavoisier, 81100 Castres<br>Maquette réalisée par Vitrine &amp; Co. Mentions légales à compléter avec Lucien.</div></footer>
+<script>
+document.querySelectorAll('[data-g]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('g').value=a.dataset.g}));
+const f=document.getElementById('f'),a=f.arrivee,d=f.depart;
+a.addEventListener('change',()=>{d.min=a.value});
+f.addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false});
+</script>
+</body></html>
