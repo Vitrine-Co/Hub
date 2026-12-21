@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mundo Pizza – Restaurant traditionnel à Montauban</title>
+<meta name="description" content="Cuisine traditionnelle française, grillades au feu de bois et produits locaux du Tarn-et-Garonne à Montauban.">
+
+<!-- Polices Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  /* Charte Couleurs Castres & Tarn */
+  --bleu-pastel: #2E526B;
+  --bleu-nuit: #1C364A;
+  --terracotta: #C05A46;
+  --terracotta-hover: #A74836;
+  --or-chaud: #D4A359;
+  --creme-fond: #FAF7F2;
+  --blanc-pur: #FFFFFF;
+  --texte-sombre: #1E2421;
+  --texte-muter: #5F6B66;
+  --bordure-douce: #E4DEC3;
+  --ombre-carte: 0 10px 25px rgba(28, 54, 74, 0.07);
+  --rayon-carte: 16px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--creme-fond);
+  color: var(--texte-sombre);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-bottom: 70px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Cormorant Garamond', serif;
+  line-height: 1.25;
+}
+
+/* En-tête / Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bleu-nuit);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(212, 163, 89, 0.3);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--or-chaud), var(--terracotta));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blanc-pur);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  box-shadow: 0 0 12px rgba(212, 163, 89, 0.4);
+}
+
+.logo-texte {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--blanc-pur);
+  transition: opacity 0.2s;
+}
+
+.logo-texte:hover {
+  opacity: 0.9;
+}
+
+/* Navigation principale */
+.nav-links-wrapper {
+  position: relative;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 0.25rem;
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-pill-indicator {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  height: calc(100% - 8px);
+  background: var(--terracotta);
+  border-radius: 999px;
+  z-index: 1;
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  box-shadow: 0 4px 12px rgba(192, 90, 70, 0.4);
+  pointer-events: none;
+}
+
+.nav-tab {
+  position: relative;
+  z-index: 2;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.85);
+  background: transparent;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.15s ease;
+  border: none;
+  white-space: nowrap;
+}
+
+.nav-tab:hover {
+  color: var(--blanc-pur);
+}
+
+.nav-tab.active {
+  color: var(--blanc-pur);
+  font-weight: 600;
+}
+
+.btn-header-tel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--or-chaud);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(212, 163, 89, 0.5);
+  border-radius: 999px;
+  transition: all 0.25s ease;
+}
+
+.btn-header-tel:hover {
+  background: var(--or-chaud);
+  color: var(--bleu-nuit);
+  transform: translateY(-1px);
+}
+
+.burger {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: var(--blanc-pur);
+  font-size: 1.5rem;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+}
+
+/* Barre de Statut */
+.barre-statut {
+  background: var(--bleu-pastel);
+  color: var(--blanc-pur);
+  padding: 0.65rem 1rem;
+  font-size: 0.88rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.barre-statut-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.badge-statut {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.indicateur-led {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #888;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.indicateur-led.ouvert { background-color: #4CAF50; box-shadow: 0 0 8px #4CAF50; }
+.indicateur-led.ferme { background-color: var(--terracotta); box-shadow: 0 0 8px var(--terracotta); }
+
+/* Glissement principal avec adaptation dynamique de hauteur */
+main {
+  width: 100%;
+  overflow: hidden;
+  transition: height 0.4s cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+.pages-wrapper {
+  display: flex;
+  align-items: flex-start;
+  width: 500%;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.page {
+  width: 20%;
+  flex-shrink: 0;
+  padding: 2.5rem 1rem 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.section-titre {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.section-titre h2 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  color: var(--bleu-nuit);
+  margin-bottom: 0.5rem;
+}
+
+.section-titre p {
+  color: var(--texte-muter);
+  font-size: 1.05rem;
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* Boutons communs */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.8rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+  border: none;
+  text-align: center;
+}
+
+.btn-terracotta {
+  background: var(--terracotta);
+  color: var(--blanc-pur);
+  box-shadow: 0 4px 14px rgba(192, 90, 70, 0.3);
+}
+
+.btn-terracotta:hover {
+  background: var(--terracotta-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(192, 90, 70, 0.4);
+}
+
+.btn-bleu {
+  background: var(--bleu-nuit);
+  color: var(--blanc-pur);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-bleu:hover {
+  background: var(--bleu-pastel);
+  transform: translateY(-2px);
+}
+
+/* ACCUEIL */
+.hero-accueil {
+  position: relative;
+  border-radius: var(--rayon-carte);
+  overflow: hidden;
+  color: var(--blanc-pur);
+  padding: 4.5rem 1.5rem;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(28, 54, 74, 0.88), rgba(192, 90, 70, 0.8)),
+              url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--ombre-carte);
+}
+
+.hero-accueil h1 {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  margin-bottom: 1rem;
+}
+
+.hero-accueil p {
+  font-size: 1.1rem;
+  max-width: 680px;
+  margin: 0 auto 2rem;
+  opacity: 0.95;
+}
+
+.hero-boutons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.portail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+
+.portail-card {
+  background: var(--blanc-pur);
+  border-radius: var(--rayon-carte);
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+  border: 1px solid var(--bordure-douce);
+  box-shadow: var(--ombre-carte);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.portail-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--or-chaud);
+  box-shadow: 0 12px 30px rgba(28, 54, 74, 0.12);
+}
+
+.portail-icon {
+  font-size: 2.2rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.portail-card h3 {
+  font-size: 1.35rem;
+  color: var(--bleu-nuit);
+  margin-bottom: 0.4rem;
+}
+
+.portail-card p {
+  color: var(--texte-muter);
+  font-size: 0.9rem;
+}
+
+.grille-vedettes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.carte-vedette {
+  background: var(--blanc-pur);
+  border-radius: var(--rayon-carte);
+  overflow: hidden;
+  box-shadow: var(--ombre-carte);
+  border: 1px solid var(--bordure-douce);
+  transition: transform 0.3s ease;
+}
+
+.carte-vedette:hover {
+  transform: translateY(-4px);
+}
+
+.carte-vedette-img {
+  height: 180px;
+  background-size: cover;
+  background-position: center;
+}
+
+.carte-vedette-corps {
+  padding: 1.25rem;
+}
+
+.carte-vedette h3 {
+  font-size: 1.35rem;
+  color: var(--bleu-nuit);
+  margin-bottom: 0.4rem;
+}
+
+.carte-vedette p {
+  color: var(--texte-muter);
+  font-size: 0.9rem;
+  margin-bottom: 0.8rem;
+}
+
+.carte-vedette-prix {
+  font-weight: 700;
+  color: var(--terracotta);
+  font-size: 1.2rem;
+}
+
+/* CARTE & MENUS */
+.formules-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.formule-box {
+  background: var(--bleu-nuit);
+  color: var(--blanc-pur);
+  padding: 1.5rem 1.25rem;
+  border-radius: var(--rayon-carte);
+  text-align: center;
+  border-top: 4px solid var(--or-chaud);
+  box-shadow: var(--ombre-carte);
+}
+
+.formule-box h3 {
+  color: var(--or-chaud);
+  font-size: 1.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.formule-prix {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--blanc-pur);
+  margin: 0.4rem 0;
+}
+
+.formule-box p {
+  font-size: 0.88rem;
+  opacity: 0.9;
+}
+
+.onglets-menu-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.onglets-menu {
+  position: relative;
+  display: inline-flex;
+  gap: 0.25rem;
+  background: var(--blanc-pur);
+  padding: 5px;
+  border-radius: 999px;
+  border: 1px solid var(--bordure-douce);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.menu-pill-indicator {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  height: calc(100% - 10px);
+  background: var(--terracotta);
+  border-radius: 999px;
+  z-index: 1;
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  box-shadow: 0 4px 12px rgba(192, 90, 70, 0.3);
+  pointer-events: none;
+}
+
+.btn-onglet-menu {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  border: none;
+  padding: 0.65rem 1.2rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--bleu-nuit);
+  cursor: pointer;
+  transition: color 0.3s ease;
+  min-height: 44px;
+}
+
+.btn-onglet-menu.active {
+  color: var(--blanc-pur);
+}
+
+.btn-onglet-menu:hover:not(.active) {
+  color: var(--terracotta);
+}
+
+.menu-conteneur-animated {
+  position: relative;
+  max-width: 850px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: var(--rayon-carte);
+}
+
+.categorie-plats {
+  display: none;
+  width: 100%;
+  background: var(--blanc-pur);
+  padding: 1.5rem;
+  border-radius: var(--rayon-carte);
+  border: 1px solid var(--bordure-douce);
+  box-shadow: var(--ombre-carte);
+}
+
+.categorie-plats.active {
+  display: block;
+}
+
+.categorie-plats.slide-out-left {
+  animation: slideOutLeft 0.3s forwards cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.categorie-plats.slide-out-right {
+  animation: slideOutRight 0.3s forwards cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.categorie-plats.slide-in-right {
+  animation: slideInRight 0.35s forwards cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.categorie-plats.slide-in-left {
+  animation: slideInLeft 0.35s forwards cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes slideOutLeft {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(-35px); }
+}
+
+@keyframes slideOutRight {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(35px); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(35px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-35px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.ligne-plat {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px dashed var(--bordure-douce);
+}
+
+.ligne-plat:last-child {
+  border-bottom: none;
+}
+
+.ligne-plat h4 {
+  font-size: 1.15rem;
+  color: var(--bleu-nuit);
+}
+
+.ligne-plat .desc {
+  font-size: 0.88rem;
+  color: var(--texte-muter);
+  margin-top: 0.2rem;
+}
+
+.ligne-plat .prix {
+  font-weight: 700;
+  color: var(--terracotta);
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+
+.tag-plat {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  margin-left: 0.3rem;
+  vertical-align: middle;
+}
+
+.tag-vege { background: #E2F1E7; color: #2D6A4F; }
+.tag-maison { background: #FDE8E3; color: var(--terracotta); }
+
+/* RÉSERVATION */
+.form-resa-wrapper {
+  max-width: 750px;
+  margin: 0 auto;
+  background: var(--blanc-pur);
+  padding: 1.75rem 1.25rem;
+  border-radius: var(--rayon-carte);
+  box-shadow: var(--ombre-carte);
+  border: 1px solid var(--bordure-douce);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--bleu-nuit);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--bordure-douce);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem; 
+  background-color: var(--creme-fond);
+  color: var(--texte-sombre);
+  width: 100%;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--bleu-pastel);
+  box-shadow: 0 0 0 3px rgba(46, 82, 107, 0.15);
+}
+
+#message-form {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+/* INFOS & ACCÈS */
+.infos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1.5rem;
+}
+
+.bloc-info {
+  background: var(--blanc-pur);
+  padding: 1.5rem;
+  border-radius: var(--rayon-carte);
+  border: 1px solid var(--bordure-douce);
+  box-shadow: var(--ombre-carte);
+  margin-bottom: 1.25rem;
+}
+
+.bloc-info h3 {
+  font-size: 1.35rem;
+  color: var(--bleu-nuit);
+  margin-bottom: 0.8rem;
+  border-bottom: 2px solid var(--or-chaud);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+table.horaires {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.horaires td {
+  padding: 0.45rem 0;
+  border-bottom: 1px dotted var(--bordure-douce);
+  font-size: 0.9rem;
+}
+
+table.horaires tr.aujourdhui {
+  font-weight: 700;
+  color: var(--terracotta);
+}
+
+.carte-maps {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  border: 0;
+  border-radius: var(--rayon-carte);
+  box-shadow: var(--ombre-carte);
+}
+
+/* GALERIE & LIGHTBOX */
+.grille-galerie {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.galerie-item {
+  position: relative;
+  border-radius: var(--rayon-carte);
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  cursor: pointer;
+  box-shadow: var(--ombre-carte);
+}
+
+.galerie-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.galerie-item:hover img {
+  transform: scale(1.06);
+}
+
+.galerie-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(28, 54, 74, 0.85), transparent);
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+  color: var(--blanc-pur);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.galerie-item:hover .galerie-overlay {
+  opacity: 1;
+}
+
+.modal-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(15, 25, 35, 0.92);
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.modal-lightbox.active {
+  display: flex;
+  opacity: 1;
+}
+
+.modal-lightbox img {
+  max-width: 95vw;
+  max-height: 80vh;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+.fermer-modal {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  color: var(--blanc-pur);
+  font-size: 2.5rem;
+  cursor: pointer;
+}
+
+/* FOOTER & MOBILE BAR */
+footer {
+  margin-top: auto;
+  background: var(--bleu-nuit);
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 0.88rem;
+  border-top: 1px solid rgba(212, 163, 89, 0.3);
+}
+
+footer a {
+  color: var(--or-chaud);
+}
+
+.barre-mobile {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  background: var(--bleu-nuit);
+  padding: 0.6rem 0.8rem;
+  gap: 0.6rem;
+  box-shadow: 0 -4px 15px rgba(0,0,0,0.25);
+  border-top: 1px solid rgba(212, 163, 89, 0.3);
+}
+
+.barre-mobile .btn {
+  flex: 1;
+  padding: 0.65rem 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* RESPONSIVE & MEDIA QUERIES */
+@media (min-width: 1025px) {
+  .page {
+    max-width: 1200px;
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  .portail-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .grille-vedettes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-aspect-ratio: 11/10) and (min-aspect-ratio: 9/10) {
+  body {
+    padding-bottom: 80px;
+  }
+
+  .hero-accueil {
+    padding: 2.5rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-accueil h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-accueil p {
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .portail-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .grille-vedettes {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .infos-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .carte-maps {
+    min-height: 250px;
+  }
+
+  .grille-galerie {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .portail-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grille-vedettes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .infos-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 880px) {
+  .burger { 
+    display: block; 
+  }
+
+  .nav-links-wrapper {
+    width: 100%;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bleu-nuit);
+    flex-direction: column;
+    padding: 0.75rem;
+    gap: 0.5rem;
+    border-radius: 0 0 12px 12px;
+    border-bottom: 2px solid var(--or-chaud);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  }
+
+  .nav-links.open { 
+    display: flex; 
+  }
+
+  .nav-pill-indicator {
+    display: none;
+  }
+
+  .nav-tab {
+    width: 100%;
+    text-align: left;
+    padding: 0.8rem 1.2rem;
+    font-size: 1rem;
+    color: var(--blanc-pur);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+  }
+
+  .nav-tab.active {
+    background: var(--terracotta);
+  }
+
+  .btn-header-tel { 
+    display: none; 
+  }
+
+  .infos-grid { 
+    grid-template-columns: 1fr; 
+  }
+
+  .form-grid { 
+    grid-template-columns: 1fr; 
+  }
+
+  .barre-mobile { 
+    display: flex; 
+  }
+
+  .galerie-overlay { 
+    opacity: 1; 
+  }
+
+  .onglets-menu {
+    border-radius: 16px;
+    padding: 4px;
+    width: 100%;
+  }
+  
+  .menu-pill-indicator {
+    display: none;
+  }
+
+  .btn-onglet-menu {
+    flex: 1 1 45%;
+    text-align: center;
+    border-radius: 8px;
+  }
+
+  .btn-onglet-menu.active {
+    background: var(--terracotta);
+    color: var(--blanc-pur);
+  }
+}
+
+@media (max-width: 480px) {
+  .portail-grid,
+  .grille-vedettes,
+  .grille-galerie {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-onglet-menu {
+    flex: 1 1 100%;
+  }
+
+  .hero-accueil {
+    padding: 2rem 1rem;
+  }
+
+  .hero-boutons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-boutons .btn {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+<div id="vc-maquette" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;background:#111;color:#fff;font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:12px 40px 12px 14px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:640px;margin:0 auto">
+<b>Maquette gratuite pour Mundo Pizza</b>, faite par Dimitri (Vitrine &amp; Co). Ce n'est pas votre site officiel : textes, photos et avis sont des exemples, à remplacer par les vôtres.
+<a href="tel:+33628517237" style="color:#ffd27a">06 28 51 72 37</a> ·
+<a href="https://vitrine-co.github.io/Hub/" style="color:#ffd27a">mes autres sites</a>
+<button onclick="this.parentNode.remove()" aria-label="Fermer" style="position:absolute;top:6px;right:8px;background:none;border:0;color:#fff;font-size:20px;cursor:pointer">×</button>
+</div>
+
+
+<!-- EN-TÊTE / HEADER -->
+<header>
+  <div class="nav-container">
+    <a href="#" onclick="showPage('accueil')" class="logo">
+      <div class="logo-icon">C</div>
+      <span class="logo-texte">Mundo Pizza</span>
+    </a>
+    <div class="nav-links-wrapper">
+      <div class="nav-pill-indicator" id="header-pill"></div>
+      <ul class="nav-links" id="nav-links">
+        <li><button class="nav-tab active" data-page="accueil" onclick="showPage('accueil')">Accueil</button></li>
+        <li><button class="nav-tab" data-page="carte" onclick="showPage('carte')">La Carte</button></li>
+        <li><button class="nav-tab" data-page="reservation" onclick="showPage('reservation')">Réservation</button></li>
+        <li><button class="nav-tab" data-page="infos" onclick="showPage('infos')">Infos & Accès</button></li>
+        <li><button class="nav-tab" data-page="galerie" onclick="showPage('galerie')">Galerie</button></li>
+      </ul>
+    </div>
+    <a class="btn-header-tel" href="tel:+33563641544">📞 05 63 64 15 44</a>
+    <button class="burger" id="burger" aria-label="Menu de navigation">☰</button>
+  </div>
+</header>
+
+<!-- BARRE DE STATUT EN DIRECT -->
+<div class="barre-statut">
+  <div class="barre-statut-inner">
+    <div class="badge-statut">
+      <span class="indicateur-led" id="led-statut"></span>
+      <span id="texte-statut">Chargement des horaires...</span>
+    </div>
+    <span>📍 82500 Beaumont-de-Lomagne</span>
+  </div>
+</div>
+
+<main id="main-container">
+  <div class="pages-wrapper" id="pages-wrapper">
+
+    <!-- PAGE 1 : ACCUEIL -->
+    <section id="accueil" class="page">
+      <div class="hero-accueil">
+        <h1>Cuisine & Terroir de Beaumont-de-Lomagne</h1>
+        <p>Viandes au feu de bois, produits frais de l'Occitanie et recettes maison dans une atmosphère chaleureuse au cœur du Tarn-et-Garonne.</p>
+        <div class="hero-boutons">
+          <button class="btn btn-terracotta" onclick="showPage('carte')">Découvrir la Carte</button>
+          <button class="btn btn-bleu" onclick="showPage('reservation')">Réserver une Table</button>
+        </div>
+      </div>
+
+      <div class="section-titre">
+        <h2>Accès Rapide</h2>
+        <p>Ce que vous cherchez en un clic</p>
+      </div>
+
+      <div class="portail-grid">
+        <div class="portail-card" onclick="showPage('carte')">
+          <span class="portail-icon">📖</span>
+          <h3>La Carte & Menus</h3>
+          <p>Entrées, viandes grillées, desserts maison et formules du midi.</p>
+        </div>
+        <div class="portail-card" onclick="showPage('reservation')">
+          <span class="portail-icon">🍷</span>
+          <h3>Réservation</h3>
+          <p>Réservez votre table facilement en direct pour votre déjeuner ou dîner.</p>
+        </div>
+        <div class="portail-card" onclick="showPage('infos')">
+          <span class="portail-icon">📍</span>
+          <h3>Venir au Restaurant</h3>
+          <p>Horaires d'ouverture, plan Google Maps et parkings à proximité.</p>
+        </div>
+        <div class="portail-card" onclick="showPage('galerie')">
+          <span class="portail-icon">📷</span>
+          <h3>La Galerie</h3>
+          <p>Découvrez la salle chaleureuse, la terrasse et nos assiettes.</p>
+        </div>
+      </div>
+
+      <div class="section-titre">
+        <h2>Nos Spécialités</h2>
+        <p>Les incontournables de notre chef</p>
+      </div>
+
+      <div class="grille-vedettes">
+        <div class="carte-vedette">
+          <div class="carte-vedette-img" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80')"></div>
+          <div class="carte-vedette-corps">
+            <h3>Côte de Bœuf Grillée</h3>
+            <p>Race locale maturée, cuite au feu de bois, frites maison croustillantes.</p>
+            <div class="carte-vedette-prix">56 € (pour 2)</div>
+          </div>
+        </div>
+        <div class="carte-vedette">
+          <div class="carte-vedette-img" style="background-image: url('https://vitrine-co.github.io/site-restaurant/ben-wicks-gDlQJuhjFPk-unsplash.jpg')"></div>
+          <div class="carte-vedette-corps">
+            <h3>Cassoulet de Castelnaudary</h3>
+            <p>Confit de canard du Sud-Ouest, saucisse de Toulouse, haricots tarbais fondants.</p>
+            <div class="carte-vedette-prix">22 €</div>
+          </div>
+        </div>
+        <div class="carte-vedette">
+          <div class="carte-vedette-img" style="background-image: url('https://vitrine-co.github.io/site-restaurant/suryagayathri-c-k-6We0b1jY6ms-unsplash.jpg')"></div>
+          <div class="carte-vedette-corps">
+            <h3>Crème Brûlée à la Vanille</h3>
+            <p>Vanille bourbon de Madagascar, sucre cassonade caramélisé à la minute.</p>
+            <div class="carte-vedette-prix">8 €</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2 : LA CARTE -->
+    <section id="carte" class="page">
+      <div class="section-titre">
+        <h2>La Carte & Les Menus</h2>
+        <p>Prix nets, service compris</p>
+      </div>
+
+      <div class="formules-container">
+        <div class="formule-box">
+          <h3>Formule du Midi</h3>
+          <div class="formule-prix">17,50 €</div>
+          <p>Plat du jour + Entrée ou Dessert<br>Servi du mardi au samedi midi</p>
+        </div>
+        <div class="formule-box">
+          <h3>Menu Terroir</h3>
+          <div class="formule-prix">32,00 €</div>
+          <p>Entrée + Plat + Dessert au choix<br>Midi et Soir</p>
+        </div>
+        <div class="formule-box">
+          <h3>Menu Enfant</h3>
+          <div class="formule-prix">11,00 €</div>
+          <p>Plat au choix + Dessert + Boisson<br>Jusqu'à 12 ans</p>
+        </div>
+      </div>
+
+      <div class="onglets-menu-wrapper">
+        <div class="onglets-menu" id="onglets-menu-container">
+          <div class="menu-pill-indicator" id="menu-pill"></div>
+          <button class="btn-onglet-menu active" data-cat="entrees" onclick="filtrerMenu('entrees', this)">Entrées</button>
+          <button class="btn-onglet-menu" data-cat="plats" onclick="filtrerMenu('plats', this)">Plats Principaux</button>
+          <button class="btn-onglet-menu" data-cat="desserts" onclick="filtrerMenu('desserts', this)">Desserts</button>
+          <button class="btn-onglet-menu" data-cat="boissons" onclick="filtrerMenu('boissons', this)">Vins & Boissons</button>
+        </div>
+      </div>
+
+      <div class="menu-conteneur-animated">
+        <div class="categorie-plats active" id="entrees">
+          <div class="ligne-plat">
+            <div>
+              <h4>Soupe veloutée de saison <span class="tag-plat tag-vege">Végé</span></h4>
+              <div class="desc">Crème fraîche du Tarn-et-Garonne, croûtons dorés à l'ail</div>
+            </div>
+            <span class="prix">9,00 €</span>
+          </div>
+          <div class="ligne-plat">
+            <div>
+              <h4>Terrine de campagne artisanale <span class="tag-plat tag-maison">Maison</span></h4>
+              <div class="desc">Chutney de figues, cornichons et pain grillé</div>
+            </div>
+            <span class="prix">10,00 €</span>
+          </div>
+          <div class="ligne-plat">
+            <div>
+              <h4>Salade de chèvre chaud au miel <span class="tag-plat tag-vege">Végé</span></h4>
+              <div class="desc">Toast de chèvre, noix du Périgord, mesclun frais</div>
+            </div>
+            <span class="prix">11,00 €</span>
+          </div>
+          <div class="ligne-plat">
+            <div>
+              <h4>Foie gras de canard mi-cuit</h4>
+              <div class="desc">Confiture d'oignons au Gaillac, brioche toastée</div>
+            </div>
+            <span class="prix">16,00 €</span>
+          </div>
+        </div>
+
+        <div class="categorie-plats" id="plats">
+          <div class="ligne-plat">
+            <div>
+              <h4>Cassoulet de Castelnaudary <span class="tag-plat tag-maison">Maison</span></h4>
+              <div class="desc">Confit de canard, saucisse de Toulouse, haricots tarbais</div>
+            </div>
+            <span class="prix">22,00 €</span>
+          </div>
+          <div class="ligne-plat">
+            <div>
+              <h4>Entrecôte grillée au feu de bois (300g)</h4>
+              <div class="desc">Bœuf origine France, sauce au poivre vert ou beurre maître d'hôtel</div>
+            </div>
+            <span class="prix">24,00 €</span>
+          </div>
+          <div class="ligne-plat">
+            <div>
+              <h4>Magret de canard du Sud-Ouest</h4>
+              <div class="desc">Jus réduit au miel de Lozère et vinaigre balsamique, gratin dauphinois</div>
+            </div>
+            <span class="prix">23,00 €</span>
+          </div>
+          <div class="ligne-plat">
+            <div>
+              <h4>Risotto aux cèpes & huile de truffe <span class="tag-plat tag-vege">Végé</span></h4>
+              <div class="desc">Riz Arborio, cèpes poêlés, copeaux de parmesan</div>
+            </div>
+            <span class="prix">18,00 €</span>
+          </div>
+        </div>
+
+        <div class="categorie-plats" id="desserts">
+          <div class="ligne-plat">
+            <div>
+              <h4>Crème brûlée à la vanille <span class="tag-plat tag-maison">Maison</span></h4>
+              <div class="desc">Vanille bourbon de Madagascar</div>
+            </div>
+            <span class="prix">8,00 €</span>
+          </div>
+          <div class="ligne-plat">
+            <div>
+              <h4>Fondant au chocolat cœur coulant <span class="tag-plat tag-maison">Maison</span></h4>
+              <div class="desc">Chocolat noir 70%, glace vanille artisanale</div>
+            </div>
+            <span class="prix">9,00 €</span>
+          </div>
+          <div class="ligne-plat">
+            <div>
+              <h4>Café Gourmand du Comptoir</h4>
+              <div class="desc">Expresso et sa sélection de 3 mini desserts maison</div>
+            </div>
+            <span class="prix">9,00 €</span>
+          </div>
+        </div>
+
+        <div class="categorie-plats" id="boissons">
+          <div class="ligne-plat">
+            <div>
+              <h4>AOP Gaillac (Rouge / Blanc / Rosé)</h4>
+              <div class="desc">Verre 14cl : 4,50 € · Bouteille 75cl</div>
+            </div>
+            <span class="prix">24,00 €</span>
+          </div>
+          <div class="ligne-plat">
+            <div>
+              <h4>IGP Côtes du Tarn-et-Garonne Rouge</h4>
+              <div class="desc">Verre 14cl : 5,00 € · Bouteille 75cl</div>
+            </div>
+            <span class="prix">28,00 €</span>
+          </div>
+          <div class="ligne-plat">
+            <div>
+              <h4>Bières artisanales tarnaises (33cl)</h4>
+              <div class="desc">Blonde, Ambrée ou IPA artisanale</div>
+            </div>
+            <span class="prix">5,50 €</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3 : RÉSERVATION -->
+    <section id="reservation" class="page">
+      <div class="section-titre">
+        <h2>Réserver une Table</h2>
+        <p>Confirmation immédiate par téléphone ou e-mail sous 24h</p>
+      </div>
+
+      <div class="form-resa-wrapper">
+        <form class="form-grid" id="form-resa" action="https://formspree.io/f/VOTRE_ID" method="POST">
+          <div class="form-group full">
+            <label for="nom">Nom & Prénom *</label>
+            <input type="text" id="nom" name="nom" required placeholder="Ex: Jean Dupont">
+          </div>
+          <div class="form-group">
+            <label for="tel">Téléphone *</label>
+            <input type="tel" id="tel" name="telephone" required placeholder="06 00 00 00 00">
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="exemple@email.fr">
+          </div>
+          <div class="form-group">
+            <label for="date">Date *</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+          <div class="form-group">
+            <label for="heure">Heure *</label>
+            <select id="heure" name="heure" required>
+              <option value="">Sélectionner...</option>
+              <optgroup label="Midi">
+                <option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option>
+              </optgroup>
+              <optgroup label="Soir">
+                <option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="couverts">Nombre de personnes *</label>
+            <select id="couverts" name="couverts" required></select>
+          </div>
+          <div class="form-group">
+            <label for="chaise">Chaise haute enfant</label>
+            <select id="chaise" name="chaise"><option>Non</option><option>Oui</option></select>
+          </div>
+          <div class="form-group full">
+            <label for="demandes">Demandes particulières (Allergies, anniversaire...)</label>
+            <textarea id="demandes" name="demandes" rows="3" placeholder="Saisissez ici vos précisions..."></textarea>
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn btn-terracotta" style="width: 100%;">Envoyer la réservation</button>
+          </div>
+          <div id="message-form"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PAGE 4 : INFOS PRATIQUES -->
+    <section id="infos" class="page">
+      <div class="section-titre">
+        <h2>Infos Pratiques & Accès</h2>
+        <p>Tout pour nous trouver facilement à Montauban</p>
+      </div>
+
+      <div class="infos-grid">
+        <div>
+          <div class="bloc-info">
+            <h3>Horaires du Restaurant</h3>
+            <table class="horaires" id="table-horaires">
+              <tr data-jour="1"><td>Lundi</td><td>Fermé</td></tr>
+              <tr data-jour="2"><td>Mardi</td><td>12h–14h · 19h–22h30</td></tr>
+              <tr data-jour="3"><td>Mercredi</td><td>12h–14h · 19h–22h30</td></tr>
+              <tr data-jour="4"><td>Jeudi</td><td>12h–14h · 19h–22h30</td></tr>
+              <tr data-jour="5"><td>Vendredi</td><td>12h–14h · 19h–23h00</td></tr>
+              <tr data-jour="6"><td>Samedi</td><td>12h–14h · 19h–23h00</td></tr>
+              <tr data-jour="0"><td>Dimanche</td><td>12h–14h30</td></tr>
+            </table>
+          </div>
+
+          <div class="bloc-info">
+            <h3>Contact & Coordonnées</h3>
+            <p>📍 82500 Beaumont-de-Lomagne</p>
+            <p style="margin-top:0.5rem">📞 <a href="tel:+33563641544" style="color:var(--terracotta); font-weight:700">05 63 64 15 44</a></p>
+            <p>✉️ <a href="mailto:mundopizza.beaumont@hotmail.com">mundopizza.beaumont@hotmail.com</a></p>
+          </div>
+
+          <div class="bloc-info">
+            <h3>Parking & Accès PMR</h3>
+            <p>🅿️ Parking gratuit / payant de l'Hôtel de Ville à 100m.</p>
+            <p style="margin-top:0.4rem">♿ Salle et terrasse accessibles de plain-pied.</p>
+          </div>
+        </div>
+
+        <div>
+          <iframe class="carte-maps" title="Plan Google Maps" loading="lazy"
+            src="https://www.google.com/maps?q=82500%20Beaumont-de-Lomagne&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5 : GALERIE -->
+    <section id="galerie" class="page">
+      <div class="section-titre">
+        <h2>Galerie Photos</h2>
+        <p>Une immersion au cœur de Mundo Pizza</p>
+      </div>
+
+      <div class="grille-galerie">
+        <div class="galerie-item" onclick="ouvrirLightbox('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80')">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="La Salle">
+          <div class="galerie-overlay">La Salle Principale</div>
+        </div>
+        <div class="galerie-item" onclick="ouvrirLightbox('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1200&q=80')">
+          <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=600&q=80" alt="Dressage">
+          <div class="galerie-overlay">Ambiances & Tables</div>
+        </div>
+        <div class="galerie-item" onclick="ouvrirLightbox('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80')">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80" alt="Assiette">
+          <div class="galerie-overlay">Assiette du Chef</div>
+        </div>
+        <div class="galerie-item" onclick="ouvrirLightbox('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1200&q=80')">
+          <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=80" alt="Vins">
+          <div class="galerie-overlay">Sélection de Vins du Tarn-et-Garonne</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- LIGHTBOX MODAL -->
+<div class="modal-lightbox" id="modal-lightbox" onclick="fermerLightbox()">
+  <span class="fermer-modal">&times;</span>
+  <img id="img-modal" src="" alt="Agrandissement photo">
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Mundo Pizza</strong> · 82500 Beaumont-de-Lomagne · <a href="tel:+33563641544">05 63 64 15 44</a></p>
+  <p style="margin-top: 0.5rem">© <span id="annee"></span> Tout droit réservé – Montauban (82)</p>
+  <p style="margin-top: 0.5rem;font-size:.85em;opacity:.8">Site de démonstration réalisé par Vitrine &amp; Co · restaurant et tarifs fictifs.</p>
+</footer>
+
+<!-- BARRE DE NAVIGATION RAPIDE MOBILE -->
+<div class="barre-mobile">
+  <a class="btn btn-terracotta" href="tel:+33563641544">📞 Appeler</a>
+  <button class="btn btn-bleu" onclick="showPage('reservation')">Réserver</button>
+</div>
+
+<script>
+const pageOrder = ['accueil', 'carte', 'reservation', 'infos', 'galerie'];
+
+// Ajuste dynamiquement la hauteur de <main> pour qu'elle corresponde exactement à la page active
+function adjustMainHeight(pageId) {
+  const targetPage = document.getElementById(pageId);
+  const mainContainer = document.getElementById('main-container');
+  if (targetPage && mainContainer) {
+    mainContainer.style.height = `${targetPage.offsetHeight}px`;
+  }
+}
+
+function updatePill(indicatorId, activeElem) {
+  const indicator = document.getElementById(indicatorId);
+  if (!indicator || !activeElem) return;
+
+  const parent = activeElem.parentElement.closest('.nav-links, .onglets-menu');
+  if (!parent) return;
+
+  const parentRect = parent.getBoundingClientRect();
+  const elemRect = activeElem.getBoundingClientRect();
+
+  const left = elemRect.left - parentRect.left;
+  const width = elemRect.width;
+
+  indicator.style.transform = `translateX(${left}px)`;
+  indicator.style.width = `${width}px`;
+}
+
+function showPage(pageId) {
+  const pageIndex = pageOrder.indexOf(pageId);
+  if (pageIndex === -1) return;
+
+  const wrapper = document.getElementById('pages-wrapper');
+  if (wrapper) {
+    wrapper.style.transform = `translateX(-${pageIndex * 20}%)`;
+  }
+
+  // Met à jour la hauteur pour coller à la nouvelle page
+  adjustMainHeight(pageId);
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const activeTab = document.querySelector(`.nav-tab[data-page="${pageId}"]`);
+  
+  if (activeTab) {
+    activeTab.classList.add('active');
+    updatePill('header-pill', activeTab);
+  }
+
+  document.getElementById('nav-links').classList.remove('open');
+}
+
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('nav-links');
+burger.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+
+const menuCategoriesOrder = ['entrees', 'plats', 'desserts', 'boissons'];
+let menuAnimating = false;
+
+function filtrerMenu(catId, btn) {
+  if (menuAnimating) return;
+
+  const currentActiveBtn = document.querySelector('.btn-onglet-menu.active');
+  const currentActiveCat = document.querySelector('.categorie-plats.active');
+  const targetCat = document.getElementById(catId);
+
+  if (!targetCat || currentActiveCat === targetCat) return;
+
+  let currentId = currentActiveCat ? currentActiveCat.id : 'entrees';
+  let oldIndex = menuCategoriesOrder.indexOf(currentId);
+  let newIndex = menuCategoriesOrder.indexOf(catId);
+  let isGoingRight = newIndex > oldIndex;
+
+  menuAnimating = true;
+
+  document.querySelectorAll('.btn-onglet-menu').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updatePill('menu-pill', btn);
+
+  if (currentActiveCat) {
+    currentActiveCat.classList.remove('slide-in-right', 'slide-in-left', 'slide-out-left', 'slide-out-right');
+    currentActiveCat.classList.add(isGoingRight ? 'slide-out-left' : 'slide-out-right');
+
+    setTimeout(() => {
+      currentActiveCat.classList.remove('active', 'slide-out-left', 'slide-out-right');
+      
+      targetCat.classList.add('active');
+      targetCat.classList.remove('slide-in-right', 'slide-in-left', 'slide-out-left', 'slide-out-right');
+      targetCat.classList.add(isGoingRight ? 'slide-in-right' : 'slide-in-left');
+
+      setTimeout(() => {
+        targetCat.classList.remove('slide-in-right', 'slide-in-left');
+        menuAnimating = false;
+        // Ajuste la hauteur si le contenu du sous-menu varie
+        adjustMainHeight('carte');
+      }, 350);
+
+    }, 200);
+  } else {
+    targetCat.classList.add('active');
+    menuAnimating = false;
+  }
+}
+
+window.addEventListener('resize', () => {
+  const activeHeaderTab = document.querySelector('.nav-tab.active');
+  if (activeHeaderTab) {
+    updatePill('header-pill', activeHeaderTab);
+    const pageId = activeHeaderTab.getAttribute('data-page');
+    adjustMainHeight(pageId);
+  }
+
+  const activeMenuTab = document.querySelector('.btn-onglet-menu.active');
+  if (activeMenuTab) updatePill('menu-pill', activeMenuTab);
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  const activeHeaderTab = document.querySelector('.nav-tab.active');
+  if (activeHeaderTab) {
+    updatePill('header-pill', activeHeaderTab);
+    adjustMainHeight('accueil');
+  }
+
+  const activeMenuTab = document.querySelector('.btn-onglet-menu.active');
+  if (activeMenuTab) updatePill('menu-pill', activeMenuTab);
+});
+
+const H = (h, m = 0) => h * 60 + m;
+const horaires = {
+  0: [[H(12), H(14, 30)]],
+  1: [],
+  2: [[H(12), H(14)], [H(19), H(22, 30)]],
+  3: [[H(12), H(14)], [H(19), H(22, 30)]],
+  4: [[H(12), H(14)], [H(19), H(22, 30)]],
+  5: [[H(12), H(14)], [H(19), H(23)]],
+  6: [[H(12), H(14)], [H(19), H(23)]]
+};
+const fmt = m => `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0') === '00' ? '' : String(m % 60).padStart(2, '0')}`;
+
+(function initStatut() {
+  const now = new Date();
+  const jour = now.getDay();
+  const min = now.getHours() * 60 + now.getMinutes();
+  const texteStatut = document.getElementById('texte-statut');
+  const led = document.getElementById('led-statut');
+
+  const creneaux = horaires[jour];
+  const enCours = creneaux.find(([a, b]) => min >= a && min < b);
+  const prochain = creneaux.find(([a]) => min < a);
+
+  if (enCours) {
+    texteStatut.textContent = `Ouvert actuellement (jusqu'à ${fmt(enCours[1])})`;
+    led.className = 'indicateur-led ouvert';
+  } else if (prochain) {
+    texteStatut.textContent = `Fermé actuellement · Ouvre aujourd'hui à ${fmt(prochain[0])}`;
+    led.className = 'indicateur-led ferme';
+  } else {
+    texteStatut.textContent = creneaux.length ? "Fermé actuellement · Réouverture demain" : "Fermé le lundi";
+    led.className = 'indicateur-led ferme';
+  }
+
+  const ligneAujourdhui = document.querySelector(`#table-horaires tr[data-jour="${jour}"]`);
+  if (ligneAujourdhui) ligneAujourdhui.classList.add('aujourdhui');
+})();
+
+const selectCouverts = document.getElementById('couverts');
+selectCouverts.innerHTML = Array.from({ length: 10 }, (_, i) => `<option value="${i+1}" ${i===1?'selected':''}>${i+1} personne${i>0?'s':''}</option>`).join('');
+
+const inputDate = document.getElementById('date');
+inputDate.min = new Date().toISOString().split('T')[0];
+
+const formResa = document.getElementById('form-resa');
+const msgForm = document.getElementById('message-form');
+formResa.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  msgForm.style.color = '#1C364A';
+  msgForm.textContent = "Envoi de votre demande en cours...";
+  try {
+    const res = await fetch(formResa.action, { method: 'POST', body: new FormData(formResa), headers: { Accept: 'application/json' } });
+    if (res.ok) {
+      msgForm.style.color = '#2D6A4F';
+      msgForm.textContent = "✅ Réservation envoyée ! Nous vous recontactons sous peu.";
+      formResa.reset();
+    } else throw new Error();
+  } catch {
+    msgForm.style.color = '#C05A46';
+    msgForm.textContent = "❌ Une erreur s'est produite. Merci de nous contacter par téléphone au 05 63 64 15 44.";
+  }
+});
+
+function ouvrirLightbox(src) {
+  document.getElementById('img-modal').src = src;
+  document.getElementById('modal-lightbox').classList.add('active');
+}
+function fermerLightbox() {
+  document.getElementById('modal-lightbox').classList.remove('active');
+}
+
+document.getElementById('annee').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
