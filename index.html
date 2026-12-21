@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Vitrine &amp; Co · Création de sites vitrines pour artisans dans le Tarn</title>
   <!-- ✏️ Texte affiché par Google sous le titre (150 caractères environ) -->
-  <meta name="description" content="Création de sites vitrines pour artisans et commerçants à Soual, Castres et dans le Tarn. Dès 290 €, en ligne en 10 jours, pensés pour le téléphone.">
+  <!-- 🏷️ Pendant l'offre de lancement, les prix ci-dessous suivent l'offre (249 €).
+       data-apres-offre = texte remis tout seul par le script après la date de fin (voir carte « Offres »). -->
+  <meta name="description" content="Création de sites vitrines pour artisans et commerçants à Soual, Castres et dans le Tarn. Dès 249 €, en ligne en 10 jours, pensés pour le téléphone."
+    data-apres-offre="Création de sites vitrines pour artisans et commerçants à Soual, Castres et dans le Tarn. Dès 290 €, en ligne en 10 jours, pensés pour le téléphone.">
   <meta name="claude:viewport-fit-sides" content="cover">
-  <meta name="theme-color" content="#0f1417">
+  <meta name="theme-color" content="#18211c">
 
   <!-- ✏️ Adresse du site une fois en ligne (à changer si tu prends un nom de domaine) -->
   <link rel="canonical" href="https://vitrine-co.github.io/Hub/">
@@ -21,7 +24,10 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Vitrine &amp; Co">
   <meta property="og:title" content="Vitrine &amp; Co · Sites vitrines pour artisans dans le Tarn">
-  <meta property="og:description" content="Des sites rapides et soignés pour les artisans et commerçants de Soual, Castres et alentours. Dès 290 €, en ligne en 10 jours.">
+  <!-- ⚠️ WhatsApp, Facebook et Instagram lisent ce texte sans exécuter le script :
+       le 1er février 2027, remplace « 249 € » par « 290 € » ici à la main. -->
+  <meta property="og:description" content="Des sites rapides et soignés pour les artisans et commerçants de Soual, Castres et alentours. Dès 249 €, en ligne en 10 jours."
+    data-apres-offre="Des sites rapides et soignés pour les artisans et commerçants de Soual, Castres et alentours. Dès 290 €, en ligne en 10 jours.">
   <meta property="og:url" content="https://vitrine-co.github.io/Hub/">
   <meta property="og:image" content="https://vitrine-co.github.io/Hub/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -30,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Fiche entreprise pour Google (Schema.org LocalBusiness) -->
-  <script type="application/ld+json">
+  <script type="application/ld+json" id="ld-entreprise" data-apres-offre="290 € – 790 €">
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -44,7 +50,7 @@
     "founder": { "@type": "Person", "name": "Dimitri Couilleaux" },
     "address": { "@type": "PostalAddress", "addressLocality": "Soual", "postalCode": "81580", "addressRegion": "Occitanie", "addressCountry": "FR" },
     "areaServed": [ { "@type": "AdministrativeArea", "name": "Tarn" }, { "@type": "City", "name": "Castres" }, { "@type": "City", "name": "Soual" } ],
-    "priceRange": "290 € – 790 €",
+    "priceRange": "249 € – 690 €",
     "sameAs": ["https://www.instagram.com/vitrine_and_co/"]
   }
   </script>
@@ -76,19 +82,21 @@
        Les couleurs de chaque projet sont dans son <article class="projet"> (attribut style).
        ========================================================= */
     :root {
-      /* Charte graphique Vitrine & Co (INSITU, octobre 2026) : 4 couleurs */
-      --carbone: #0f1417;            /* les fonds */
-      --violet: #6045f4;             /* la couleur principale (Violet Code) */
-      --menthe: #53e6d4;             /* les touches de peps (Menthe Néon) ; sur fond clair, on passe au violet */
-      --blanc: #eeeef0;              /* les textes (Blanc Écran) */
-      --degrade: linear-gradient(135deg, #6045f4 0%, #2a2a6e 34%, #0f1417 58%, #1d6b66 82%, #53e6d4 100%);  /* dégradé signature */
-      --ui: var(--blanc);            /* texte de l'interface (en-tête, barre du bas) */
+      /* Palette « Terre du Tarn » (décembre 2026) : remplace le violet et la menthe
+         de la charte INSITU par des couleurs plus chaleureuses et locales. 5 couleurs : */
+      --carbone: #18211c;            /* les fonds : vert très sombre (nom gardé pour ne rien casser) */
+      --terre: #c2603b;              /* la couleur principale : terre cuite (brique foraine, tuile canal) */
+      --ocre: #e2b264;               /* les touches de couleur : ocre ; sur fond clair, on passe à la terre cuite foncée */
+      --creme: #f3ece0;              /* les textes : crème (pierre, chaux) */
+      --vert: #1f3b2f;               /* les cartes d'information : vert profond (bords de l'Agout) */
+      --degrade: linear-gradient(135deg, #c2603b 0%, #6e3a24 34%, #18211c 58%, #3d5a3f 82%, #e2b264 100%);  /* dégradé signature */
+      --ui: var(--creme);            /* texte de l'interface (en-tête, barre du bas) */
       --font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;   /* tous les textes */
       --logo: "Major Mono Display", ui-monospace, monospace;               /* réservée au logo et au symbole */
       --ease: cubic-bezier(.22, .9, .25, 1);
       --gx: max(5vw, 20px, env(safe-area-inset-left, 0px));  /* marge latérale */
-      --top: calc(env(safe-area-inset-top, 0px) + 96px);      /* espace réservé à l'en-tête (la carte se centre dans l'espace restant) */
-      --bottom: calc(env(safe-area-inset-bottom, 0px) + 158px); /* espace réservé à la barre du bas */
+      --top: calc(env(safe-area-inset-top, 0px) + 128px);     /* espace réservé à l'en-tête (la carte se centre dans l'espace restant) */
+      --bottom: calc(env(safe-area-inset-bottom, 0px) + 178px); /* espace réservé à la barre du bas */
       --px: clamp(12px, 2vw, 30px);    /* de combien les cartes du dessous dépassent tout autour */
       --tilt: 1;                       /* intensité de l'inclinaison des cartes du dessous */
     }
@@ -106,7 +114,7 @@
     a { color: inherit; }
     [hidden] { display: none !important; }
     button { font: inherit; color: inherit; }
-    :focus-visible { outline: 2px solid var(--menthe); outline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--ocre); outline-offset: 3px; }
 
     /* =========================================================
        2. EN-TÊTE FIXE
@@ -114,21 +122,25 @@
     .head {
       position: fixed; inset: 0 0 auto; z-index: 10;
       padding: calc(env(safe-area-inset-top, 0px) + 24px) var(--gx) 0;
-      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 20px;
       pointer-events: none;
     }
-    .head > * { pointer-events: auto; }
-    .brand { margin: 0; font: inherit; }   /* h1 : titre principal de la page (SEO) */
-    .brand a { text-decoration: none; display: flex; align-items: center; gap: 22px; }
-    /* Logo </VITRINE&CO> (charte) : Major Mono Display, « </ » et « > » en menthe, « & » en violet, le nom en blanc.
+    .head > *, .logo-lien { pointer-events: auto; }
+    /* Logo et nav sur la 1re ligne ; phrase prix puis H1 dessous, sur toute la largeur */
+    .brand { display: contents; }
+    .logo-lien { grid-row: 1; grid-column: 1; justify-self: start; display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+    .head .links { grid-row: 1; grid-column: 2; }
+    .accroche { grid-row: 2; grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.35; }
+    .accroche b { font-weight: 700; color: var(--ocre); }
+    .titre { grid-row: 3; grid-column: 1 / -1; margin: 0; font: 400 12px/1.35 var(--font); opacity: .72; letter-spacing: 0; }
+    /* Logo </VITRINE&CO> : Major Mono Display, « </ » et « > » en ocre, « & » en terre cuite, le nom en crème.
        On ne le déforme pas, on ne change pas ses couleurs, pas d'ombre ni d'effet. Largeur mini à l'écran : 160 px. */
-    .logo { font: 400 25px/1 var(--logo); letter-spacing: 0; white-space: nowrap; color: var(--blanc); padding: 6px 0; }
-    .logo .bal { color: var(--menthe); }
-    .logo .et { color: var(--violet); }
-    .brand a > span { font-size: 13px; opacity: .75; max-width: 34ch; line-height: 1.35; }
+    .logo { font: 400 25px/1 var(--logo); letter-spacing: 0; white-space: nowrap; color: var(--creme); padding: 6px 0; }
+    .logo .bal { color: var(--ocre); }
+    .logo .et { color: var(--terre); }
     .links { display: flex; gap: 8px; }
     .pill {
-      display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px;
+      display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
       border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 999px; background: none;
       font-weight: 500; font-size: 14px; text-decoration: none; cursor: pointer; white-space: nowrap;
       transition: background .3s, color .3s, border-color .3s;
@@ -237,14 +249,14 @@
     .feats li { font-size: clamp(11px, 2.7cqw, 13px); font-weight: 500; padding: 1.1cqw 2.4cqw; border-radius: 6px; background: color-mix(in srgb, var(--ink) 9%, transparent); white-space: nowrap; }
     .cta {
       display: inline-flex; align-items: center; gap: 2.4cqw;
-      min-height: max(42px, 10.4cqw); padding: 0 4.4cqw 0 5cqw; border-radius: 999px;
+      min-height: max(44px, 10.4cqw); padding: 0 4.4cqw 0 5cqw; border-radius: 999px;
       background: var(--ink); color: var(--bg);
       font-weight: 600; font-size: clamp(13px, 3.3cqw, 16px); text-decoration: none; white-space: nowrap;
       transition: gap .35s var(--ease), background .3s, color .3s;
     }
     .cta svg { width: 1.2em; height: 1.2em; }
     .liens { display: flex; align-items: center; gap: 3.4cqw; min-width: 0; }
-    .cas-lien { font-size: clamp(12px, 3cqw, 15px); font-weight: 500; text-underline-offset: 4px; text-decoration-thickness: 1px; white-space: nowrap; }
+    .cas-lien { display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(12px, 3cqw, 15px); font-weight: 500; text-underline-offset: 4px; text-decoration-thickness: 1px; white-space: nowrap; }
     .cas-lien:hover { text-decoration-thickness: 2px; }
 
     .cta:hover { gap: 3.6cqw; background: var(--accent); color: var(--on-accent); }
@@ -296,10 +308,10 @@
       .info .desc { display: none; }
     }
 
-    /* --- Carte finale "contact" : le dégradé signature de la charte (violet en haut, menthe en bas) --- */
+    /* --- Carte finale "contact" : le dégradé signature (terre cuite en haut, ocre et vert en bas) --- */
     #contact { background:
-      radial-gradient(110% 75% at 0% 0%, rgba(96, 69, 244, .95) 0%, rgba(96, 69, 244, .35) 38%, transparent 66%),
-      radial-gradient(90% 60% at 100% 100%, rgba(83, 230, 212, .75) 0%, rgba(83, 230, 212, .18) 42%, transparent 66%),
+      radial-gradient(110% 75% at 0% 0%, rgba(194, 96, 59, .95) 0%, rgba(194, 96, 59, .35) 38%, transparent 66%),
+      radial-gradient(90% 60% at 100% 100%, rgba(226, 178, 100, .6) 0%, rgba(61, 90, 63, .35) 42%, transparent 66%),
       var(--carbone); }
     .end-body { position: relative; z-index: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 3cqw; padding-inline: 1cqw; }
     .end-body h2 { margin: 0; font: 800 clamp(20.8px, 6.7cqw, 36.8px)/1 var(--font); letter-spacing: -.025em; text-wrap: balance; }
@@ -371,8 +383,8 @@
     .champ input::placeholder, .champ textarea::placeholder { color: inherit; opacity: .4; }
     .champ input:focus, .champ textarea:focus { outline: none; border-color: var(--ink); background: color-mix(in srgb, var(--ink) 11%, transparent); }
     .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }  /* champ anti-robots, invisible */
-    .joindre { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1cqw 4cqw; margin: 0; font-size: clamp(12px, 3cqw, 15px); }
-    .joindre a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .joindre { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4cqw; margin: 0; font-size: clamp(12px, 3cqw, 15px); }
+    .joindre a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; text-decoration-thickness: 1px; }   /* zones de clic de 44 px */
     .form-etat { margin: 0; min-height: 1.3em; font-size: clamp(11px, 2.8cqw, 14px); }
     .form-etat:empty { display: none; }
     button.cta { border: 0; cursor: pointer; }
@@ -401,10 +413,6 @@
     .qui-haut { display: grid; grid-template-columns: 31cqw minmax(0, 1fr); gap: 4cqw; align-items: end; }
     .photo { margin: 0; aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; }
     .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .photo-vide { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4cqw;
-      border: 1px dashed color-mix(in srgb, var(--ink) 50%, transparent); border-radius: 8px;
-      background: color-mix(in srgb, var(--ink) 6%, transparent); font-size: clamp(10px, 2.5cqw, 12px); }
-    .photo-vide svg { width: 40%; opacity: .6; }
     .zone-titre { margin: 0 0 1.4cqw; font-size: clamp(10px, 2.5cqw, 12px); letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
     .zone { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.4cqw; }
     .zone li { font-size: clamp(11px, 2.8cqw, 13px); font-weight: 500; padding: 1cqw 2.4cqw; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); }
@@ -412,13 +420,36 @@
     .ic-body > .zone-note { font-size: clamp(11px, 2.8cqw, 14px); opacity: .85; }
 
     .etapes { list-style: none; margin: 0; padding: 0; counter-reset: etape; border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
-    .etapes li { display: grid; grid-template-columns: 7cqw minmax(0, 1fr) auto; column-gap: 3cqw; align-items: baseline; padding: 2.6cqw 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
+    .etapes li { display: grid; grid-template-columns: 7cqw minmax(0, 1fr) auto; column-gap: 3cqw; align-items: baseline; padding: 1.9cqw 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
     .etapes li::before { counter-increment: etape; content: counter(etape); grid-row: span 2; font: 800 clamp(16px, 5.1cqw, 25.6px)/1 var(--font); color: var(--accent); }
     .etapes h3 { margin: 0; font: 700 clamp(14px, 4.1cqw, 21px)/1.1 var(--font); }
     .etapes .delai { font-size: clamp(10px, 2.6cqw, 13px); white-space: nowrap; padding: .7cqw 2.2cqw; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); }
     .etapes p { grid-column: 2 / -1; margin: .8cqw 0 0; font-size: clamp(11px, 2.9cqw, 14px); line-height: 1.4; opacity: .85; }
 
     .faq-body { justify-content: flex-start; padding-top: 2cqw; }
+
+    /* Cartes d'information sur petit écran : tout le texte doit tenir dans la carte (sans chevaucher les coins) */
+    @container (max-width: 400px) {
+      .ic-body { gap: 2.4cqw; }
+      .etapes p { font-size: 11px; line-height: 1.3; margin-top: .4cqw; }
+      .etapes li { padding: 1.6cqw 0; }
+      .end-body { gap: 2cqw; }
+      .form { gap: 1.6cqw 3cqw; }
+      .champ textarea { height: 44px; }
+    }
+    @container (max-width: 300px) {
+      .etapes p { display: none; }          /* très petite carte : on garde les étapes et leurs délais */
+      .champ span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }  /* libellés gardés pour les lecteurs d'écran ; le texte d'exemple reste visible */
+      .joindre > span { display: none; }
+      .end-body h2 { font-size: 19px; }
+      .off-body h2 { font-size: 18px; }
+      .formules .detail { font-size: 11px; line-height: 1.3; }
+    }
+    @container (max-width: 270px) {
+      .formules .detail { display: none; }
+      .qui-texte { display: none; }
+      .zone-note { display: none; }
+    }
     .faq { min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
     .faq details { border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
     .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 3cqw; padding: 2.6cqw 0; font: 700 clamp(13px, 3.8cqw, 18px)/1.2 var(--font); }
@@ -428,20 +459,20 @@
     .faq details p { margin: 0 0 2.8cqw; font-size: clamp(12px, 3cqw, 15px); line-height: 1.45; opacity: .88; }
 
     /* --- Mentions légales (fenêtre par-dessus le site) --- */
-    .ml-lien { font-size: clamp(10px, 2.5cqw, 12px); opacity: .85; }
+    .ml-lien { display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(10px, 2.5cqw, 12px); opacity: .85; }
     .mentions {
       width: min(560px, calc(100vw - 32px)); max-height: min(80svh, 720px); overflow: auto;
       padding: 28px 28px 24px; border: 0; border-radius: 18px;
-      background: var(--blanc); color: var(--carbone); font: 15px/1.55 var(--font);
+      background: var(--creme); color: var(--carbone); font: 15px/1.55 var(--font);
       box-shadow: 0 40px 90px -30px rgba(0,0,0,.8);
     }
-    .mentions::backdrop { background: rgba(15, 20, 23, .65); backdrop-filter: blur(4px); }
+    .mentions::backdrop { background: rgba(24, 33, 28, .65); backdrop-filter: blur(4px); }
     .mentions h2 { margin: 0 0 14px; font: 800 27.2px/1 var(--font); }
     .mentions h3 { margin: 18px 0 4px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; opacity: .72; }
     .mentions p { margin: 0; }
     .mentions .fermer { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(15,20,23,.25); background: none; cursor: pointer; font-size: 20px; line-height: 1; }
-    .mentions .fermer:hover { background: var(--carbone); color: var(--blanc); }
-    .mentions a { color: var(--violet); }
+    .mentions .fermer:hover { background: var(--carbone); color: var(--creme); }
+    .mentions a { color: var(--terre); }
 
     /* =========================================================
        3 bis. FOND STUDIO : un dégradé lisse aux couleurs du projet,
@@ -452,9 +483,9 @@
       position: absolute; inset: 0; opacity: 0;
       background:
         radial-gradient(ellipse 62% 58% at 50% 46%,
-          color-mix(in srgb, var(--sbg) 50%, #1b2429) 0%,
-          color-mix(in srgb, var(--sbg) 28%, #12181c) 58%,
-          color-mix(in srgb, var(--sbg) 12%, #0a0e10) 100%);
+          color-mix(in srgb, var(--sbg) 50%, #232a24) 0%,
+          color-mix(in srgb, var(--sbg) 28%, #171d19) 58%,
+          color-mix(in srgb, var(--sbg) 12%, #0c0f0d) 100%);
       background-size: cover; background-position: center;
     }
     /* La nouvelle couleur apparaît PAR-DESSUS l'ancienne (fondu enchaîné, sans flash) */
@@ -479,16 +510,16 @@
     }
     .filters { display: flex; gap: 4px; flex-wrap: wrap; grid-column: 1 / -1; }
     .filter {
-      flex: none; min-height: 36px; padding: 0 14px; border: 0; border-radius: 99px; background: none; cursor: pointer;
+      flex: none; min-height: 44px; padding: 0 13px; border: 0; border-radius: 99px; background: none; cursor: pointer;
       font-size: 13px; font-weight: 500; opacity: .72; white-space: nowrap; transition: opacity .25s, background .25s;
     }
     .filter:hover { opacity: 1; }
-    .filter.is-on { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--menthe) 55%, transparent); }
+    .filter.is-on { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ocre) 55%, transparent); }
     .progress { display: flex; align-items: center; gap: 14px; font-size: 13px; font-variant-numeric: tabular-nums; opacity: .85; }
     .dots { display: flex; gap: 6px; flex: 1; max-width: 360px; }
     .dot { flex: 1; height: 24px; border: 0; padding: 0; background: none; cursor: pointer; position: relative; }
     .dot::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: currentColor; opacity: .22; border-radius: 2px; transition: opacity .3s; }
-    .dot.is-on::before { opacity: 1; background: var(--menthe); }
+    .dot.is-on::before { opacity: 1; background: var(--ocre); }
     .dot:hover::before { opacity: .55; }
     .arrows { display: flex; gap: 8px; }
     .arrow {
@@ -500,15 +531,15 @@
     .arrow:hover:not(:disabled) { background: var(--ui); color: var(--carbone); border-color: var(--ui); }
     .arrow:disabled { opacity: .3; cursor: default; }
     /* Ligne légale en bas de page */
-    .legal { grid-column: 1 / -1; order: 9; margin: 0; font-size: 11px; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .legal a { text-underline-offset: 3px; }
+    .legal { grid-column: 1 / -1; order: 9; margin: 0; font-size: 11px; line-height: 44px; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .legal a { display: inline-block; min-height: 44px; text-underline-offset: 3px; }   /* zone de clic de 44 px de haut */
 
 
     /* =========================================================
        5. GRAND ÉCRAN
        ========================================================= */
     @media (min-width: 960px) {
-      :root { --top: calc(env(safe-area-inset-top, 0px) + 104px); --bottom: calc(env(safe-area-inset-bottom, 0px) + 118px); --px: clamp(18px, 2.2vw, 30px); }
+      :root { --top: calc(env(safe-area-inset-top, 0px) + 128px); --bottom: calc(env(safe-area-inset-bottom, 0px) + 136px); --px: clamp(18px, 2.2vw, 30px); }
       .foot { grid-template-columns: auto minmax(0, 1fr) auto; }
       .filters { grid-column: auto; }
       .progress { justify-content: center; }
@@ -520,24 +551,31 @@
     @media (max-width: 600px) {
       :root {
         --gx: max(16px, env(safe-area-inset-left, 0px));
-        --top: calc(env(safe-area-inset-top, 0px) + 70px);
-        --bottom: calc(env(safe-area-inset-bottom, 0px) + 98px);
+        --top: calc(env(safe-area-inset-top, 0px) + 128px);
+        --bottom: calc(env(safe-area-inset-bottom, 0px) + 118px);
       }
       .legal-nom { display: none; }
       :root {
         --px: 9px;
       }
-      .head { padding-top: calc(env(safe-area-inset-top, 0px) + 14px); }
-      .brand a > span { display: none; }
+      .head { padding-top: calc(env(safe-area-inset-top, 0px) + 12px); }
+      .accroche { font-size: 13px; line-height: 1.3; }
+      .accroche .sep { display: none; }
+      .accroche b { display: block; }        /* téléphone : le prix passe sur sa propre ligne */
+      .titre { font-size: 11px; }
       .logo { font-size: 20px; }
-      .pill { min-height: 38px; padding: 0 14px; font-size: 13px; }
+      .pill { min-height: 44px; padding: 0 14px; font-size: 13px; }
       .pill .ig-name, .pill .ct-txt { display: none; }
       .contact-pill { padding: 0 11px; }   /* téléphone : icône seule, pour laisser respirer le logo */
       .slide { border-radius: 14px; }
-      /* Barre du bas sur une seule ligne : filtres défilants + flèches */
-      .foot { grid-template-columns: minmax(0, 1fr) auto; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); }
-      .filters { grid-column: auto; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: calc(var(--gx) * -1); padding-left: var(--gx); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+      /* Barre du bas : 1re ligne les filtres (sur toute la largeur, sans déborder),
+         2e ligne les mentions légales et les flèches */
+      .foot { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); }
+      .filters { grid-column: 1 / -1; grid-row: 1; flex-wrap: nowrap; gap: 2px; margin-left: -8px; overflow-x: auto; scrollbar-width: none; }
       .filters::-webkit-scrollbar { display: none; }
+      .filter { padding: 0 11px; }
+      .legal { grid-column: 1; grid-row: 2; }
+      .arrows { grid-column: 2; grid-row: 2; }
       .progress { display: none; }
       .arrow { width: 44px; height: 44px; }
     }
@@ -556,7 +594,8 @@
     .astuce {
       --ah: calc(100svh - var(--top) - var(--bottom));
       --w: min(calc(var(--ah) * 5 / 7), 84vw, 500px);
-      position: fixed; left: 0; right: 0; z-index: 2; margin: 0; text-align: center; pointer-events: none;
+      position: fixed; left: 0; right: 0; z-index: 2; margin: 0 auto; width: fit-content; max-width: calc(100vw - 2 * var(--gx)); text-align: center; pointer-events: none;
+      padding: 3px 12px; border-radius: 99px; background: color-mix(in srgb, var(--carbone) 78%, transparent);   /* lisible même devant une carte claire */
       top: max(calc(var(--top) - 26px), calc(var(--top) + (var(--ah) - var(--w) * 7 / 5) / 2 - 34px));
       font-size: 13px; opacity: .8; transition: opacity .6s ease;
       animation: astuce 2.4s ease-in-out 1.2s 3;
@@ -598,10 +637,13 @@
   <!-- ======================== EN-TÊTE ======================== -->
   <a class="sauter" href="#rail" id="sauter">Voir toutes les cartes en liste</a>
   <header class="head">
-    <h1 class="brand"><a href="#" data-goto="0">
-      <b class="logo" aria-label="Vitrine &amp; Co"><span class="bal" aria-hidden="true">&lt;/</span><span aria-hidden="true">vitrine</span><span class="et" aria-hidden="true">&amp;</span><span aria-hidden="true">co</span><span class="bal" aria-hidden="true">&gt;</span></b>
-      <span>Création de sites vitrines pour artisans et commerçants, à Soual et dans le Tarn.</span>
-    </a></h1>
+    <div class="brand">
+      <a class="logo-lien" href="#" data-goto="0" aria-label="Vitrine &amp; Co, retour à la première carte"><b class="logo"><span class="bal" aria-hidden="true">&lt;/</span><span aria-hidden="true">vitrine</span><span class="et" aria-hidden="true">&amp;</span><span aria-hidden="true">co</span><span class="bal" aria-hidden="true">&gt;</span></b></a>
+      <!-- H1 : le vrai titre de la page pour Google (texte visible, discret) -->
+      <h1 class="titre">Création de sites vitrines pour artisans et commerçants à Soual (Tarn)</h1>
+      <!-- ✏️ Phrase sous le logo. data-apres-offre = texte remis tout seul après la fin de l'offre de lancement -->
+      <p class="accroche">Sites vitrines pour artisans du Tarn<span class="sep"> · </span><b data-apres-offre="dès 290 € · en ligne en 10 jours">dès 249 € · en ligne en 10 jours</b></p>
+    </div>
     <nav class="links" aria-label="Contact">
       <!-- ✏️ "Me contacter" amène à la dernière carte (contact) -->
       <!-- Bouton vue liste / vue paquet (accessibilité : tout voir d'un coup, sans glisser) -->
@@ -641,7 +683,7 @@
            data-badge     → petit tag coloré (ex : "Boulangerie")
            data-icone     → symbole des coins + illustration du téléphone :
                             "pain", "feuille", "ciseaux", "eclair", "cheval", "goutte", "pinceau",
-                            "marteau", "couvert", "maison" (ou "etoile")
+                            "marteau", "couvert", "maison", "cle", "fleur" (ou "etoile")
            data-domaine   → adresse du site (pour mémoire, non affichée)
            data-accroche  → phrase affichée sur l'écran du téléphone (6 mots environ)
            data-image     → capture d'écran du site SUR TÉLÉPHONE, de préférence en .webp
@@ -673,201 +715,17 @@
             Remplacez par un vrai résultat / un vrai avis, puis SUPPRIMEZ data-exemple.
          ================================================================= -->
 
-    <article class="projet" data-categorie="Alimentation" data-badge="Boulangerie" data-icone="pain"
-      data-domaine="vitrine-co.github.io/site-boulangerie" data-accroche="L'Art du Bon Pain à Soual" data-image="captures/la-fournee-de-soual.webp" data-fond-image=""
-      style="--site-bar:#f4efe6; --bg:#f4efe6; --ink:#1d1a16; --accent:#9c3f1c; --on-accent:#f4efe6; --site-bg:#f4efe6; --site-ink:#1d1a16; --site-art:#1f3d2f; --pfont:'Young Serif', Georgia, serif; --site-radius:6px">
-      <h2>La Fournée de Soual</h2>
-      <p class="client">Boulangerie artisanale · Soual (Tarn)</p>
-      <p class="desc">Les horaires, l'accès et une galerie gourmande, avec un formulaire de contact pour les commandes.</p>
-      <ul class="feats"><li>Horaires &amp; Accès</li><li>Galerie Photos</li></ul>
-      <p class="resultat"><b>Démo</b> Commandes de gâteaux via le formulaire</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-boulangerie/">Voir la démo</a>
-      <a class="cas" href="realisations/la-fournee-de-soual.html">Ce que contient ce site</a>
+    <article class="projet" data-categorie="Artisans" data-badge="Maçonnerie" data-icone="maison"
+      data-domaine="vitrine-co.github.io/entreprise-gatti" data-accroche="Maçon à Verfeil depuis 1987" data-image="captures/entreprise-gatti.webp" data-fond-image=""
+      style="--site-bar:#f1ebe2; --bg:#a53f24; --ink:#fbf8f4; --accent:#e0a93f; --on-accent:#2a201b; --site-bg:#f1ebe2; --site-ink:#2a201b; --site-art:#a53f24; --pfont:'Archivo', sans-serif; --site-radius:0px">
+      <h2>Entreprise Gatti</h2>
+      <p class="client">Maçon · Verfeil, entre Toulouse et Lavaur</p>
+      <p class="desc">Maçonnerie, terrassement et toiture : cinq engagements écrits sur le devis, les chantiers en photos et une demande de devis détaillée.</p>
+      <ul class="feats"><li>Devis en Ligne</li><li>Avant / Après</li></ul>
+      <p class="resultat"><b>Démo</b> Lumière rasante animée sur un mur de brique</p>
+      <a class="lien" href="https://vitrine-co.github.io/entreprise-gatti/">Voir la démo</a>
+      <a class="cas" href="realisations/entreprise-gatti.html">Ce que contient ce site</a>
     </article>
-
-    <article class="projet" data-categorie="Artisans &amp; BTP" data-badge="Paysagiste" data-icone="feuille"
-      data-domaine="vitrine-co.github.io/site-jardins-agout" data-accroche="Votre jardin, on s'en occupe." data-image="captures/les-jardins-de-l-agout.webp" data-fond-image=""
-      style="--site-bar:#283228; --bg:#2c4a36; --ink:#fbf9f4; --accent:#a9b59a; --on-accent:#1c2a21; --site-bg:#f5f2eb; --site-ink:#1c2a21; --site-art:#2c4a36; --pfont:'Archivo', sans-serif; --site-radius:0px">
-      <h2>Les Jardins de l'Agout</h2>
-      <p class="client">Paysagiste · Soual et autour de Castres</p>
-      <p class="desc">Prestations, réalisations en photos, avis clients et une demande de devis en quelques champs.</p>
-      <ul class="feats"><li>Devis en Ligne</li><li>Réalisations</li></ul>
-      <p class="resultat"><b>Démo</b> Galerie de réalisations et devis en ligne</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-jardins-agout/">Voir la démo</a>
-      <a class="cas" href="realisations/les-jardins-de-l-agout.html">Ce que contient ce site</a>
-    </article>
-
-    <article class="projet" data-categorie="Beauté &amp; Services" data-badge="Coiffure" data-icone="ciseaux"
-      data-domaine="vitrine-co.github.io/site-coiffure" data-accroche="Salon de coiffure et barbier à Soual" data-image="captures/salon-elegance.webp" data-fond-image=""
-      style="--site-bar:#f7f3ec; --bg:#2a2622; --ink:#f7f3ec; --accent:#d2ad5c; --on-accent:#2a2622; --site-bg:#f7f3ec; --site-ink:#2a2622; --site-art:#87661c; --pfont:'Instrument Serif', Georgia, serif; --site-radius:8px">
-      <h2>Salon Élégance</h2>
-      <p class="client">Coiffure &amp; barbier · Soual (Tarn)</p>
-      <p class="desc">Prestations et tarifs lisibles en deux gestes sur téléphone, avec prise de rendez-vous.</p>
-      <ul class="feats"><li>Tarifs &amp; Prestations</li><li>Mobile First</li></ul>
-      <p class="resultat"><b>Démo</b> Prise de rendez-vous en ligne</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-coiffure/">Voir la démo</a>
-      <a class="cas" href="realisations/salon-elegance.html">Ce que contient ce site</a>
-    </article>
-
-    <article class="projet" data-categorie="Artisans &amp; BTP" data-badge="Électricité" data-icone="eclair"
-      data-domaine="vitrine-co.github.io/site-electricien" data-accroche="L'énergie maîtrisée, la sécurité assurée." data-image="captures/voltora.webp" data-fond-image=""
-      style="--site-bar:#040608; --bg:#050508; --ink:#e0e0e0; --accent:#00f0ff; --on-accent:#050508; --site-bg:#050508; --site-ink:#e0e0e0; --site-art:#00f0ff; --pfont:'Anton', Impact, sans-serif; --site-radius:2px">
-      <h2>Voltora</h2>
-      <p class="client">Électricien · Soual (Tarn)</p>
-      <p class="desc">Un bouton d'appel toujours visible, un estimateur de devis et les communes desservies.</p>
-      <ul class="feats"><li>Appel d'Urgence</li><li>Estimateur de Devis</li></ul>
-      <p class="resultat"><b>Démo</b> Bouton d'appel toujours visible</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-electricien/">Voir la démo</a>
-      <a class="cas" href="realisations/voltora.html">Ce que contient ce site</a>
-    </article>
-
-    <article class="projet" data-categorie="Beauté &amp; Services" data-badge="Coaching / Sport" data-icone="cheval"
-      data-domaine="vitrine-co.github.io/site-elodie" data-accroche="Harmonie &amp; Performance à Cheval" data-image="captures/elodie-diebold.webp" data-fond-image=""
-      style="--site-bar:#2a463b; --bg:#2c4a3e; --ink:#f4f1ea; --accent:#c5a880; --on-accent:#1e332a; --site-bg:#f4f1ea; --site-ink:#2b2b2b; --site-art:#c5a880; --pfont:'Bodoni Moda', Didot, serif; --site-radius:0px">
-      <h2>Elodie Diebold</h2>
-      <p class="client">Coaching équestre · Nîmes et alentours</p>
-      <p class="desc">Approche, horaires, secteur et galerie, avec une prise de rendez-vous par formulaire.</p>
-      <ul class="feats"><li>Prise de Rendez-vous</li><li>Galerie Photos</li></ul>
-      <p class="resultat"><b>Démo</b> Dates de stages et réservation en ligne</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-elodie/">Voir la démo</a>
-      <a class="cas" href="realisations/elodie-diebold.html">Ce que contient ce site</a>
-    </article>
-
-    <article class="projet" data-auto data-categorie="Artisans &amp; BTP" data-badge="Plomberie" data-icone="goutte"
-      data-domaine="vitrine-co.github.io/site-plombier" data-accroche="La plomberie, repensée pour vous." data-image="captures/plombier-pro.webp" data-fond-image=""
-      style="--site-bar:#ffffff; --bg:#0f172a; --ink:#f8fafc; --accent:#2563eb; --on-accent:#f8fafc; --site-bg:#f8fafc; --site-ink:#64748b; --site-art:#2563eb; --pfont:'Archivo', sans-serif; --site-radius:12px">
-      <h2>Plombier.Pro</h2>
-      <p class="client">Plombier · Castres</p>
-      <p class="desc">Les prestations, les réalisations en photos et les communes desservies, avec une demande de devis en quelques champs.</p>
-      <ul class="feats"><li>Devis en Ligne</li><li>Réalisations</li></ul>
-      <p class="resultat"><b>Démo</b> Estimation du projet en ligne</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-plombier/">Voir la démo</a>
-      <a class="cas" href="realisations/plombier-pro.html">Ce que contient ce site</a>
-    </article>
-
-    <article class="projet" data-auto data-categorie="Artisans &amp; BTP" data-badge="Peinture" data-icone="pinceau"
-      data-domaine="vitrine-co.github.io/site-peintre" data-accroche="L'art de colorer" data-image="captures/camille-dubois.webp" data-fond-image=""
-      style="--site-bar:#ffffff; --bg:#f8fafc; --ink:#334155; --accent:#334155; --on-accent:#f8fafc; --site-bg:#f8fafc; --site-ink:#334155; --site-art:#334155; --pfont:'Bodoni Moda', Didot, serif; --site-radius:6px">
-      <h2>Camille Dubois</h2>
-      <p class="client">Peintre décorateur</p>
-      <p class="desc">Les prestations et les réalisations en photos, avec une demande de devis en quelques champs.</p>
-      <ul class="feats"><li>Devis en Ligne</li><li>Réalisations</li></ul>
-      <p class="resultat"><b>Démo</b> Chantiers en photos et devis en ligne</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-peintre/">Voir la démo</a>
-      <a class="cas" href="realisations/camille-dubois.html">Ce que contient ce site</a>
-    </article>
-
-    <article class="projet" data-auto data-categorie="Alimentation" data-badge="Restaurant" data-icone="couvert"
-      data-domaine="vitrine-co.github.io/site-restaurant" data-accroche="Cuisine &amp; Terroir de Castres" data-image="captures/le-comptoir-d-autan.webp" data-fond-image=""
-      style="--site-bar:#1c364a; --bg:#1c364a; --ink:#faf7f2; --accent:#c05a46; --on-accent:#fbf9f4; --site-bg:#faf7f2; --site-ink:#1d1a16; --site-art:#c05a46; --pfont:'Bodoni Moda', Didot, serif; --site-radius:20px">
-      <h2>Le Comptoir d'Autan</h2>
-      <p class="client">Restaurant · Castres</p>
-      <p class="desc">La carte du moment, une galerie photos et les horaires et l'accès, avec la réservation en ligne.</p>
-      <ul class="feats"><li>Réservation en Ligne</li><li>Carte &amp; Menu</li></ul>
-      <p class="resultat"><b>Démo</b> Réservation de table en ligne</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-restaurant/">Voir la démo</a>
-      <a class="cas" href="realisations/le-comptoir-d-autan.html">Ce que contient ce site</a>
-    </article>
-
-    <article class="projet" data-auto data-categorie="Artisans &amp; BTP" data-badge="Menuiserie" data-icone="marteau"
-      data-domaine="vitrine-co.github.io/site-menuisier" data-accroche="Menuiserie sur mesure, près de Castres" data-image="captures/atelier-reynes.webp" data-fond-image=""
-      style="--site-bar:#ddd6c6; --bg:#2a2a26; --ink:#ddd6c6; --accent:#4f6238; --on-accent:#ddd6c6; --site-bg:#ddd6c6; --site-ink:#55534b; --site-art:#4f6238; --pfont:'Young Serif', Georgia, serif; --site-radius:8px">
-      <h2>Atelier Reynès</h2>
-      <p class="client">Menuisier · Soual (Tarn)</p>
-      <p class="desc">Les prestations, les réalisations en photos et les communes desservies, avec une demande de devis en quelques champs.</p>
-      <ul class="feats"><li>Devis en Ligne</li><li>Réalisations</li></ul>
-      <p class="resultat"><b>Démo</b> L'atelier et les réalisations en photos</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-menuisier/">Voir la démo</a>
-      <a class="cas" href="realisations/atelier-reynes.html">Ce que contient ce site</a>
-    </article>
-
-    <article class="projet" data-auto data-categorie="Artisans &amp; BTP" data-badge="Menuiserie" data-icone="marteau"
-      data-domaine="vitrine-co.github.io/site-menuisier-2" data-accroche="Le bois, façonné avec exigence." data-image="captures/l-atelier-du-bois.webp" data-fond-image=""
-      style="--site-bar:#efede6; --bg:#20242b; --ink:#efede6; --accent:#2b6684; --on-accent:#efede6; --site-bg:#efede6; --site-ink:#1d1a16; --site-art:#2b6684; --pfont:'Archivo', sans-serif; --site-radius:0px">
-      <h2>L'Atelier du Bois</h2>
-      <p class="client">Menuisier · Soual (Tarn)</p>
-      <p class="desc">Les tarifs, les réalisations en photos et les avis clients, avec une demande de devis en quelques champs.</p>
-      <ul class="feats"><li>Devis en Ligne</li><li>Tarifs &amp; Prestations</li></ul>
-      <p class="resultat"><b>Démo</b> Curseur avant / après sur les chantiers</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-menuisier-2/">Voir la démo</a>
-      <a class="cas" href="realisations/l-atelier-du-bois.html">Ce que contient ce site</a>
-    </article>
-
-    <article class="projet" data-auto data-categorie="Alimentation" data-badge="Brasserie" data-icone="couvert"
-      data-domaine="vitrine-co.github.io/site-brasserie-du-sor" data-accroche="Cuisine maison &amp; terrasse à Soual" data-image="captures/brasserie-du-sor.webp" data-fond-image=""
-      style="--site-bar:#f7f2e8; --bg:#231d19; --ink:#f7f2e8; --accent:#1c4f8a; --on-accent:#f7f2e8; --site-bg:#f7f2e8; --site-ink:#1d1a16; --site-art:#1c4f8a; --pfont:'Young Serif', Georgia, serif; --site-radius:3px">
-      <h2>Brasserie du Sor</h2>
-      <p class="client">Brasserie · Soual</p>
-      <p class="desc">Brasserie de village fictive : on entre dans la salle d'un coup de molette, puis ardoise de la semaine, réservation en ligne et horaires en temps réel.</p>
-      <ul class="feats"><li>Entrée Animée</li><li>Réservation en Ligne</li></ul>
-      <p class="resultat"><b>Démo</b> Passage animé de la terrasse à la salle</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-brasserie-du-sor/">Voir la démo</a>
-      <a class="cas" href="realisations/brasserie-du-sor.html">Ce que contient ce site</a>
-    </article>
-
-    <article class="projet" data-auto data-categorie="Artisans &amp; BTP" data-badge="Garage" data-icone="cle"
-      data-domaine="vitrine-co.github.io/site-piston-noir" data-accroche="Le garage de Soual qui vous montre la pièce…" data-image="captures/piston-noir.webp" data-fond-image=""
-      style="--site-bar:#ece5d1; --bg:#ece5d1; --ink:#a93220; --accent:#a93220; --on-accent:#ece5d1; --site-bg:#ece5d1; --site-ink:#a93220; --site-art:#a93220; --pfont:'Young Serif', Georgia, serif; --site-radius:0px">
-      <h2>Piston Noir</h2>
-      <p class="client">Garage automobile · Soual</p>
-      <p class="desc">Les prestations, les tarifs et les horaires et l'accès, avec un appel en un geste.</p>
-      <ul class="feats"><li>Tarifs &amp; Prestations</li><li>Horaires &amp; Accès</li></ul>
-      <p class="resultat"><b>Démo</b> Tarifs affichés et appel en un geste</p>
-      <a class="lien" href="https://vitrine-co.github.io/site-piston-noir/">Voir la démo</a>
-      <a class="cas" href="realisations/piston-noir.html">Ce que contient ce site</a>
-    </article>
-
-    <!-- hub-auto : les nouveaux projets s'ajoutent juste au-dessus de cette ligne -->
-
-
-    <!-- =================================================================
-         📌 CARTE « QUI JE SUIS » : ta photo et ta zone d'intervention.
-         ✏️ PHOTO : mets ta photo dans le dossier du site (ex : photo-dimitri.webp,
-            format portrait, environ 600 × 750 px), puis remplace tout le bloc
-            <div class="photo-vide"> … </div> par :
-            <img src="photo-dimitri.webp" alt="Dimitri Couilleaux" width="600" height="750" loading="lazy">
-         ================================================================= -->
-    <section class="slide" id="qui" data-categorie="tous" aria-roledescription="carte" aria-label="Qui je suis"
-      style="--bg:#0f1417; --ink:#eeeef0; --accent:#53e6d4; --on-accent:#0f1417">
-      <div class="face info-carte">
-        <div class="top"><span class="index" aria-hidden="true"><b>D</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span><span class="badge">Qui je suis</span></div>
-        <div class="ic-body">
-          <div class="qui-haut">
-            <figure class="photo">
-              <div class="photo-vide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.7 3.7-5.6 7.2-5.6s6.3 1.9 7.2 5.6"/></svg><span>Ta photo ici</span></div>
-            </figure>
-            <h2>Dimitri, créateur de sites à Soual.</h2>
-          </div>
-          <p>Je crée des sites vitrines pour les artisans et commerçants du Tarn. Un seul interlocuteur, du premier appel à la mise en ligne, et toujours joignable ensuite.</p>
-          <div>
-            <p class="zone-titre">Zone d'intervention</p>
-            <ul class="zone"><li>Soual</li><li>Castres</li><li>Mazamet</li><li>Lavaur</li><li>Graulhet</li><li>Albi</li></ul>
-          </div>
-          <p class="zone-note">Rendez-vous sur place dans le Tarn, en visio partout ailleurs.</p>
-        </div>
-        <div class="bottom"><a class="cta" href="#contact" data-goto="last">Me contacter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="index" aria-hidden="true"><b>D</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span></div>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         📌 CARTE « MÉTHODE » : les étapes et leurs délais (10 jours au total).
-         ================================================================= -->
-    <section class="slide" id="methode" data-categorie="tous" aria-roledescription="carte" aria-label="Méthode"
-      style="--bg:#6045f4; --ink:#eeeef0; --accent:#53e6d4; --on-accent:#0f1417">
-      <div class="face info-carte">
-        <div class="top"><span class="index" aria-hidden="true"><b>4</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span><span class="badge">Méthode</span></div>
-        <div class="ic-body">
-          <h2>De l'appel au site en ligne : 10 jours.</h2>
-          <ol class="etapes">
-            <li><h3>Appel</h3><span class="delai">Jour 1</span><p>On parle de votre métier, de vos clients et de ce que le site doit faire.</p></li>
-            <li><h3>Maquette</h3><span class="delai">Jours 2 à 7</span><p>Je vous montre le site sur téléphone, vous demandez les changements.</p></li>
-            <li><h3>Mise en ligne</h3><span class="delai">Jour 10</span><p>Le site est publié, testé sur téléphone et sur ordinateur.</p></li>
-            <li><h3>Suivi</h3><span class="delai">Ensuite</span><p>Modifications, mises à jour et hébergement : 20 € par mois.</p></li>
-          </ol>
-        </div>
-        <div class="bottom"><a class="cta" href="#offres" data-goto="#offres">Voir les offres <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="index" aria-hidden="true"><b>4</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span></div>
-      </div>
-    </section>
 
     <!-- =================================================================
          📌 CARTE « OFFRES » : vos formules et leurs prix.
@@ -879,7 +737,7 @@
             Pour supprimer l'offre plus tôt : effacez le <p class="promo"> et les <del>.
          ================================================================= -->
     <section class="slide offres-carte" id="offres" data-categorie="*" aria-roledescription="carte" aria-label="Offres et tarifs"
-      style="--bg:#eeeef0; --ink:#0f1417; --accent:#6045f4; --on-accent:#eeeef0">
+      style="--bg:#f3ece0; --ink:#1f1a16; --accent:#a4441f; --on-accent:#f3ece0">
       <div class="face offres">
         <div class="top"><span class="index" aria-hidden="true"><b>€</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span><span class="badge">Offres</span></div>
         <div class="off-body">
@@ -899,6 +757,93 @@
       </div>
     </section>
 
+    <article class="projet" data-auto data-categorie="Artisans" data-badge="Garage" data-icone="cle"
+      data-domaine="vitrine-co.github.io/site-piston-noir" data-accroche="Le garage de Soual qui vous montre la pièce…" data-image="captures/piston-noir.webp" data-fond-image=""
+      style="--site-bar:#ece5d1; --bg:#ece5d1; --ink:#a93220; --accent:#a93220; --on-accent:#ece5d1; --site-bg:#ece5d1; --site-ink:#a93220; --site-art:#a93220; --pfont:'Young Serif', Georgia, serif; --site-radius:0px">
+      <h2>Piston Noir</h2>
+      <p class="client">Garage automobile · Soual</p>
+      <p class="desc">Les prestations, les tarifs et les horaires et l'accès, avec un appel en un geste.</p>
+      <ul class="feats"><li>Tarifs &amp; Prestations</li><li>Horaires &amp; Accès</li></ul>
+      <p class="resultat"><b>Démo</b> Tarifs affichés et appel en un geste</p>
+      <a class="lien" href="https://vitrine-co.github.io/site-piston-noir/">Voir la démo</a>
+      <a class="cas" href="realisations/piston-noir.html">Ce que contient ce site</a>
+    </article>
+
+    <article class="projet" data-categorie="Artisans" data-badge="Électricité" data-icone="eclair" data-initiale="V"
+      data-domaine="vitrine-co.github.io/site-electricien" data-accroche="Une installation sûre, posée par quelqu'un qui décroche" data-image="captures/voltora.webp" data-fond-image=""
+      style="--site-bar:#15181d; --bg:#e6c014; --ink:#15181d; --accent:#15181d; --on-accent:#f3f1ec; --site-bg:#f3f1ec; --site-ink:#15181d; --site-art:#1c4c9c; --pfont:'Archivo', sans-serif; --site-radius:4px">
+      <h2>Voltora</h2>
+      <p class="client">Électricien · Soual (Tarn)</p>
+      <p class="desc">Les prestations avec leur prix de départ, la conduite à tenir en cas de panne, les chantiers du Tarn en avant / après et les communes desservies.</p>
+      <ul class="feats"><li>Prix de Départ</li><li>Appel en un Geste</li></ul>
+      <p class="resultat"><b>Démo</b> Bouton d'appel toujours visible</p>
+      <a class="lien" href="https://vitrine-co.github.io/site-electricien/">Voir la démo</a>
+      <a class="cas" href="realisations/voltora.html">Ce que contient ce site</a>
+    </article>
+
+    <article class="projet" data-categorie="Beauté" data-badge="Institut de beauté" data-icone="fleur" data-initiale="B"
+      data-domaine="vitrine-co.github.io/Institut-de-beaut-" data-accroche="Le soin, sans hâte." data-image="captures/atelier-nacre.webp" data-fond-image=""
+      style="--site-bar:#efeae1; --bg:#4a2d50; --ink:#f4efe6; --accent:#e3d7c3; --on-accent:#4a2d50; --site-bg:#f4efe6; --site-ink:#1e1d1a; --site-art:#4a2d50; --pfont:'Bodoni Moda', Didot, serif; --site-radius:0px">
+      <h2>Atelier Nacre</h2>
+      <p class="client">Institut de beauté · Castres (Tarn)</p>
+      <p class="desc">La carte des soins avec prix et durées, le déroulé d'un soin en quatre temps et une prise de rendez-vous en ligne.</p>
+      <ul class="feats"><li>Carte des Soins</li><li>Prise de Rendez-vous</li></ul>
+      <p class="resultat"><b>Démo</b> Appeler et réserver toujours à portée de pouce</p>
+      <a class="lien" href="https://vitrine-co.github.io/Institut-de-beaut-/">Voir la démo</a>
+      <a class="cas" href="realisations/atelier-nacre.html">Ce que contient ce site</a>
+    </article>
+
+    <!-- hub-auto : les nouveaux projets s'ajoutent juste au-dessus de cette ligne -->
+
+
+    <!-- =================================================================
+         📌 CARTE « QUI JE SUIS » : présentation et zone d'intervention.
+         ✏️ PHOTO (pas encore fournie, donc pas de bloc photo) : le jour où tu en as une,
+            mets-la dans img/ (WebP, 400 px de large maxi, moins de 60 Ko), puis remplace
+            <h2>Dimitri…</h2> ci-dessous par :
+            <div class="qui-haut">
+              <figure class="photo"><img src="img/dimitri.webp" alt="Dimitri Couilleaux, créateur de Vitrine &amp; Co" width="400" height="500" loading="lazy"></figure>
+              <h2>Dimitri, créateur de sites à Soual.</h2>
+            </div>
+         ================================================================= -->
+    <section class="slide" id="qui" data-categorie="tous" aria-roledescription="carte" aria-label="Qui je suis"
+      style="--bg:#1f3b2f; --ink:#f3ece0; --accent:#e2b264; --on-accent:#1f1a16">
+      <div class="face info-carte">
+        <div class="top"><span class="index" aria-hidden="true"><b>D</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span><span class="badge">Qui je suis</span></div>
+        <div class="ic-body">
+          <h2>Dimitri, créateur de sites à Soual.</h2>
+          <p class="qui-texte">Je crée des sites vitrines pour les artisans et commerçants du Tarn. Un seul interlocuteur, du premier appel à la mise en ligne, et toujours joignable ensuite.</p>
+          <div>
+            <p class="zone-titre">Zone d'intervention</p>
+            <ul class="zone"><li>Soual</li><li>Castres</li><li>Mazamet</li><li>Lavaur</li><li>Graulhet</li><li>Albi</li></ul>
+          </div>
+          <p class="zone-note">Rendez-vous sur place dans le Tarn, en visio partout ailleurs.</p>
+        </div>
+        <div class="bottom"><a class="cta" href="#contact" data-goto="last">Me contacter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="index" aria-hidden="true"><b>D</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         📌 CARTE « MÉTHODE » : les étapes et leurs délais (10 jours au total).
+         ================================================================= -->
+    <section class="slide" id="methode" data-categorie="tous" aria-roledescription="carte" aria-label="Méthode"
+      style="--bg:#b4532f; --ink:#fbf6ee; --accent:#f6d79a; --on-accent:#1f1a16">
+      <div class="face info-carte">
+        <div class="top"><span class="index" aria-hidden="true"><b>4</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span><span class="badge">Méthode</span></div>
+        <div class="ic-body">
+          <h2>De l'appel au site en ligne : 10 jours.</h2>
+          <ol class="etapes">
+            <li><h3>Appel</h3><span class="delai">Jour 1</span><p>On parle de votre métier, de vos clients et de ce que le site doit faire.</p></li>
+            <li><h3>Maquette</h3><span class="delai">Jours 2 à 7</span><p>Je vous montre le site sur téléphone, vous demandez les changements.</p></li>
+            <li><h3>Mise en ligne</h3><span class="delai">Jour 10</span><p>Le site est publié, testé sur téléphone et sur ordinateur.</p></li>
+            <li><h3>Suivi</h3><span class="delai">Ensuite</span><p>Modifications, mises à jour et hébergement : 20 € par mois.</p></li>
+          </ol>
+        </div>
+        <div class="bottom"><a class="cta" href="#offres" data-goto="#offres">Voir les offres <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="index" aria-hidden="true"><b>4</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span></div>
+      </div>
+    </section>
+
+
 
     <!-- =================================================================
          📌 CARTE FAQ : une question = un bloc <details>.
@@ -906,7 +851,7 @@
             propriété du site…), puis retire la ligne « Réponses à valider ».
          ================================================================= -->
     <section class="slide" id="faq" data-categorie="tous" aria-roledescription="carte" aria-label="Questions fréquentes"
-      style="--bg:#0f1417; --ink:#eeeef0; --accent:#53e6d4; --on-accent:#0f1417">
+      style="--bg:#2b2420; --ink:#f3ece0; --accent:#e2b264; --on-accent:#1f1a16">
       <div class="face info-carte">
         <div class="top"><span class="index" aria-hidden="true"><b>?</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span><span class="badge">Questions</span></div>
         <div class="ic-body faq-body">
@@ -936,7 +881,7 @@
             L'adresse qui REÇOIT les messages se règle sur web3forms.com.
          ================================================================= -->
     <section class="slide end" id="contact" data-categorie="*" aria-roledescription="carte" aria-label="Contact"
-      style="--bg:#0f1417; --ink:#eeeef0; --accent:#eeeef0; --on-accent:#0f1417">
+      style="--bg:#18211c; --ink:#f3ece0; --accent:#f3ece0; --on-accent:#18211c">
       <div class="face end">
         <div class="top"><span class="index" aria-hidden="true"><b>&amp;</b><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28L10 50l22 22M58 18L42 82M68 28l22 22-22 22"/></svg></span><span class="badge">Contact</span></div>
         <div class="end-body">
@@ -970,7 +915,7 @@
       <span id="count">1 / 1</span>
       <div class="dots" id="dots"></div>
     </div>
-    <p class="legal">© 2026 Vitrine &amp; Co<span class="legal-nom"> · Dimitri Couilleaux</span> · SIRET 131 088 478 00014 · <a href="#mentions" data-mentions>Mentions légales</a></p>
+    <p class="legal">© 2026 Vitrine &amp; Co<span class="legal-nom"> · Dimitri Couilleaux · SIRET 131 088 478 00014</span> · <a href="#mentions" data-mentions>Mentions légales</a></p>
     <div class="arrows">
       <button class="arrow" id="prev" type="button" aria-label="Projet précédent">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
@@ -1011,7 +956,7 @@
        ================================================================= */
 
     /* Libellés de l'interface */
-    const LIBELLE_TOUS = "Tous les projets";
+    const LIBELLE_TOUS = "Tous";
     const LIBELLE_CTA = "Voir la démo";
     const LIBELLE_EXEMPLE = "exemple";            // mention affichée sur les chiffres et avis fictifs
     const EMAIL = "vitrine-co@mail.fr";   // ✏️ adresse affichée (secours si l'envoi échoue)
@@ -1044,6 +989,7 @@
       couvert: '<path d="M30 10v26c0 6 3 9 6 10v44h8V46c3-1 6-4 6-10V10h-5v24h-3V10h-4v24h-3V10z"/><path d="M66 10c-8 4-12 16-12 30 0 6 3 9 8 9v41h8V10z" fill="var(--site-art)"/>',
       maison: '<path d="M50 12L10 48h12v40h56V48h12z"/><path d="M42 88V62h16v26z" fill="var(--site-art)"/>',
       cle: '<path d="M62 10a24 24 0 0 0-22 33L12 71a8 8 0 0 0 0 11l6 6a8 8 0 0 0 11 0l28-28A24 24 0 0 0 90 38L76 52 62 48 58 34l14-14A24 24 0 0 0 62 10z"/><circle cx="20" cy="80" r="4" fill="var(--site-art)"/>',
+      fleur: '<path d="M50 14c11 12 15 24 15 37S59 74 50 82c-9-8-15-18-15-31s4-25 15-37zM12 42c16 0 28 9 34 24 2 6 3 11 4 16-19 0-34-15-38-40zM88 42c-16 0-28 9-34 24-2 6-3 11-4 16 19 0 34-15 38-40z"/><path d="M50 38v36" stroke="var(--site-art)" stroke-width="4" stroke-linecap="round"/>',
       etoile: '<path d="M50 12l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z"/>'
     };
 
@@ -1440,7 +1386,9 @@
     aller(depart && visibles.includes(depart) ? visibles.indexOf(depart) : 0);
   }
   
-  /* Offre de lancement : après la date data-fin, on retire la remise (prix barré = prix affiché) */
+  /* Offre de lancement : après la date data-fin, on retire la remise (prix barré = prix affiché)
+     et on remet les prix normaux partout où l'offre est citée (attribut data-apres-offre) :
+     meta description, og:description, phrase sous le logo et priceRange du JSON-LD. */
   (function () {
     var promo = document.querySelector(".promo[data-fin]");
     if (!promo) return;
@@ -1450,6 +1398,16 @@
     document.querySelectorAll(".formules .prix").forEach(function (p) {
       var ancien = p.querySelector("del"), remise = p.querySelector("b");
       if (ancien && remise) { remise.textContent = ancien.textContent; ancien.remove(); }
+    });
+    document.querySelectorAll("[data-apres-offre]").forEach(function (el) {
+      var normal = el.getAttribute("data-apres-offre");
+      if (el.id === "ld-entreprise") {
+        try { var ld = JSON.parse(el.textContent); ld.priceRange = normal; el.textContent = JSON.stringify(ld); } catch (err) {}
+      } else if (el.tagName === "META") {
+        el.setAttribute("content", normal);
+      } else {
+        el.textContent = normal;
+      }
     });
   })();
 </script>

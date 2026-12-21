@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Atelier Nacre · Institut de beauté · Démo Vitrine &amp; Co</title>
+  <meta name="description" content="Atelier Nacre, institut de beauté à Castres : le site vitrine réalisé par Vitrine &amp; Co, ses pages et ses fonctionnalités.">
+  <link rel="canonical" href="https://vitrine-co.github.io/Hub/realisations/atelier-nacre.html">
+  <link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Vitrine &amp; Co">
+  <meta property="og:title" content="Atelier Nacre · Réalisation Vitrine &amp; Co">
+  <meta property="og:description" content="Atelier Nacre, institut de beauté à Castres : le site vitrine réalisé par Vitrine &amp; Co, ses pages et ses fonctionnalités.">
+  <meta property="og:url" content="https://vitrine-co.github.io/Hub/realisations/atelier-nacre.html">
+  <meta property="og:image" content="https://vitrine-co.github.io/Hub/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/major-mono-display.woff2" as="font" type="font/woff2" crossorigin>
+  <!--
+    📌 ÉTUDE DE CAS : Atelier Nacre
+    Les faits (métier, zone, sections, fonctionnalités) viennent du site en ligne.
+  -->
+  <style>
+    /* Polices hébergées sur le site (sous-ensemble latin, woff2). Licence : SIL Open Font License. */
+    @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('../fonts/manrope.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Major Mono Display'; font-style: normal; font-weight: 400; font-display: block; src: url('../fonts/major-mono-display.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Anton'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/anton.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('../fonts/archivo.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Bodoni Moda'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/bodoni-moda-600.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url('../fonts/instrument-serif-italic.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/instrument-serif.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Italiana'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/italiana.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Young Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/young-serif.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    :root { --bg:#4a2d50; --ink:#f4efe6; --accent:#e3d7c3; --site-bg:#f4efe6; --site-ink:#1e1d1a; --site-art:#4a2d50; --pfont:'Bodoni Moda', Didot, serif; --site-radius:0px; --logo: "Major Mono Display", ui-monospace, monospace; --font: "Manrope", system-ui, sans-serif; --carbone:#18211c; --terre:#c2603b; --ocre:#e2b264; --creme:#f3ece0; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--carbone); color: var(--creme); font: 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--ocre); outline-offset: 3px; }
+    .wrap { width: min(1080px, 100% - 32px); margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 0; }
+    .retour { text-decoration: none; font-size: 15px; opacity: .85; }
+    .retour:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+    .marque { font: 400 22px/1 var(--logo); text-decoration: none; color: var(--creme); white-space: nowrap; }
+    .marque .bal { color: var(--ocre); } .marque .et { color: var(--terre); }
+    @media (max-width: 600px) { .retour { font-size: 14px; white-space: nowrap; } .marque { font-size: 18px; } }
+    .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: center; padding: 48px 0 64px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 99px; border: 1px solid rgba(255,255,255,.28); font-size: 14px; }
+    .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 1px rgba(255,255,255,.4); }
+    h1 { margin: 18px 0 14px; font: 800 clamp(35.2px, 5.6vw, 67.2px)/1 var(--font); letter-spacing: -.01em; }
+    .chapo { margin: 0 0 28px; font-size: 19px; opacity: .85; max-width: 46ch; }
+    .cta { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 99px; background: var(--creme); color: var(--carbone); font-weight: 600; text-decoration: none; }
+    .cta:hover { background: var(--bg); color: var(--ink); }
+    .cta svg { width: 18px; height: 18px; }
+    /* Téléphone */
+    .scene { border-radius: 22px; background: var(--bg); padding: 40px 0 0; overflow: hidden; display: grid; justify-items: center; height: 460px; }
+    .phone { width: 250px; aspect-ratio: 9 / 18.5; padding: 9px; border-radius: 42px; background: #101010; box-shadow: inset 0 0 0 2px #2a2a2a, 0 30px 50px -20px rgba(0,0,0,.7); }
+    .screen { position: relative; height: 100%; overflow: hidden; border-radius: 34px; background: var(--site-bg); color: var(--site-ink); font-family: var(--pfont); display: flex; flex-direction: column; gap: 14px; padding: 40px 20px 20px; }
+    .screen::before { content: ""; position: absolute; top: 10px; left: 50%; width: 64px; height: 16px; margin-left: -32px; border-radius: 99px; background: #101010; }
+    .screen .nav { display: flex; justify-content: space-between; font-size: 13px; }
+    .screen .acc { font-size: 28px; line-height: 1.05; }
+    .screen .btn { padding: 10px; text-align: center; border-radius: var(--site-radius); background: var(--site-ink); color: var(--site-bg); font: 600 13px/1 var(--font); }
+    .screen .art { height: 130px; border-radius: var(--site-radius); background: var(--site-art); display: grid; place-items: center; }
+    .screen .art svg { width: 55%; height: 55%; }
+    /* Sections */
+    section { padding: 56px 0; border-top: 1px solid rgba(255,255,255,.14); display: grid; grid-template-columns: 280px 1fr; gap: 32px; }
+    h2 { margin: 0; font: 800 28.8px/1.05 var(--font); }
+    section p { margin: 0 0 12px; max-width: 62ch; }
+    .liste { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .liste li { padding-left: 26px; position: relative; }
+    .liste li::before { content: ""; position: absolute; left: 0; top: .72em; width: 12px; height: 1px; background: currentColor; opacity: .6; }
+    .etapes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+    .etapes li { padding: 6px 14px; border-radius: 99px; border: 1px solid rgba(255,255,255,.25); font-size: 15px; }
+    .etapes li::before { counter-increment: s; content: counter(s) ". "; opacity: .6; }
+    .ex { font: 600 11px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+    .res { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: start; }
+    .res b { font: 800 57.6px/1 var(--font); display: block; }
+    blockquote { margin: 0; padding-left: 20px; border-left: 1px solid rgba(255,255,255,.4); font: 500 22px/1.4 var(--font); }
+    cite { display: block; margin-top: 10px; font: normal 14px/1.4 var(--font); opacity: .8; }
+    .fin { text-align: center; padding: 72px 0; }
+    .fin h2 { font-size: clamp(34px, 5vw, 54px); margin-bottom: 24px; }
+    footer { padding: 24px 0 40px; font-size: 13px; opacity: .75; border-top: 1px solid rgba(255,255,255,.14); }
+    @media (max-width: 760px) {
+      .hero, section, .res { grid-template-columns: 1fr; }
+      .hero { padding-top: 24px; gap: 32px; }
+      .scene { height: 380px; }
+      section { gap: 16px; padding: 40px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="retour" href="../index.html">← Toutes les démos</a>
+      <a class="marque" href="../index.html" aria-label="Vitrine &amp; Co, retour à l'accueil"><span class="bal" aria-hidden="true">&lt;/</span><span aria-hidden="true">vitrine</span><span class="et" aria-hidden="true">&amp;</span><span aria-hidden="true">co</span><span class="bal" aria-hidden="true">&gt;</span></a>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div>
+          <span class="badge">Démo · Institut de beauté · Castres</span>
+          <h1>Atelier Nacre</h1>
+          <p class="chapo">« Le soin, sans hâte. » La carte des soins avec prix et durées, le déroulé d’un soin en quatre temps et une prise de rendez-vous en ligne.</p>
+          <a class="cta" href="https://vitrine-co.github.io/Institut-de-beaut-/" target="_blank" rel="noopener">Voir la démo en ligne <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="scene" aria-hidden="true">
+          <div class="phone"><div class="screen">
+            <div class="nav"><span>Atelier Nacre</span><span>☰</span></div>
+            <div class="acc">Le soin, sans hâte.</div>
+            <span class="btn">Prendre rendez-vous</span>
+            <div class="art"><svg viewBox="0 0 100 100" fill="currentColor" style="color:var(--site-bg)"><path d="M50 14c11 12 15 24 15 37S59 74 50 82c-9-8-15-18-15-31s4-25 15-37zM12 42c16 0 28 9 34 24 2 6 3 11 4 16-19 0-34-15-38-40zM88 42c-16 0-28 9-34 24-2 6-3 11-4 16 19 0 34-15 38-40z"/><path d="M50 38v36" stroke="var(--site-art)" stroke-width="4" stroke-linecap="round"/></svg></div>
+          </div></div>
+        </div>
+      </div>
+
+      <section>
+        <h2>Pour qui ?</h2>
+        <div><p>Institut de beauté (fictif) en centre-ville de Castres : soins du visage, regard, épilation, mains et pieds, massages et soins du corps. Sur rendez-vous, du mardi au samedi.</p></div>
+      </section>
+
+      <section>
+        <h2>Le site, page par page</h2>
+        <ol class="etapes"><li>Accueil</li><li>La carte des soins</li><li>L’institut</li><li>Prendre rendez-vous</li></ol>
+      </section>
+
+      <section>
+        <h2>Ce qui fait la différence</h2>
+        <ul class="liste"><li>Carte complète des soins, avec prix et durées, filtrable par famille</li><li>Le déroulé d’un soin en quatre temps</li><li>Bon cadeau à offrir</li><li>Formulaire de rendez-vous, horaires, plan d’accès et questions fréquentes</li><li>Boutons Appeler et Réserver toujours visibles sur téléphone</li><li>Avis de clientes</li><li>Pensé d’abord pour le téléphone</li></ul>
+      </section>
+
+      <div class="fin">
+        <h2>Le même, pour votre métier ?</h2>
+        <a class="cta" href="../index.html#contact">Me contacter</a>
+      </div>
+    </main>
+
+    <footer>© 2026 Vitrine &amp; Co · Dimitri Couilleaux · SIRET 131 088 478 00014 · Soual (81580) · <a href="tel:+33628517237">06 28 51 72 37</a> · <a href="mailto:vitrine-co@mail.fr">vitrine-co@mail.fr</a></footer>
+  </div>
+</body>
+</html>
