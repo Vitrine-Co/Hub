@@ -69,6 +69,7 @@ $("#jour-fin").textContent = `le ${num(fin)} ${fin.toLocaleDateString("fr-FR", {
 const form = $("#contact-form"), etat = $("#form-etat"), envoi = $("button[type=submit]", form), txt = $(".cta-txt", envoi);
 $$("[data-formule]").forEach(a => a.addEventListener("click", () => {
   const m = form.message, d = /^La formule \S+ m’intéresse\. ?/;
+  $("#choix").hidden = false; $("#choix").textContent = `Formule ${a.dataset.formule} choisie`;
   m.value = `La formule ${a.dataset.formule} m’intéresse. ` + m.value.replace(d, "");
 }));
 /* La carte du visiteur prend les couleurs de son métier */
@@ -112,7 +113,7 @@ form.addEventListener("submit", async e => {
     });
     const res = await rep.json().catch(() => ({}));
     if (!rep.ok || !res.success) throw new Error(res.message || rep.status);
-    form.reset(); maCarte(); txt.textContent = "Envoyé";
+    form.reset(); $("#choix").hidden = true; maCarte(); txt.textContent = "Envoyé";
     etat.textContent = "Merci, votre message est bien arrivé. Je vous réponds au plus vite.";
   } catch (err) {
     envoi.disabled = false; txt.textContent = "Réessayer";

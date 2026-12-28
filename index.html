@@ -173,8 +173,8 @@
       <p class="promo" data-fin="2027-01-31">Offre de lancement jusqu’au 31 janvier 2027</p></div>
     <ul class="formules">
       <li><div class="pile p1" aria-hidden="true"><span></span></div><h3>Essentiel</h3><p class="pages">Une page</p><p class="prix">dès <del>290&nbsp;€</del> <b>249&nbsp;€</b></p><p class="detail">Pour qu’on sache ce que vous faites et qu’on vous appelle. Services, horaires, plan d’accès et appel en un geste.</p><a class="btn" href="#contact" data-formule="Essentiel">Choisir Essentiel</a></li>
-      <li><div class="pile p5" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><h3>Vitrine</h3><p class="pages">Jusqu’à cinq pages</p><p class="prix">dès <del>590&nbsp;€</del> <b>490&nbsp;€</b></p><p class="detail">Pour montrer votre travail. Galerie photos, formulaire de contact et référencement local.</p><a class="btn" href="#contact" data-formule="Vitrine">Choisir Vitrine</a></li>
-      <li><div class="pile pm" aria-hidden="true"><span></span><span></span><span></span></div><h3>Sur-mesure</h3><p class="pages">Avec un outil pour vos clients</p><p class="prix">dès <del>790&nbsp;€</del> <b>690&nbsp;€</b></p><p class="detail">Pour que vos clients réservent ou demandent un prix en ligne, ou parcourent votre catalogue.</p><a class="btn" href="#contact" data-formule="Sur-mesure">Choisir Sur-mesure</a></li>
+      <li><div class="pile p5" aria-hidden="true"><span>Contact</span><span>Services</span><span>Photos</span><span>Prix</span><span></span></div><h3>Vitrine</h3><p class="pages">Jusqu’à cinq pages</p><p class="prix">dès <del>590&nbsp;€</del> <b>490&nbsp;€</b></p><p class="detail">Pour montrer votre travail. Galerie photos, formulaire de contact et référencement local.</p><a class="btn" href="#contact" data-formule="Vitrine">Choisir Vitrine</a></li>
+      <li><div class="pile pm" aria-hidden="true"><span>Devis</span><span>Agenda</span><span></span></div><h3>Sur-mesure</h3><p class="pages">Avec un outil pour vos clients</p><p class="prix">dès <del>790&nbsp;€</del> <b>690&nbsp;€</b></p><p class="detail">Pour que vos clients réservent ou demandent un prix en ligne, ou parcourent votre catalogue.</p><a class="btn" href="#contact" data-formule="Sur-mesure">Choisir Sur-mesure</a></li>
     </ul>
     <p class="suivi"><b>Ensuite, 20&nbsp;€ par mois</b> pour l’hébergement, les mises à jour et vos changements&nbsp;: vous m’écrivez, je m’en occupe. Le nom de domaine coûte 10 à 15&nbsp;€ par an en plus.</p>
   </section>
@@ -185,10 +185,10 @@
     <p class="cond">Appelez aujourd’hui et voici votre calendrier. S’il vous manque des textes ou des photos, les dix jours commencent quand vous les avez.</p>
     <ol class="jours" id="jours" aria-hidden="true"></ol>
     <ol class="etapes">
-      <li class="e1"><h3>L’appel</h3><p class="quand">Jour 1</p><p>On parle de votre métier, de vos clients et de ce que le site doit faire.</p></li>
+      <li class="e1"><h3>L’appel</h3><p class="quand">Jour 1</p><p>On parle de votre métier et de vos clients.</p></li>
       <li class="e2"><h3>La maquette</h3><p class="quand">Jours 2 à 7</p><p>Je prépare le site et je vous le montre sur téléphone.</p></li>
       <li class="e4"><h3>Vos changements</h3><p class="quand">Jours 8 et 9</p><p>Vous dites ce qui ne va pas, je corrige.</p></li>
-      <li class="e3"><h3>La mise en ligne</h3><p class="quand">Jour 10</p><p>Le site est testé sur téléphone et sur ordinateur, puis publié.</p></li>
+      <li class="e3"><h3>En ligne</h3><p class="quand">Jour 10</p><p>Le site est testé, puis publié.</p></li>
     </ol>
   </section>
 
@@ -218,8 +218,10 @@
     <div class="votre" aria-hidden="true"><div class="haut"><span class="coin"><b id="v-init">?</b></span><div><strong id="v-nom">Votre nom ici</strong><span id="v-metier">La prochaine carte</span></div></div><div class="ecran"><div class="mini"><span class="v-site">Votre nom ici</span><p id="v-gros">Il manque la vôtre.</p><i>Appeler</i></div></div><div class="bas"><span id="v-aide">Tapez votre nom et votre métier</span><span class="coin bas-droit"><b id="v-init2">?</b></span></div></div>
     <div class="droite">
       <h2 id="contact-titre">Et si la prochaine vitrine était la vôtre&nbsp;?</h2>
-      <p class="lead">Quelques lignes suffisent pour en parler. Textes et photos viendront après.</p>
+      <p class="lead">Quelques lignes suffisent pour en parler. Les dix jours partent quand vos textes et vos photos sont là.</p>
       <form id="contact-form" name="contact" action="https://api.web3forms.com/submit" method="post">
+        <p class="plein choix" id="choix" role="status" hidden></p>
+        <noscript><input type="hidden" name="access_key" value="8ee609a3-cf43-4663-aebf-17852f9e4d0b"></noscript>
         <label><span>Votre nom</span><input name="nom" autocomplete="name" required placeholder="Marie Durand"></label>
         <label><span>Votre métier</span><input name="metier" autocomplete="organization-title" placeholder="Coiffeuse"></label>
         <label class="plein"><span>E-mail ou téléphone</span><input name="contact" autocomplete="email" required placeholder="06… ou e-mail"></label>
@@ -251,7 +253,7 @@
     <h3>Hébergement</h3>
     <p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
     <h3>Données personnelles</h3>
-    <p>Ce site n'enregistre aucune donnée et ne dépose pas de cookie. Les informations du formulaire de contact (nom, coordonnées, message) sont transmises par e-mail à Vitrine &amp; Co via le service Web3Forms, servent uniquement à vous répondre et ne sont ni revendues ni utilisées pour de la publicité. Vous pouvez demander leur suppression à tout moment par e-mail.</p>
+    <p>Ce site n'enregistre aucune donnée et ne dépose pas de cookie. Les informations du formulaire de contact (nom, métier, coordonnées, message) sont transmises par e-mail à Vitrine &amp; Co via le service Web3Forms, servent uniquement à vous répondre et ne sont ni revendues ni utilisées pour de la publicité. Vous pouvez demander leur suppression à tout moment par e-mail.</p>
   </dialog>
   <script src="js/hub.js"></script>
 </body>
