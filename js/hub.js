@@ -1,0 +1,120 @@
+/* Vitrine & Co : paquet de cartes, dates, formulaire, fin de l'offre. */
+{
+const EMAIL = "vitrine-co@mail.fr";
+/* Clé Web3Forms : faite pour être visible dans la page, ce n'est pas un mot de passe.
+   L'adresse qui reçoit les messages se règle sur web3forms.com. */
+const CLE_WEB3FORMS = "8ee609a3-cf43-4663-aebf-17852f9e4d0b";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+document.documentElement.classList.remove("no-js");
+
+/* ---------- Le paquet ---------- */
+const paquet = $("#rail"), cartes = $$(".projet", paquet), n = cartes.length;
+let ici = 0;
+cartes.forEach((c, k) => {
+  /* Une fiche ajoutée sans capture ni bouton de métier reste affichable */
+  if (!$(".ecran", c) && c.dataset.image) { const e = document.createElement("div"); e.className = "ecran"; const i = new Image(); i.src = c.dataset.image; i.alt = ""; i.loading = "lazy"; e.append(i); ($(".client", c) || $("h2", c)).after(e); }
+  if (!$(`.metiers [data-carte="${k}"]`)) { const li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.dataset.carte = k; b.textContent = c.dataset.badge; li.append(b); $(".metiers ul").append(li); }
+});
+function poser(k, dire) {
+  ici = (k + n) % n;
+  cartes.forEach((c, j) => {
+    let p = (j - ici + n) % n; if (p > n / 2) p -= n;
+    c.dataset.pos = Math.max(-2, Math.min(2, p));
+    c.inert = p !== 0 && Math.abs(p) !== 1; c.setAttribute("aria-hidden", p !== 0);
+    const l = $(".lien", c); if (l) l.tabIndex = p ? -1 : 0;
+    if (Math.abs(p) < 3) $$("img", c).forEach(i => i.loading = "eager");
+  });
+  $("#jeu").style.setProperty("--fond", getComputedStyle(cartes[ici]).getPropertyValue("--bg"));
+  $("#count").textContent = `${ici + 1} sur ${n}`;
+  $$(".metiers button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.carte === ici));
+  if (dire) $("#annonce").textContent = `${$("h2", cartes[ici]).textContent}, ${$(".client", cartes[ici])?.textContent || ""}`;
+}
+poser(0);
+$("#next").onclick = $("#tirer").onclick = () => poser(ici + 1, true);
+$("#prev").onclick = () => poser(ici - 1, true);
+$$(".metiers button").forEach(b => b.onclick = () => { poser(+b.dataset.carte, true); const r = paquet.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight + 120) paquet.scrollIntoView({ block: "center" }); });
+$(".table").addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); poser(ici + d, true); } });
+
+/* Glisser la carte du dessus */
+let x0 = null, dx = 0, bouge = false;
+paquet.addEventListener("pointerdown", e => { if (e.button) return; x0 = e.clientX; dx = 0; bouge = false; });
+addEventListener("pointermove", e => {
+  if (x0 === null) return; dx = e.clientX - x0;
+  if (Math.abs(dx) > 6) { bouge = true; const c = cartes[ici]; c.classList.add("tire"); c.style.setProperty("--x", dx + "px"); c.style.setProperty("--r", dx / 22 + "deg"); }
+});
+const lacher = () => {
+  if (x0 === null) return; x0 = null; const c = cartes[ici];
+  c.classList.remove("tire"); c.style.removeProperty("--x"); c.style.removeProperty("--r");
+  if (Math.abs(dx) > 60) poser(ici + (dx < 0 ? 1 : -1), true);
+};
+addEventListener("pointerup", lacher); addEventListener("pointercancel", lacher);
+paquet.addEventListener("dragstart", e => e.preventDefault());
+paquet.addEventListener("click", e => {
+  if (bouge) { e.preventDefault(); bouge = false; return; }
+  const c = e.target.closest(".projet"); if (!c || e.target.closest(".lien") && c === cartes[ici]) return;
+  const k = cartes.indexOf(c); if (k !== ici) poser(k, true); else $(".lien", c)?.click();
+});
+
+/* Les petites cartes des prix ne se chargent qu'à l'approche */
+new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { v[0].target.classList.add("vu"); o.disconnect(); } }, { rootMargin: "600px" }).observe($("#offres"));
+
+/* ---------- Dix jours, avec les vraies dates ---------- */
+const jour = k => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() + k); return d; };
+const num = d => d.getDate() === 1 ? "1er" : d.getDate();
+$("#jours").innerHTML = Array.from({ length: 10 }, (_, k) => { const d = jour(k); return `<li class="${k === 0 ? "j1" : k < 7 ? "j2" : k < 9 ? "j4" : k === 9 ? "j3" : ""}"><b>${d.getDate()}</b><span>${d.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", "")}</span></li>`; }).join("");
+const fin = jour(9);
+$("#jour-fin").textContent = `le ${num(fin)} ${fin.toLocaleDateString("fr-FR", { month: "long" })}`;
+
+/* ---------- Choisir une formule, et la carte à votre nom ---------- */
+const form = $("#contact-form"), etat = $("#form-etat"), envoi = $("button[type=submit]", form), txt = $(".cta-txt", envoi);
+$$("[data-formule]").forEach(a => a.addEventListener("click", () => {
+  const m = form.message, d = /^Je suis intéressé par la formule [^.]+\. ?/;
+  m.value = `Je suis intéressé par la formule ${a.dataset.formule}. ` + m.value.replace(d, "");
+}));
+form.nom.addEventListener("input", () => {
+  const v = form.nom.value.trim(), nom = v.split(",")[0].slice(0, 40), i = nom ? [...nom][0].toUpperCase() : "?";
+  $("#v-nom").textContent = nom || "Votre nom ici"; $("#v-init").textContent = $("#v-init2").textContent = i;
+  $("#v-gros").textContent = v ? v.slice(0, 60) : "Il manque la vôtre.";
+});
+
+/* ---------- Envoi ---------- */
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const d = new FormData(form);
+  if (d.get("botcheck")) return;
+  envoi.disabled = true; txt.textContent = "Envoi…"; etat.textContent = "";
+  try {
+    const rep = await fetch("https://api.web3forms.com/submit", {
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ access_key: CLE_WEB3FORMS, subject: `Nouvelle demande de site : ${d.get("nom")}`, from_name: "Site Vitrine & Co",
+        nom: d.get("nom"), contact: d.get("contact"), message: d.get("message"),
+        ...(/\S+@\S+\.\S+/.test(d.get("contact")) ? { replyto: d.get("contact") } : {}) })
+    });
+    const res = await rep.json().catch(() => ({}));
+    if (!rep.ok || !res.success) throw new Error(res.message || rep.status);
+    form.reset(); txt.textContent = "Envoyé";
+    etat.textContent = "Merci, votre message est bien arrivé. Je vous réponds au plus vite.";
+  } catch (err) {
+    envoi.disabled = false; txt.textContent = "Réessayer";
+    etat.textContent = `L’envoi n’a pas marché. Réessayez, ou écrivez à ${EMAIL}, ou appelez le 06 28 51 72 37.`;
+  }
+});
+
+/* ---------- Mentions légales ---------- */
+const mentions = $("#mentions");
+$$("[data-mentions]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); mentions.showModal(); }));
+mentions.addEventListener("click", e => { if (e.target === mentions) mentions.close(); });
+if (location.hash === "#mentions") mentions.showModal();
+
+/* ---------- Fin de l'offre : le prix barré redevient le prix affiché ---------- */
+const promo = $(".promo[data-fin]");
+if (promo && new Date() > new Date(promo.dataset.fin + "T23:59:59")) {
+  promo.remove();
+  $$(".prix").forEach(p => { const a = $("del", p), r = $("b", p); if (a && r) { r.textContent = a.textContent; a.remove(); } });
+  $$("[data-apres-offre]").forEach(el => {
+    const v = el.dataset.apresOffre;
+    if (el.id === "ld-entreprise") { const ld = JSON.parse(el.textContent); ld.priceRange = v; el.textContent = JSON.stringify(ld); }
+    else if (el.tagName === "META") el.content = v; else el.textContent = v;
+  });
+}
+}
