@@ -30,7 +30,7 @@ function poser(k, dire) {
   if (dire) $("#annonce").textContent = `${$("h2", cartes[ici]).textContent}, ${$(".client", cartes[ici])?.textContent || ""}`;
 }
 poser(0);
-$("#next").onclick = $("#tirer").onclick = () => poser(ici + 1, true);
+$("#next").onclick = () => poser(ici + 1, true);
 $("#prev").onclick = () => poser(ici - 1, true);
 $$(".metiers button").forEach(b => b.onclick = () => { poser(+b.dataset.carte, true); const r = paquet.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight + 120) paquet.scrollIntoView({ block: "center" }); });
 $(".table").addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); poser(ici + d, true); } });
@@ -68,14 +68,31 @@ $("#jour-fin").textContent = `le ${num(fin)} ${fin.toLocaleDateString("fr-FR", {
 /* ---------- Choisir une formule, et la carte à votre nom ---------- */
 const form = $("#contact-form"), etat = $("#form-etat"), envoi = $("button[type=submit]", form), txt = $(".cta-txt", envoi);
 $$("[data-formule]").forEach(a => a.addEventListener("click", () => {
-  const m = form.message, d = /^Je suis intéressé par la formule [^.]+\. ?/;
-  m.value = `Je suis intéressé par la formule ${a.dataset.formule}. ` + m.value.replace(d, "");
+  const m = form.message, d = /^La formule \S+ m’intéresse\. ?/;
+  m.value = `La formule ${a.dataset.formule} m’intéresse. ` + m.value.replace(d, "");
 }));
+/* La carte du visiteur prend les couleurs de son métier */
+const METIERS = [
+  [/menuis|b[ée]nist|charpent|bois/i, "bois", "#20302b", "#f2b84b"], [/[ée]lectric/i, "electricite", "#e9bd3b", "#17181f"],
+  [/restau|brasser|traiteur|cuisin|bistro|pizz/i, "restaurant", "#8e1328", "#fff6ec"], [/coiff|barbier/i, "coiffure", "#d9dedc", "#1b1c1c"],
+  [/garag|m[ée]cani|carross/i, "garage", "#e4dac0", "#a02f1e"], [/institut|esth[ée]t|ongl|beaut[ée]/i, "beaute", "#c0152f", "#fff4f1"],
+  [/jardin|paysag|[ée]lag/i, "jardin", "#2f6b34", "#f4f8ef"], [/ma[çc]on|couvr|carrel|terrass/i, "maconnerie", "#a53f24", "#fbf8f4"]
+];
+const votre = $(".votre"), mini = $(".mini");
 form.nom.addEventListener("input", () => {
-  const v = form.nom.value.trim(), nom = v.split(",")[0].slice(0, 40), i = nom ? [...nom][0].toUpperCase() : "?";
-  $("#v-nom").textContent = nom || "Votre nom ici"; $("#v-init").textContent = $("#v-init2").textContent = i;
-  $("#v-gros").textContent = v ? v.slice(0, 60) : "Il manque la vôtre.";
+  const v = form.nom.value.trim(), [a, ...r] = v.split(","), nom = a.trim().slice(0, 40), metier = r.join(",").trim().slice(0, 40);
+  const m = METIERS.find(x => x[0].test(v)), i = nom ? [...nom][0].toUpperCase() : "?";
+  $("#v-nom").textContent = $(".v-site").textContent = nom || "Votre nom ici";
+  $("#v-metier").textContent = metier ? metier[0].toUpperCase() + metier.slice(1) : "La prochaine carte";
+  $("#v-init").textContent = $("#v-init2").textContent = i;
+  $("#v-gros").textContent = metier ? `Votre ${metier.toLowerCase()}, près de chez vous.` : nom || "Il manque la vôtre.";
+  $("#v-aide").textContent = v ? "Un simple aperçu" : "Tapez votre nom et votre métier";
+  votre.style.setProperty("--vb", m ? m[2] : v ? "#1f3b2f" : "#fff"); votre.style.setProperty("--vi", m ? m[3] : v ? "#f3ece0" : "#8a3418");
+  mini.classList.toggle("photo", !!m); if (m) mini.style.setProperty("--photo", `url(${new URL(`captures/photo-${m[1]}.webp`, document.baseURI)})`);
 });
+/* La barre du bas s'efface devant le formulaire */
+new IntersectionObserver(v => $(".barre").classList.toggle("cache", v[0].isIntersecting), { rootMargin: "0px 0px -45% 0px" }).observe($("#contact"));
+$(".pied p").firstChild.data = $(".pied p").firstChild.data.replace(/\d{4}/, new Date().getFullYear());
 
 /* ---------- Envoi ---------- */
 form.addEventListener("submit", async e => {

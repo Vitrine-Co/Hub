@@ -29,10 +29,10 @@
   <meta property="og:description" content="Des sites rapides et soignés pour les artisans et commerçants de Soual, Castres et alentours. Dès 249 €, en ligne en 10 jours."
     data-apres-offre="Des sites rapides et soignés pour les artisans et commerçants de Soual, Castres et alentours. Dès 290 €, en ligne en 10 jours.">
   <meta property="og:url" content="https://vitrine-co.github.io/Hub/">
-  <meta property="og:image" content="https://vitrine-co.github.io/Hub/og-image.jpg">
+  <meta property="og:image" content="https://vitrine-co.github.io/Hub/og-cartes.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Vitrine &amp; Co, sites vitrines à Soual dans le Tarn">
+  <meta property="og:image:alt" content="Trois sites présentés comme des cartes à jouer">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Fiche entreprise pour Google (Schema.org LocalBusiness) -->
@@ -55,6 +55,7 @@
   }
   </script>
 
+  <link rel="preload" as="image" href="captures/carte-brasserie-480.webp" imagesrcset="captures/carte-brasserie-480.webp 480w, captures/carte-brasserie-780.webp 780w" imagesizes="(max-width: 760px) 70vw, 356px" fetchpriority="high">
   <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/major-mono-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/hub.css">
@@ -67,16 +68,17 @@
       <a href="#jeu">Les sites</a><a href="#offres">Prix</a><a href="#methode">Délais</a><a href="#qui">Dimitri</a>
       <a class="tel" href="tel:+33628517237">06 28 51 72 37</a><a class="btn clair" href="#contact">Me contacter</a>
     </nav>
+    <a class="prix-tel" href="#offres">Prix</a>
   </header>
 
   <main>
   <!-- ==================== ACCUEIL&nbsp;: LE PAQUET DE CARTES ==================== -->
   <section class="accueil" id="jeu">
     <div class="texte">
-      <h1>À chaque métier, <br>sa carte.</h1>
+      <h1>À chaque métier, <br>son site.</h1>
       <!-- data-apres-offre = texte remis tout seul après la fin de l'offre de lancement -->
       <p class="intro">Je crée des sites internet pour les artisans et commerçants du Tarn. <b data-apres-offre="Dès 290&nbsp;€, en ligne en 10&nbsp;jours.">Dès 249&nbsp;€, en ligne en 10&nbsp;jours.</b></p>
-      <div class="actions"><button class="btn or" id="tirer" type="button">Tirer une autre carte</button><a class="btn vide" href="#offres">Voir les prix</a></div>
+      <div class="actions"><a class="btn or" href="#contact">Parler de mon site</a><a class="btn vide" href="#offres">Voir les prix</a></div>
       <div class="metiers">
         <p id="metiers-titre">Votre métier est peut-être dans le paquet&nbsp;:</p>
         <ul aria-labelledby="metiers-titre"><li><button type="button" data-carte="0">Restaurant</button></li><li><button type="button" data-carte="1">Menuisier</button></li><li><button type="button" data-carte="2">Électricien</button></li><li><button type="button" data-carte="3">Coiffeur</button></li><li><button type="button" data-carte="4">Garage</button></li><li><button type="button" data-carte="5">Institut</button></li><li><button type="button" data-carte="6">Ébéniste</button></li><li><button type="button" data-carte="7">Paysagiste</button></li><li><button type="button" data-carte="8">Maçon</button></li></ul>
@@ -94,57 +96,57 @@
       <div class="paquet" id="rail" role="group" aria-roledescription="paquet de cartes" aria-label="Les sites de démonstration">
         <article class="projet" data-categorie="Restauration" data-badge="Restaurant" data-icone="couvert" data-image="captures/carte-brasserie-480.webp" style="--bg:#8e1328; --ink:#fff6ec">
           <div class="haut"><span class="coin" aria-hidden="true"><b>B</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M30 10v26c0 6 3 9 6 10v44h8V46c3-1 6-4 6-10V10h-5v24h-3V10h-4v24h-3V10z"/><path d="M68 10c-8 4-12 16-12 30 0 6 3 9 6 9v41h8V10z"/></svg></span><div><h2>Brasserie du Sor</h2><p class="client">Brasserie à Soual</p></div></div>
-          <div class="ecran"><img src="captures/carte-brasserie-480.webp" srcset="captures/carte-brasserie-480.webp 480w, captures/carte-brasserie-780.webp 780w" sizes="(max-width: 760px) 74vw, 360px" width="480" height="775" alt="Le site Brasserie du Sor sur téléphone" fetchpriority="high" draggable="false"></div>
-          <p class="desc">Le plat du jour, les horaires et «&nbsp;ouvert ou fermé&nbsp;» changent tout seuls.</p>
-          <div class="bas"><a class="lien" href="https://vitrine-co.github.io/site-brasserie-du-sor/" target="_blank" rel="noopener">Ouvrir ce site</a><span class="coin tete" aria-hidden="true"><b>B</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M30 10v26c0 6 3 9 6 10v44h8V46c3-1 6-4 6-10V10h-5v24h-3V10h-4v24h-3V10z"/><path d="M68 10c-8 4-12 16-12 30 0 6 3 9 6 9v41h8V10z"/></svg></span></div>
+          <div class="ecran"><img src="captures/carte-brasserie-480.webp" srcset="captures/carte-brasserie-480.webp 480w, captures/carte-brasserie-780.webp 780w" sizes="(max-width: 760px) 70vw, 356px" width="480" height="775" alt="Le site Brasserie du Sor sur téléphone" fetchpriority="high" draggable="false"></div>
+          <p class="desc">Le plat du jour et les horaires changent tout seuls.</p>
+          <div class="bas"><a class="lien" href="https://vitrine-co.github.io/site-brasserie-du-sor/" target="_blank" rel="noopener">Ouvrir ce site</a><span class="coin bas-droit" aria-hidden="true"><b>B</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M30 10v26c0 6 3 9 6 10v44h8V46c3-1 6-4 6-10V10h-5v24h-3V10h-4v24h-3V10z"/><path d="M68 10c-8 4-12 16-12 30 0 6 3 9 6 9v41h8V10z"/></svg></span></div>
         </article>
         <article class="projet" data-categorie="Artisans" data-badge="Menuisier" data-icone="marteau" data-image="captures/carte-bois-480.webp" style="--bg:#1f4a3d; --ink:#f4f6f3">
-          <div class="haut"><span class="coin" aria-hidden="true"><b>M</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M20 20h44l14 14H58v8h-6v46H38V42h-4v-8H20z"/></svg></span><div><h2>L’Atelier du Bois</h2><p class="client">Menuisier à Soual</p></div></div>
-          <div class="ecran"><img src="captures/carte-bois-480.webp" srcset="captures/carte-bois-480.webp 480w, captures/carte-bois-780.webp 780w" sizes="(max-width: 760px) 74vw, 360px" width="480" height="775" alt="Le site L’Atelier du Bois sur téléphone" loading="lazy" draggable="false"></div>
+          <div class="haut"><span class="coin" aria-hidden="true"><b>A</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M20 20h44l14 14H58v8h-6v46H38V42h-4v-8H20z"/></svg></span><div><h2>L’Atelier du Bois</h2><p class="client">Menuisier à Soual</p></div></div>
+          <div class="ecran"><img src="captures/carte-bois-480.webp" srcset="captures/carte-bois-480.webp 480w, captures/carte-bois-780.webp 780w" sizes="(max-width: 760px) 70vw, 356px" width="480" height="775" alt="Le site L’Atelier du Bois sur téléphone" loading="lazy" draggable="false"></div>
           <p class="desc">On visite une maison, on touche un ouvrage, son prix s’ajoute au total.</p>
-          <div class="bas"><a class="lien" href="https://vitrine-co.github.io/site-menuisier-2/" target="_blank" rel="noopener">Ouvrir ce site</a><span class="coin tete" aria-hidden="true"><b>M</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M20 20h44l14 14H58v8h-6v46H38V42h-4v-8H20z"/></svg></span></div>
+          <div class="bas"><a class="lien" href="https://vitrine-co.github.io/site-menuisier-2/" target="_blank" rel="noopener">Ouvrir ce site</a><span class="coin bas-droit" aria-hidden="true"><b>A</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M20 20h44l14 14H58v8h-6v46H38V42h-4v-8H20z"/></svg></span></div>
         </article>
         <article class="projet" data-categorie="Artisans" data-badge="Électricien" data-icone="eclair" data-image="captures/carte-voltora-480.webp" style="--bg:#e9bd3b; --ink:#17181f">
           <div class="haut"><span class="coin" aria-hidden="true"><b>V</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M58 10L22 56h24l-8 34 40-48H54z"/></svg></span><div><h2>Voltora</h2><p class="client">Électricien à Soual</p></div></div>
-          <div class="ecran"><img src="captures/carte-voltora-480.webp" srcset="captures/carte-voltora-480.webp 480w, captures/carte-voltora-780.webp 780w" sizes="(max-width: 760px) 74vw, 360px" width="480" height="775" alt="Le site Voltora sur téléphone" loading="lazy" draggable="false"></div>
+          <div class="ecran"><img src="captures/carte-voltora-480.webp" srcset="captures/carte-voltora-480.webp 480w, captures/carte-voltora-780.webp 780w" sizes="(max-width: 760px) 70vw, 356px" width="480" height="775" alt="Le site Voltora sur téléphone" loading="lazy" draggable="false"></div>
           <p class="desc">De vrais interrupteurs allument la cuisine. On s’en souvient le jour de la panne.</p>
-          <div class="bas"><a class="lien" href="https://vitrine-co.github.io/site-electricien/" target="_blank" rel="noopener">Ouvrir ce site</a><span class="coin tete" aria-hidden="true"><b>V</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M58 10L22 56h24l-8 34 40-48H54z"/></svg></span></div>
+          <div class="bas"><a class="lien" href="https://vitrine-co.github.io/site-electricien/" target="_blank" rel="noopener">Ouvrir ce site</a><span class="coin bas-droit" aria-hidden="true"><b>V</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M58 10L22 56h24l-8 34 40-48H54z"/></svg></span></div>
         </article>
         <article class="projet" data-categorie="Beauté" data-badge="Coiffeur" data-icone="ciseaux" data-image="captures/carte-elegance-480.webp" style="--bg:#d9dedc; --ink:#1b1c1c">
           <div class="haut"><span class="coin" aria-hidden="true"><b>E</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="30" cy="72" r="12" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="70" cy="72" r="12" fill="none" stroke="currentColor" stroke-width="7"/><path d="M38 62L76 16 80 20 46 64zM62 62L24 16 20 20 54 64z"/></svg></span><div><h2>Salon Élégance</h2><p class="client">Coiffeur et barbier à Soual</p></div></div>
-          <div class="ecran"><img src="captures/carte-elegance-480.webp" srcset="captures/carte-elegance-480.webp 480w, captures/carte-elegance-780.webp 780w" sizes="(max-width: 760px) 74vw, 360px" width="480" height="775" alt="Le site Salon Élégance sur téléphone" loading="lazy" draggable="false"></div>
+          <div class="ecran"><img src="captures/carte-elegance-480.webp" srcset="captures/carte-elegance-480.webp 480w, captures/carte-elegance-780.webp 780w" sizes="(max-width: 760px) 70vw, 356px" width="480" height="775" alt="Le site Salon Élégance sur téléphone" loading="lazy" draggable="false"></div>
           <p class="desc">On choisit sa coiffeuse et on voit sa prochaine place libre.</p>
-          <div class="bas"><a class="lien" href="https://vitrine-co.github.io/site-coiffure/" target="_blank" rel="noopener">Ouvrir ce site</a><span class="coin tete" aria-hidden="true"><b>E</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="30" cy="72" r="12" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="70" cy="72" r="12" fill="none" stroke="currentColor" stroke-width="7"/><path d="M38 62L76 16 80 20 46 64zM62 62L24 16 20 20 54 64z"/></svg></span></div>
+          <div class="bas"><a class="lien" href="https://vitrine-co.github.io/site-coiffure/" target="_blank" rel="noopener">Ouvrir ce site</a><span class="coin bas-droit" aria-hidden="true"><b>E</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="30" cy="72" r="12" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="70" cy="72" r="12" fill="none" stroke="currentColor" stroke-width="7"/><path d="M38 62L76 16 80 20 46 64zM62 62L24 16 20 20 54 64z"/></svg></span></div>
         </article>
         <article class="projet" data-categorie="Artisans" data-badge="Garage" data-icone="cle" data-image="captures/carte-piston-480.webp" style="--bg:#e4dac0; --ink:#a02f1e">
           <div class="haut"><span class="coin" aria-hidden="true"><b>P</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M62 10a24 24 0 0 0-22 33L12 71a8 8 0 0 0 0 11l6 6a8 8 0 0 0 11 0l28-28A24 24 0 0 0 90 38L76 52 62 48 58 34l14-14A24 24 0 0 0 62 10z"/></svg></span><div><h2>Piston Noir</h2><p class="client">Garage à Soual</p></div></div>
-          <div class="ecran"><img src="captures/carte-piston-480.webp" srcset="captures/carte-piston-480.webp 480w, captures/carte-piston-780.webp 780w" sizes="(max-width: 760px) 74vw, 360px" width="480" height="775" alt="Le site Piston Noir sur téléphone" loading="lazy" draggable="false"></div>
+          <div class="ecran"><img src="captures/carte-piston-480.webp" srcset="captures/carte-piston-480.webp 480w, captures/carte-piston-780.webp 780w" sizes="(max-width: 760px) 70vw, 356px" width="480" height="775" alt="Le site Piston Noir sur téléphone" loading="lazy" draggable="false"></div>
           <p class="desc">Un carnet de garage à feuilleter, avec les prix de l’atelier.</p>
-          <div class="bas"><a class="lien" href="https://vitrine-co.github.io/site-piston-noir/" target="_blank" rel="noopener">Ouvrir ce site</a><span class="coin tete" aria-hidden="true"><b>P</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M62 10a24 24 0 0 0-22 33L12 71a8 8 0 0 0 0 11l6 6a8 8 0 0 0 11 0l28-28A24 24 0 0 0 90 38L76 52 62 48 58 34l14-14A24 24 0 0 0 62 10z"/></svg></span></div>
+          <div class="bas"><a class="lien" href="https://vitrine-co.github.io/site-piston-noir/" target="_blank" rel="noopener">Ouvrir ce site</a><span class="coin bas-droit" aria-hidden="true"><b>P</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M62 10a24 24 0 0 0-22 33L12 71a8 8 0 0 0 0 11l6 6a8 8 0 0 0 11 0l28-28A24 24 0 0 0 90 38L76 52 62 48 58 34l14-14A24 24 0 0 0 62 10z"/></svg></span></div>
         </article>
         <article class="projet" data-categorie="Beauté" data-badge="Institut" data-icone="fleur" data-image="captures/carte-nacre-480.webp" style="--bg:#c0152f; --ink:#fff4f1">
           <div class="haut"><span class="coin" aria-hidden="true"><b>N</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 14c11 12 15 24 15 37S59 74 50 82c-9-8-15-18-15-31s4-25 15-37zM12 42c16 0 28 9 34 24 2 6 3 11 4 16-19 0-34-15-38-40zM88 42c-16 0-28 9-34 24-2 6-3 11-4 16 19 0 34-15 38-40z"/></svg></span><div><h2>Atelier Nacre</h2><p class="client">Institut de beauté à Castres</p></div></div>
-          <div class="ecran"><img src="captures/carte-nacre-480.webp" srcset="captures/carte-nacre-480.webp 480w, captures/carte-nacre-780.webp 780w" sizes="(max-width: 760px) 74vw, 360px" width="480" height="775" alt="Le site Atelier Nacre sur téléphone" loading="lazy" draggable="false"></div>
+          <div class="ecran"><img src="captures/carte-nacre-480.webp" srcset="captures/carte-nacre-480.webp 480w, captures/carte-nacre-780.webp 780w" sizes="(max-width: 760px) 70vw, 356px" width="480" height="775" alt="Le site Atelier Nacre sur téléphone" loading="lazy" draggable="false"></div>
           <p class="desc">On essaie sa couleur de vernis avant de réserver.</p>
-          <div class="bas"><a class="lien" href="https://vitrine-co.github.io/Institut-de-beaut-/" target="_blank" rel="noopener">Ouvrir ce site</a><span class="coin tete" aria-hidden="true"><b>N</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 14c11 12 15 24 15 37S59 74 50 82c-9-8-15-18-15-31s4-25 15-37zM12 42c16 0 28 9 34 24 2 6 3 11 4 16-19 0-34-15-38-40zM88 42c-16 0-28 9-34 24-2 6-3 11-4 16 19 0 34-15 38-40z"/></svg></span></div>
+          <div class="bas"><a class="lien" href="https://vitrine-co.github.io/Institut-de-beaut-/" target="_blank" rel="noopener">Ouvrir ce site</a><span class="coin bas-droit" aria-hidden="true"><b>N</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 14c11 12 15 24 15 37S59 74 50 82c-9-8-15-18-15-31s4-25 15-37zM12 42c16 0 28 9 34 24 2 6 3 11 4 16-19 0-34-15-38-40zM88 42c-16 0-28 9-34 24-2 6-3 11-4 16 19 0 34-15 38-40z"/></svg></span></div>
         </article>
         <article class="projet" data-categorie="Artisans" data-badge="Ébéniste" data-icone="marteau" data-image="captures/carte-reynes-480.webp" style="--bg:#20302b; --ink:#f2b84b">
           <div class="haut"><span class="coin" aria-hidden="true"><b>R</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M20 20h44l14 14H58v8h-6v46H38V42h-4v-8H20z"/></svg></span><div><h2>Atelier Reynès</h2><p class="client">Menuisier ébéniste à Soual</p></div></div>
-          <div class="ecran"><img src="captures/carte-reynes-480.webp" srcset="captures/carte-reynes-480.webp 480w, captures/carte-reynes-780.webp 780w" sizes="(max-width: 760px) 74vw, 360px" width="480" height="775" alt="Le site Atelier Reynès sur téléphone" loading="lazy" draggable="false"></div>
+          <div class="ecran"><img src="captures/carte-reynes-480.webp" srcset="captures/carte-reynes-480.webp 480w, captures/carte-reynes-780.webp 780w" sizes="(max-width: 760px) 70vw, 356px" width="480" height="775" alt="Le site Atelier Reynès sur téléphone" loading="lazy" draggable="false"></div>
           <p class="desc">On voit les chantiers en cours et la prochaine place dans le planning.</p>
-          <div class="bas"><a class="lien" href="https://vitrine-co.github.io/site-menuisier/" target="_blank" rel="noopener">Ouvrir ce site</a><span class="coin tete" aria-hidden="true"><b>R</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M20 20h44l14 14H58v8h-6v46H38V42h-4v-8H20z"/></svg></span></div>
+          <div class="bas"><a class="lien" href="https://vitrine-co.github.io/site-menuisier/" target="_blank" rel="noopener">Ouvrir ce site</a><span class="coin bas-droit" aria-hidden="true"><b>R</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M20 20h44l14 14H58v8h-6v46H38V42h-4v-8H20z"/></svg></span></div>
         </article>
         <article class="projet" data-categorie="Artisans" data-badge="Paysagiste" data-icone="feuille" data-image="captures/carte-jardins-480.webp" style="--bg:#2f6b34; --ink:#f4f8ef">
           <div class="haut"><span class="coin" aria-hidden="true"><b>J</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M18 82C12 40 40 14 86 16c2 44-22 70-68 66z"/></svg></span><div><h2>Les Jardins de l’Agout</h2><p class="client">Paysagiste à Soual</p></div></div>
-          <div class="ecran"><img src="captures/carte-jardins-480.webp" srcset="captures/carte-jardins-480.webp 480w, captures/carte-jardins-780.webp 780w" sizes="(max-width: 760px) 74vw, 360px" width="480" height="775" alt="Le site Les Jardins de l’Agout sur téléphone" loading="lazy" draggable="false"></div>
+          <div class="ecran"><img src="captures/carte-jardins-480.webp" srcset="captures/carte-jardins-480.webp 480w, captures/carte-jardins-780.webp 780w" sizes="(max-width: 760px) 70vw, 356px" width="480" height="775" alt="Le site Les Jardins de l’Agout sur téléphone" loading="lazy" draggable="false"></div>
           <p class="desc">Mois par mois, ce qu’il faut faire au jardin et à quel prix.</p>
-          <div class="bas"><a class="lien" href="https://vitrine-co.github.io/site-jardins-agout/" target="_blank" rel="noopener">Ouvrir ce site</a><span class="coin tete" aria-hidden="true"><b>J</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M18 82C12 40 40 14 86 16c2 44-22 70-68 66z"/></svg></span></div>
+          <div class="bas"><a class="lien" href="https://vitrine-co.github.io/site-jardins-agout/" target="_blank" rel="noopener">Ouvrir ce site</a><span class="coin bas-droit" aria-hidden="true"><b>J</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M18 82C12 40 40 14 86 16c2 44-22 70-68 66z"/></svg></span></div>
         </article>
         <article class="projet" data-categorie="Artisans" data-badge="Maçon" data-icone="maison" data-image="captures/carte-gatti-480.webp" style="--bg:#a53f24; --ink:#fbf8f4">
           <div class="haut"><span class="coin" aria-hidden="true"><b>G</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 12L10 48h12v40h20V62h16v26h20V48h12z"/></svg></span><div><h2>Entreprise Gatti</h2><p class="client">Maçon à Verfeil</p></div></div>
-          <div class="ecran"><img src="captures/carte-gatti-480.webp" srcset="captures/carte-gatti-480.webp 480w, captures/carte-gatti-780.webp 780w" sizes="(max-width: 760px) 74vw, 360px" width="480" height="775" alt="Le site Entreprise Gatti sur téléphone" loading="lazy" draggable="false"></div>
+          <div class="ecran"><img src="captures/carte-gatti-480.webp" srcset="captures/carte-gatti-480.webp 480w, captures/carte-gatti-780.webp 780w" sizes="(max-width: 760px) 70vw, 356px" width="480" height="775" alt="Le site Entreprise Gatti sur téléphone" loading="lazy" draggable="false"></div>
           <p class="desc">On décrit ses travaux dès l’arrivée, en trois cases.</p>
-          <div class="bas"><a class="lien" href="https://vitrine-co.github.io/entreprise-gatti/" target="_blank" rel="noopener">Ouvrir ce site</a><span class="coin tete" aria-hidden="true"><b>G</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 12L10 48h12v40h20V62h16v26h20V48h12z"/></svg></span></div>
+          <div class="bas"><a class="lien" href="https://vitrine-co.github.io/entreprise-gatti/" target="_blank" rel="noopener">Ouvrir ce site</a><span class="coin bas-droit" aria-hidden="true"><b>G</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 12L10 48h12v40h20V62h16v26h20V48h12z"/></svg></span></div>
         </article>
 
     <!-- hub-auto&nbsp;: les nouveaux projets s'ajoutent juste au-dessus de cette ligne -->
@@ -158,8 +160,8 @@
   <section class="duel" aria-labelledby="duel-titre">
     <h2 id="duel-titre">Deux menuisiers, deux sites.</h2>
     <p class="sous">Même métier, même village, et personne ne peut les confondre. Je repars de zéro à chaque fois&nbsp;: votre site ne ressemblera pas à celui du concurrent.</p>
-    <figure class="g"><a href="https://vitrine-co.github.io/site-menuisier/" target="_blank" rel="noopener"><img src="captures/ecran-reynes-800.webp" srcset="captures/ecran-reynes-800.webp 800w, captures/ecran-reynes-1600.webp 1600w" sizes="(max-width: 760px) 92vw, 56vw" width="1600" height="1000" loading="lazy" alt="Accueil de l’Atelier Reynès&nbsp;: l’ébéniste à son établi, dans la pénombre"></a><figcaption><b>Atelier Reynès</b> L’atelier, la main, le planning des chantiers.</figcaption></figure>
-    <figure class="d"><a href="https://vitrine-co.github.io/site-menuisier-2/" target="_blank" rel="noopener"><img src="captures/ecran-bois-800.webp" srcset="captures/ecran-bois-800.webp 800w, captures/ecran-bois-1600.webp 1600w" sizes="(max-width: 760px) 92vw, 56vw" width="1600" height="1000" loading="lazy" alt="Accueil de l’Atelier du Bois&nbsp;: une cuisine claire avec le prix de chaque ouvrage"></a><figcaption><b>L’Atelier du Bois</b> La maison finie, avec le prix de chaque ouvrage.</figcaption></figure>
+    <figure class="g"><a href="https://vitrine-co.github.io/site-menuisier/" target="_blank" rel="noopener"><picture><source media="(max-width: 760px)" srcset="captures/carte-reynes-480.webp" width="480" height="775"><img src="captures/ecran-reynes-800.webp" srcset="captures/ecran-reynes-800.webp 800w, captures/ecran-reynes-1600.webp 1600w" sizes="(max-width: 760px) 92vw, 56vw" width="1600" height="1000" loading="lazy" alt="Accueil de l’Atelier Reynès&nbsp;: l’ébéniste à son établi, dans la pénombre"></picture></a><figcaption><b>Atelier Reynès</b> L’atelier, la main, le planning des chantiers.</figcaption></figure>
+    <figure class="d"><a href="https://vitrine-co.github.io/site-menuisier-2/" target="_blank" rel="noopener"><picture><source media="(max-width: 760px)" srcset="captures/carte-bois-480.webp" width="480" height="775"><img src="captures/ecran-bois-800.webp" srcset="captures/ecran-bois-800.webp 800w, captures/ecran-bois-1600.webp 1600w" sizes="(max-width: 760px) 92vw, 56vw" width="1600" height="1000" loading="lazy" alt="Accueil de l’Atelier du Bois&nbsp;: une cuisine claire avec le prix de chaque ouvrage"></picture></a><figcaption><b>L’Atelier du Bois</b> La maison finie, avec le prix de chaque ouvrage.</figcaption></figure>
   </section>
 
   <!-- ==================== OFFRES ====================
@@ -174,12 +176,13 @@
       <li><div class="pile p5" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><h3>Vitrine</h3><p class="pages">Jusqu’à cinq pages</p><p class="prix">dès <del>590&nbsp;€</del> <b>490&nbsp;€</b></p><p class="detail">Galerie photos, formulaire de contact et référencement local.</p><a href="#contact" data-formule="Vitrine">Choisir Vitrine</a></li>
       <li><div class="pile pm" aria-hidden="true"><span></span><span></span><span></span></div><h3>Sur-mesure</h3><p class="pages">Avec un outil pour vos clients</p><p class="prix">dès <del>790&nbsp;€</del> <b>690&nbsp;€</b></p><p class="detail">Réservation, devis en ligne ou catalogue, selon votre métier.</p><a href="#contact" data-formule="Sur-mesure">Choisir Sur-mesure</a></li>
     </ul>
-    <p class="suivi"><b>Ensuite, 20&nbsp;€ par mois.</b> L’hébergement, les mises à jour et vos changements sont compris&nbsp;: vous m’écrivez, je m’en occupe.</p>
+    <p class="suivi"><b>Ensuite, 20&nbsp;€ par mois</b> pour l’hébergement, les mises à jour et vos changements&nbsp;: vous m’écrivez, je m’en occupe. Le nom de domaine coûte 10 à 15&nbsp;€ par an en plus.</p>
   </section>
 
   <!-- ==================== MÉTHODE&nbsp;: DIX JOURS, DIX CARTES ==================== -->
   <section class="methode" id="methode" aria-labelledby="methode-titre">
-    <h2 id="methode-titre">Appelez aujourd’hui, votre site est en ligne <span id="jour-fin">dans 10&nbsp;jours</span>.</h2>
+    <h2 id="methode-titre">Textes et photos prêts&nbsp;? <br>En&nbsp;ligne <span id="jour-fin">dans 10&nbsp;jours</span>.</h2>
+    <p class="cond">Appelez aujourd’hui et voici votre calendrier. S’il vous manque des textes ou des photos, les dix jours commencent quand vous les avez.</p>
     <ol class="jours" id="jours" aria-hidden="true"></ol>
     <ol class="etapes">
       <li class="e1"><h3>L’appel</h3><p class="quand">Jour 1</p><p>On parle de votre métier, de vos clients et de ce que le site doit faire.</p></li>
@@ -187,33 +190,32 @@
       <li class="e4"><h3>Vos changements</h3><p class="quand">Jours 8 et 9</p><p>Vous dites ce qui ne va pas, je corrige.</p></li>
       <li class="e3"><h3>La mise en ligne</h3><p class="quand">Jour 10</p><p>Le site est publié, testé sur téléphone et sur ordinateur.</p></li>
     </ol>
-    <p class="cond">Le délai commence quand vos textes et vos photos sont prêts.</p>
   </section>
 
   <!-- ==================== QUI JE SUIS + QUESTIONS ====================
        PHOTO&nbsp;: pas encore fournie. Le jour où elle arrive, l'ajouter dans .moi -->
   <section class="qui" id="qui" aria-labelledby="qui-titre">
     <div class="moi">
-      <h2 id="qui-titre">Dimitri, à Soual. C’est moi qui réponds.</h2>
-      <p>Un seul interlocuteur, du premier appel à la mise en ligne, et toujours joignable ensuite.</p>
-      <p>Je viens vous voir à Soual, Castres, Mazamet, Lavaur, Graulhet ou Albi. Partout ailleurs, on se parle en visio.</p>
-      <p class="gros"><a href="tel:+33628517237">06 28 51 72 37</a></p>
-      <p><a href="https://www.instagram.com/vitrine_and_co/" target="_blank" rel="noopener">@vitrine_and_co sur Instagram</a></p>
+      <div class="haut"><span class="coin" aria-hidden="true"><b>D</b></span><div><strong>Dimitri</strong><p class="client">Créateur de sites à Soual</p></div></div>
+      <div class="ecran"><p>Je viens vous voir à</p><ul><li>Soual</li><li>Castres</li><li>Mazamet</li><li>Lavaur</li><li>Graulhet</li><li>Albi</li></ul><p>Ailleurs, on se parle en visio.</p></div>
+      <div class="bas"><a class="lien" href="tel:+33628517237">06 28 51 72 37</a><span class="coin bas-droit" aria-hidden="true"><b>D</b></span></div>
     </div>
     <div class="faq" id="faq">
+      <h2 id="qui-titre">C’est moi qui réponds.</h2>
+      <p class="seul">Un seul interlocuteur, du premier appel à la mise en ligne, et toujours joignable ensuite. Mon travail se suit aussi <a href="https://www.instagram.com/vitrine_and_co/" target="_blank" rel="noopener">sur Instagram</a>.</p>
       <h3>Ce qu’on me demande souvent</h3>
       <details name="faq" open><summary>À qui appartient le site&nbsp;?</summary><p>À vous&nbsp;: le nom de domaine, les textes et les photos sont à votre nom.</p></details>
       <details name="faq"><summary>Qui s’occupe du nom de domaine&nbsp;?</summary><p>Je le réserve pour vous, à votre nom. Comptez environ 10 à 15&nbsp;€ par an.</p></details>
       <details name="faq"><summary>Qui modifie le site ensuite&nbsp;?</summary><p>Moi. Envoyez-moi un message avec le changement, je m’en occupe. C’est compris dans le suivi.</p></details>
       <details name="faq"><summary>Où est hébergé le site&nbsp;?</summary><p>Sur un hébergement rapide et sécurisé, compris dans le suivi à 20&nbsp;€ par mois. Vous n’avez rien à gérer.</p></details>
-      <details name="faq"><summary>Combien de temps faut-il&nbsp;?</summary><p>10&nbsp;jours maximum entre le premier appel et la mise en ligne, dès que les textes et les photos sont prêts.</p></details>
+      <details name="faq"><summary>Combien de temps faut-il&nbsp;?</summary><p>10&nbsp;jours maximum, comptés à partir du moment où vos textes et vos photos sont prêts.</p></details>
     </div>
   </section>
 
   <!-- ==================== CONTACT ====================
        Envoi direct par Web3Forms. La clé est dans js/hub.js (CLE_WEB3FORMS). -->
   <section class="contact" id="contact" aria-labelledby="contact-titre">
-    <div class="votre" aria-hidden="true"><div class="haut"><span class="coin"><b id="v-init">?</b></span><div><strong id="v-nom">Votre nom ici</strong><span>La prochaine carte</span></div></div><div class="ecran"><p id="v-gros">Il manque la vôtre.</p></div><div class="bas"><span class="coin tete"><b id="v-init2">?</b></span></div></div>
+    <div class="votre" aria-hidden="true"><div class="haut"><span class="coin"><b id="v-init">?</b></span><div><strong id="v-nom">Votre nom ici</strong><span id="v-metier">La prochaine carte</span></div></div><div class="ecran"><div class="mini"><span class="v-site">Votre nom ici</span><p id="v-gros">Il manque la vôtre.</p><i>Appeler</i></div></div><div class="bas"><span id="v-aide">Tapez votre nom et votre métier</span><span class="coin bas-droit"><b id="v-init2">?</b></span></div></div>
     <div class="droite">
       <h2 id="contact-titre">Et si la prochaine vitrine était la vôtre&nbsp;?</h2>
       <p class="lead">Quelques lignes sur votre activité suffisent pour commencer.</p>
