@@ -16,7 +16,7 @@ cartes.forEach((c, k) => {
   if (!$(`.metiers [data-carte="${k}"]`)) { const li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.dataset.carte = k; b.textContent = c.dataset.badge; li.append(b); $(".metiers ul").append(li); }
 });
 function poser(k, dire) {
-  ici = (k + n) % n;
+  ici = (k + n) % n; if (dire) paquet.classList.add("joue");
   cartes.forEach((c, j) => {
     let p = (j - ici + n) % n; if (p > n / 2) p -= n;
     c.dataset.pos = Math.max(-2, Math.min(2, p));
@@ -30,7 +30,6 @@ function poser(k, dire) {
   if (dire) $("#annonce").textContent = `${$("h2", cartes[ici]).textContent}, ${$(".client", cartes[ici])?.textContent || ""}`;
 }
 poser(0);
-addEventListener("load", () => setTimeout(() => cartes.forEach(c => $$("img", c).forEach(i => i.loading = "eager")), 2500));
 $("#next").onclick = () => poser(ici + 1, true);
 $("#prev").onclick = () => poser(ici - 1, true);
 $$(".metiers button").forEach(b => b.onclick = () => { poser(+b.dataset.carte, true); const r = paquet.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight + 120) paquet.scrollIntoView({ block: "center" }); });
@@ -74,17 +73,17 @@ $$("[data-formule]").forEach(a => a.addEventListener("click", () => {
 }));
 /* La carte du visiteur prend les couleurs de son métier */
 const METIERS = [ /* mots reconnus, photo (ou rien), fond, texte, accroche */
-  [/menuis|b[ée]nist|charpent/i, "bois", "#20302b", "#f2b84b", "Du bois taillé pour chez\u00a0vous."], [/[ée]lectric/i, "electricite", "#e9bd3b", "#17181f", "La lumière revient."],
-  [/restau|brasser|traiteur|cuisin|bistro|pizz/i, "restaurant", "#8e1328", "#fff6ec", "La table est mise."], [/coiff|barbier/i, "coiffure", "#d9dedc", "#1b1c1c", "Votre prochaine coupe ?"],
+  [/menuis|b[ée]nist|charpent|cuisinist/i, "bois", "#20302b", "#f2b84b", "Du bois taillé pour chez\u00a0vous."], [/[ée]lectric/i, "electricite", "#e9bd3b", "#17181f", "La lumière revient."],
+  [/restau|brasser|traiteur|cuisini(er|ère)|bistro|pizz/i, "restaurant", "#8e1328", "#fff6ec", "La table est mise."], [/coiff|barbier/i, "coiffure", "#d9dedc", "#1b1c1c", "Votre prochaine coupe ?"],
   [/garag|m[ée]cani|carross/i, "garage", "#e4dac0", "#a02f1e", "Qu’est-ce qui fait ce bruit ?"], [/institut|esth[ée]t|ongl|beaut[ée]/i, "beaute", "#c0152f", "#fff4f1", "Une heure rien que pour vous."],
   [/jardin|paysag|[ée]lag/i, "jardin", "#2f6b34", "#f4f8ef", "Un jardin où l’on reste."], [/ma[çc]on|couvr|carrel|terrass/i, "maconnerie", "#a53f24", "#fbf8f4", "Du solide, dès la première pierre."],
   [/fleur/i, "", "#e8a9b4", "#4a1526", "Un bouquet pour ce soir ?"], [/plomb|chauff/i, "", "#1d4a6b", "#eef6fb", "Une fuite ? J’arrive."],
   [/peint/i, "", "#e9d9a8", "#3b2c10", "Quelle couleur pour le salon ?"], [/boulang|p[âa]tiss/i, "", "#e3b36b", "#3a1f0b", "Le pain sort du four."]
 ];
 const votre = $(".votre"), mini = $(".mini");
-form.nom.addEventListener("input", () => {
-  const v = form.nom.value.trim(), [a, ...r] = v.split(","), nom = a.trim().slice(0, 40), metier = r.join(",").trim().slice(0, 40);
-  const m = METIERS.find(x => x[0].test(v)), i = nom ? [...nom][0].toUpperCase() : "?";
+const maCarte = () => {
+  const nom = form.nom.value.trim().slice(0, 40), metier = form.metier.value.trim().slice(0, 40), v = nom || metier;
+  const m = METIERS.find(x => x[0].test(metier)), i = nom ? [...nom][0].toUpperCase() : "?";
   $("#v-nom").textContent = $(".v-site").textContent = nom || "Votre nom ici";
   $("#v-metier").textContent = metier ? metier[0].toUpperCase() + metier.slice(1) : "La prochaine carte";
   $("#v-init").textContent = $("#v-init2").textContent = i;
@@ -92,7 +91,8 @@ form.nom.addEventListener("input", () => {
   $("#v-aide").textContent = v ? "Un simple aperçu" : "Tapez votre nom et votre métier";
   votre.style.setProperty("--vb", m ? m[2] : v ? "#1f3b2f" : "#fff"); votre.style.setProperty("--vi", m ? m[3] : v ? "#f3ece0" : "#8a3418");
   mini.classList.toggle("photo", !!m?.[1]); if (m?.[1]) mini.style.setProperty("--photo", `url(${new URL(`captures/photo-${m[1]}.webp`, document.baseURI)})`);
-});
+};
+form.nom.addEventListener("input", maCarte); form.metier.addEventListener("input", maCarte);
 /* La barre du bas s'efface devant le formulaire */
 new IntersectionObserver(v => $(".barre").classList.toggle("cache", v[0].isIntersecting), { rootMargin: "0px 0px -45% 0px" }).observe($("#contact"));
 $(".pied p").firstChild.data = $(".pied p").firstChild.data.replace(/\d{4}/, new Date().getFullYear());
@@ -106,13 +106,13 @@ form.addEventListener("submit", async e => {
   try {
     const rep = await fetch("https://api.web3forms.com/submit", {
       method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ access_key: CLE_WEB3FORMS, subject: `Nouvelle demande de site : ${d.get("nom")}`, from_name: "Site Vitrine & Co",
-        nom: d.get("nom"), contact: d.get("contact"), message: d.get("message"),
+      body: JSON.stringify({ access_key: CLE_WEB3FORMS, subject: `Nouvelle demande de site : ${[d.get("nom"), d.get("metier")].filter(Boolean).join(", ")}`, from_name: "Site Vitrine & Co",
+        nom: d.get("nom"), metier: d.get("metier"), contact: d.get("contact"), message: d.get("message"),
         ...(/\S+@\S+\.\S+/.test(d.get("contact")) ? { replyto: d.get("contact") } : {}) })
     });
     const res = await rep.json().catch(() => ({}));
     if (!rep.ok || !res.success) throw new Error(res.message || rep.status);
-    form.reset(); form.nom.dispatchEvent(new Event("input")); txt.textContent = "Envoyé";
+    form.reset(); maCarte(); txt.textContent = "Envoyé";
     etat.textContent = "Merci, votre message est bien arrivé. Je vous réponds au plus vite.";
   } catch (err) {
     envoi.disabled = false; txt.textContent = "Réessayer";
