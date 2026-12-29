@@ -99,6 +99,10 @@ new IntersectionObserver(v => $(".barre").classList.toggle("cache", v[0].isInter
 $(".pied p").firstChild.data = $(".pied p").firstChild.data.replace(/\d{4}/, new Date().getFullYear());
 
 /* ---------- Envoi ---------- */
+/* Sans adresse ni numéro valable, impossible de répondre : on le dit avant l'envoi */
+const verifier = () => { const v = form.contact.value.trim(); form.contact.setCustomValidity(!v || /^\S+@\S+\.\S{2,}$/.test(v) || (/^[+\d\s().-]+$/.test(v) && /^(0\d{9}|(\+|00)\d{8,15})$/.test(v.replace(/[\s().-]/g, ""))) ? "" : "Indiquez un e-mail (nom@exemple.fr) ou un numéro à 10 chiffres."); };
+form.contact.addEventListener("input", verifier); verifier();
+form.addEventListener("input", () => { if (txt.textContent === "Envoyé") { envoi.disabled = false; txt.textContent = "Envoyer"; etat.textContent = ""; } });
 form.addEventListener("submit", async e => {
   e.preventDefault();
   const d = new FormData(form);
